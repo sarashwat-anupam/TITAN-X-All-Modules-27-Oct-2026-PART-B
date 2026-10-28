@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph Video_Pipeline["Monolithic Video Processing Pipeline"]
+        MIPI["mipi_csi2_rx<br/>4-Lane D-PHY Deserializer<br/>(800 Mbps/lane)"]
+        ISP["isp_pipeline<br/>Bayer CFA Demosaicing<br/>Gamma & White Balance"]
+        VDMA["vdma<br/>Triple-Buffer Circular Swap<br/>64-bit AXI4 Burst Master"]
+        HDMI["hdmi_ctrl<br/>TMDS 8b/10b Serializer<br/>1080p60 Pixel Clock"]
+    end
+
+    Camera["External MIPI Camera"] --> MIPI
+    MIPI -->|AXI4-Stream Raw Bayer| ISP
+    ISP -->|AXI4-Stream 24-bit RGB| VDMA
+    VDMA <-->|Framebuffer Write / Read| DDR4["DDR4 SDRAM"]
+    VDMA -->|AXI4-Stream Display Scan| HDMI
+    HDMI --> Display["HDMI 1.4 Display (1080p60)"]

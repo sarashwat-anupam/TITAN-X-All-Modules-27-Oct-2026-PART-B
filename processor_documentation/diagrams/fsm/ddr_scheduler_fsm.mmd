@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> SC_IDLE
+    SC_IDLE --> SC_ACT : Request to Closed Bank
+    SC_IDLE --> SC_PRE : Request to Open Bank with Row Conflict
+    SC_PRE --> SC_TRPW : Assert PRECHARGE Command
+    SC_TRPW --> SC_ACT : tRP Timer Expired (Bank Idle)
+    SC_ACT --> SC_TRCDW : Assert ACTIVATE Command (Open Row)
+    SC_TRCDW --> SC_CAS : tRCD Timer Expired (Row Active)
+    SC_CAS --> SC_CASW : Issue READ / WRITE Command
+    SC_CASW --> SC_RDWT : tCAS / tCCD Timer Expired
+    SC_RDWT --> SC_IDLE : DFI Read Data Valid Handshake Completed

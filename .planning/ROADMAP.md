@@ -76,3 +76,8 @@
 - **Scope:** `axi_rom`, `titan_x_top`, firmware execution (`firmware/main.c`), peripheral bring-up, DDR4 memory test, interrupt servicing.
 - **Goals:** Full SoC power-on reset ➔ Secure Boot SHA-256 check ➔ `core_rst_n` release ➔ Boot ROM execution ➔ Stack setup ➔ UART boot banner transmission ➔ DDR4 memory diagnostics ➔ Multi-core OS boot simulation.
 - **Exit Criteria:** 100% clean SoC simulation, zero protocol violations, all 71 modules working in seamless harmony.
+
+### Phase 14: Comprehensive Technical Handbook, Architecture Reconstruction & Verification Traceability (Documentation Milestone)
+- **Scope:** 16-part Technical Handbook, 71-module inventory, verification traceability matrix, top-level pinout reference, Mermaid & vector SVG diagrams, and publication-grade PDF deliverable.
+- **Goals:** Grounded in actual RTL implementation, author complete microarchitectural specifications, datapath and control-path breakdowns, FSM transition tables, interconnect topology, reset/boot flows, memory hierarchy, formal proofs, UVM testbenches, and step-by-step cycle-accurate instruction walkthroughs.
+- **Exit Criteria:** Zero fabrication, 100% verified RTL citations, all Mermaid diagrams validated, complete machine-readable CSVs, and `TITAN_X_Technical_Handbook.pdf` compiled cleanly.

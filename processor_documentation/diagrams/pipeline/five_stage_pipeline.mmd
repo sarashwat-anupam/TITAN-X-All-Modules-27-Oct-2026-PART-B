@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph S1["Stage 1: Fetch (IF)"]
+        IF["rv_fetch<br/>PC Generation<br/>AXI-Lite IMEM"]
+    end
+    subgraph S2["Stage 2: Decode (ID)"]
+        ID["rv_decode<br/>Instruction Unpack<br/>Imm Sign-Extension"]
+        RF["rv_regfile<br/>2R/1W GPR Array"]
+    end
+    subgraph S3["Stage 3: Execute (EX)"]
+        EX["rv_execute<br/>64-bit ALU & Shifter<br/>Radix-4 Multiplier"]
+        FPU["rv_fpu<br/>IEEE 754 Engine"]
+    end
+    subgraph S4["Stage 4: Memory (MEM)"]
+        MEM["rv_mem<br/>Byte-lane Strobe<br/>AXI-Lite DMEM"]
+    end
+    subgraph S5["Stage 5: Writeback (WB)"]
+        WB["rv_writeback<br/>Retirement Mux<br/>Exception Arbitrate"]
+    end
+
+    IF -->|pc_out, instr_out| ID
+    ID <-->|rd_addr, rd_data| RF
+    ID -->|operands, alu_op| EX
+    EX -->|fpu_start| FPU
+    FPU -->|fpu_result| EX
+    EX -->|alu_result, rs2_out| MEM
+    MEM -->|mem_rdata, alu_pass| WB
+    WB -->|wb_data, wb_rd, wb_we| RF
+
+    MEM -.->|fwd_mem_data (MEM-to-EX)| EX
+    WB -.->|fwd_wb_data (WB-to-EX)| EX
+    EX -.->|branch_taken, branch_target| IF

@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> TAG_CHECK : Core Load/Store Request
+    TAG_CHECK --> IDLE : Cache Hit (Read Data / Write Line)
+    TAG_CHECK --> WRITE_BACK : Cache Miss & Way is Dirty
+    TAG_CHECK --> REFILL_REQ : Cache Miss & Way is Clean
+    WRITE_BACK --> REFILL_REQ : Eviction Write Complete
+    REFILL_REQ --> REFILL_WAIT : AXI AR Handshake Complete
+    REFILL_WAIT --> UPDATE_TAG : 64-byte Line Refill Received
+    UPDATE_TAG --> IDLE : Tag Updated & Line Validated

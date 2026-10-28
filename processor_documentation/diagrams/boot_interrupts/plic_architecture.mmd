@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph Sources["186 External Interrupt Sources"]
+        UART_IRQ["UART 0..4 (IRQ 20..24)"]
+        CAN_IRQ["CAN 0..1 (IRQ 25..26)"]
+        ETH_IRQ["GbE MAC (IRQ 27)"]
+        USB_IRQ["USB OTG (IRQ 28)"]
+        MIPI_IRQ["MIPI / Video (IRQ 29..31)"]
+        SEC_IRQ["Crypto Enclave (IRQ 10..13)"]
+    end
+
+    subgraph PLIC_Core["PLIC Arbitration Core"]
+        Prio["Priority Registers (3-bit, 0..7)<br/>0x0000_0004 - 0x0000_02EC"]
+        Pend["Pending Array (186-bit)"]
+        Enables["Context Enable Bitmasks<br/>0x0000_2000 - 0x0000_2238"]
+        Arbiter["Priority Encoder & Threshold Comparator"]
+    end
+
+    subgraph Targets["Core Contexts"]
+        Core0_M["Core 0 Machine (MEIP)"]
+        Core0_S["Core 0 Supervisor (SEIP)"]
+        CoreN["Cores 1..4 (M / S)"]
+    end
+
+    Sources --> Pend
+    Prio --> Arbiter
+    Pend --> Arbiter
+    Enables --> Arbiter
+    Arbiter --> Core0_M
+    Arbiter --> Core0_S
+    Arbiter --> CoreN

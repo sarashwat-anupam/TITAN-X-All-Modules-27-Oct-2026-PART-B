@@ -1,0 +1,10 @@
+flowchart TD
+    ExtRST["External Reset Pin<br/>rst_n (Active-Low)"] --> ResetSync["reset_sync<br/>Asynchronous Assert<br/>Synchronous Deassert"]
+    SysClk["System Clock<br/>clk (100 MHz)"] --> ResetSync
+    
+    ResetSync --> SecBootGate{"Secure Boot Passed<br/>or Bypass Active?"}
+    SecBootGate -->|Yes| CoreRstN["core_rst_n Released<br/>CPU Cluster Active"]
+    SecBootGate -->|No (Authentication)| HoldRst["Hold CPU in Reset<br/>Execute SHA-256 Auth"]
+    
+    ResetSync --> BusRstN["bus_rst_n Released<br/>Crossbar & APB Active"]
+    ResetSync --> DDRRstN["ddr_reset_n Released<br/>PHY Calibration"]

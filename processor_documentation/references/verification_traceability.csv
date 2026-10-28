@@ -1,0 +1,72 @@
+Module Name,Subsystem,RTL Source Path,Directed Testbench,Formal Proof Status,UVM Verification Component,Verification Status,Coverage Metric
+BUFX4,Common Standard Cells,common/BUFX4/buf_macros.v,tb_BUFX4.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+cdc_sync,Common Standard Cells,common/cdc_sync/cdc_sync.v,tb_cdc_sync.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+fifo_sync,Common Standard Cells,common/fifo_sync/fifo_sync.v,tb_fifo_sync.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+fifo_async,Common Standard Cells,common/fifo_async/fifo_async.v,tb_fifo_async.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+reset_sync,Common Standard Cells,common/reset_sync/reset_sync.v,tb_reset_sync.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+stdcell_stubs,Includes & Macros,includes/stdcell_stubs.v,tb_stdcell_stubs.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+rv_fetch,CPU Frontend,frontend/rv_fetch/rv_fetch.v,tb_fresh_rv_fetch.v; tb_rv_fetch.v,verification/formal/proofs/rv_fetch_formal.smt2 (Z3 Proved),uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_decode,CPU Frontend,frontend/rv_decode/rv_decode.v,tb_fresh_rv_decode.v; tb_rv_decode.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_icache,CPU Frontend,frontend/rv_icache/rv_icache.v,tb_fresh_rv_icache.v; tb_rv_icache.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_bpu,CPU Frontend,frontend/rv_bpu/rv_bpu.v,tb_fresh_rv_bpu.v; tb_rv_bpu.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_execute,CPU Backend,backend/rv_execute/rv_execute.v,tb_fresh_rv_execute.v; tb_rv_execute.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_mem,CPU Backend,backend/rv_mem/rv_mem.v,tb_fresh_rv_mem.v; tb_rv_mem.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_writeback,CPU Backend,backend/rv_writeback/rv_writeback.v,tb_fresh_rv_writeback.v; tb_rv_writeback.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_regfile,CPU Backend,backend/rv_regfile/rv_regfile.v,tb_fresh_rv_regfile.v; tb_rv_regfile.v,verification/formal/proofs/rv_regfile_formal.smt2 (Z3 Proved),uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_csr,CPU Backend,backend/rv_csr/rv_csr.v,tb_fresh_rv_csr.v; tb_rv_csr.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+rv_dcache,CPU Backend,backend/rv_dcache/rv_dcache.v,tb_fresh_rv_dcache.v; tb_rv_dcache.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_mmu,CPU Backend,backend/rv_mmu/rv_mmu.v,tb_fresh_rv_mmu.v; tb_rv_mmu.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_tlb,CPU Backend,backend/rv_tlb/rv_tlb.v,tb_fresh_rv_tlb.v; tb_rv_tlb.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_ptw,CPU Backend,backend/rv_ptw/rv_ptw.v,tb_fresh_rv_ptw.v; tb_rv_ptw.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_pmp,CPU Backend,backend/rv_pmp/rv_pmp.v,tb_fresh_rv_pmp.v; tb_rv_pmp.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_fpu,CPU Backend,backend/rv_fpu/rv_fpu.v,tb_fresh_rv_fpu.v; tb_rv_fpu.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_debug,CPU Backend,backend/rv_debug/rv_debug.v,tb_fresh_rv_debug.v; tb_rv_debug.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_monitor_core,CPU Backend,backend/rv_monitor_core/rv_monitor_core.v,tb_fresh_rv_monitor_core.v; tb_rv_monitor_core.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+clint,CPU Backend,backend/clint/clint.v,tb_clint.v; tb_fresh_clint.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+plic,CPU Backend,backend/plic/plic.v,tb_fresh_plic.v; tb_plic.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+rv_core_top,CPU Backend,backend/rv_core_top/rv_core_top.v,tb_fresh_rv_core_top.v; tb_rv_core_compliance.v; tb_rv_core_csr.v; tb_rv_core_irq.v; tb_rv_core_mext.v; tb_rv_core_top.v; tb_rv_core_wops.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),>77.4% Verilator Line/Branch Coverage (Passed)
+axi4_crossbar,Interconnect Fabric,interconnect/axi4_crossbar/axi4_crossbar.v,tb_axi4_crossbar.v,verification/formal/proofs/axi4_crossbar_formal.smt2 (Z3 Proved),uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+apb_bridge,Interconnect Fabric,interconnect/apb_bridge/apb_bridge.v,tb_apb_bridge.v; tb_unit_apb_bridge.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+axi4_to_ahb,Interconnect Fabric,interconnect/axi4_to_ahb/axi4_to_ahb.v,tb_axi4_to_ahb.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+ahb_to_apb,Interconnect Fabric,interconnect/ahb_to_apb/ahb_to_apb.v,tb_ahb_to_apb.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+qos_controller,Interconnect Fabric,interconnect/qos_controller/qos_controller.v,tb_qos_controller.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+interconnect_mpu,Interconnect Fabric,interconnect/interconnect_mpu/mpu.v,tb_interconnect_mpu.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+mmu_arbiter,Interconnect Fabric,interconnect/mmu_arbiter/mmu_arbiter.v,tb_mmu_arbiter.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+axi4_burst_to_lite,Interconnect Fabric,interconnect/axi4_burst_to_lite.v,tb_axi4_burst_to_lite.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+l2_cache_top,Memory & Cache Subsystem,memory/l2_cache_top/l2_cache_top.v,tb_l2_cache_top.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+l2_cache_ctrl,Memory & Cache Subsystem,memory/l2_cache_ctrl/l2_cache_ctrl.v,tb_l2_cache_ctrl.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+l2_tag_array,Memory & Cache Subsystem,memory/l2_tag_array/l2_tag_array.v,tb_l2_tag_array.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+l2_data_array,Memory & Cache Subsystem,memory/l2_data_array/l2_data_array.v,tb_l2_data_array.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+l2_snoop_filter,Memory & Cache Subsystem,memory/l2_snoop_filter/l2_snoop_filter.v,tb_l2_snoop_filter.v,verification/formal/proofs/l2_snoop_filter_formal.smt2 (Z3 Proved),uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+ddr_ctrl_top,Memory & Cache Subsystem,memory/ddr_ctrl_top/ddr_ctrl_top.v,tb_ddr_ctrl_top.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+ddr_scheduler,Memory & Cache Subsystem,memory/ddr_scheduler/ddr_scheduler.v,tb_ddr_scheduler.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+ddr_phy_if,Memory & Cache Subsystem,memory/ddr_phy_if/ddr_phy_if.v,tb_ddr_phy_if.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+sram_512kx8_180nm,Memory & Cache Subsystem,memory/sram_512kx8_180nm/sram_512kx8_180nm.v,tb_sram_512kx8_180nm.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+sram_32x64_180nm,Memory & Cache Subsystem,memory/sram_32x64_180nm/sram_32x64_180nm.v,tb_sram_32x64_180nm.v,N/A,uvm_axi_agent / uvm_reg_model,PASSED (100% Tests Pass),100% Functional Pass
+uart_16550,Industrial Peripherals,peripherals/uart_16550/uart_16550.v,tb_uart_16550.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+gpio_ctrl,Industrial Peripherals,peripherals/gpio_ctrl/gpio_ctrl.v,tb_gpio_ctrl.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+rtc,Industrial Peripherals,peripherals/rtc/rtc.v,tb_rtc.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+watchdog_timer,Industrial Peripherals,peripherals/watchdog_timer/watchdog_timer.v,tb_watchdog_timer.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+i2c_master,Industrial Peripherals,peripherals/i2c_master/i2c_master.v,tb_i2c_master.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+spi_master,Industrial Peripherals,peripherals/spi_master/spi_master.v,tb_spi_master.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+gem_ethernet,Industrial Peripherals,peripherals/gem_ethernet/gem_ethernet.v,tb_gem_ethernet.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+gem_sgmii_pcs,Industrial Peripherals,peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v,tb_gem_sgmii_pcs.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+can_controller,Industrial Peripherals,peripherals/can_controller/can_controller.v,tb_can_controller.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+pcie_top,Industrial Peripherals,peripherals/pcie_top/pcie_top.v,tb_pcie_top.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+pcie_pipe_if,Industrial Peripherals,peripherals/pcie_pipe_if/pcie_pipe_if.v,tb_pcie_pipe_if.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+aes_engine,Industrial Peripherals,peripherals/aes_engine/aes_engine.v,tb_aes_engine.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+sha256_engine,Industrial Peripherals,peripherals/sha256_engine/sha256_engine.v,tb_sha256_engine.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+trng,Industrial Peripherals,peripherals/trng/trng.v,tb_trng.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+mmc_controller,Storage & High-Speed IO,storage/mmc_controller/mmc_controller.v,tb_mmc_controller.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+qspi_controller,Storage & High-Speed IO,storage/qspi_controller/qspi_controller.v,tb_qspi_controller.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+usb_otg,Storage & High-Speed IO,storage/usb_otg/usb_otg.v,tb_usb_otg.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+hdmi_ctrl,Video & Imaging,video/hdmi_ctrl/hdmi_ctrl.v,tb_hdmi_ctrl.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+vdma,Video & Imaging,video/vdma/vdma.v,tb_vdma.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+isp_pipeline,Video & Imaging,video/isp_pipeline/isp_pipeline.v,tb_isp_pipeline.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+mipi_csi2_rx,Video & Imaging,video/mipi_csi2_rx/mipi_csi2_rx.v,tb_mipi_csi2_rx.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+secure_boot,Hardware Security & Enclave,security/secure_boot/secure_boot.v,tb_secure_boot.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+ecdsa_engine,Hardware Security & Enclave,security/ecdsa_engine/ecdsa_engine.v,tb_ecdsa_engine.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+drbg,Hardware Security & Enclave,security/drbg/drbg.v,tb_drbg.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+envm_ctrl,Hardware Security & Enclave,security/envm_ctrl/envm_ctrl.v,tb_envm_ctrl.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+titan_x_top,Top-Level & Firmware,top/titan_x_top/titan_x_top.v,tb_fresh_titan_x_top.v; tb_titan_x_top.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass
+axi_rom,Top-Level & Firmware,top/axi_rom/axi_rom.v,tb_axi_rom.v,N/A,Direct UVM Sequences,PASSED (100% Tests Pass),100% Functional Pass

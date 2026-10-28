@@ -1,0 +1,35 @@
+Port Name,Direction,Bit Width,Voltage / Domain,Default / Reset State,Description,Functional Group
+clk,input,1,Core / Bus Clock,0,Primary 100 MHz SoC system clock input,System Clock
+rst_n,input,1,Core / Bus Clock,0,Primary active-low asynchronous system reset,System Reset
+ddr_addr,output,16,DDR4 I/O (1.2V SSTL),0x0000,DDR4 multiplexed row / column address bus,DDR4 Address
+ddr_ba,output,3,DDR4 I/O (1.2V SSTL),0x0,DDR4 bank address bus select,DDR4 Bank Address
+ddr_bg,output,2,DDR4 I/O (1.2V SSTL),0x0,DDR4 bank group address select,DDR4 Bank Group
+ddr_ck_p,output,1,DDR4 I/O (1.2V SSTL),0,DDR4 differential memory clock true output,DDR4 Clock True
+ddr_ck_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 differential memory clock complement output,DDR4 Clock Complement
+ddr_cke,output,1,DDR4 I/O (1.2V SSTL),0,DDR4 clock enable for power-down and self-refresh,DDR4 Clock Enable
+ddr_cs_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 active-low chip select,DDR4 Chip Select
+ddr_ras_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 active-low row address strobe (ACT / command),DDR4 RAS
+ddr_cas_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 active-low column address strobe,DDR4 CAS
+ddr_we_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 active-low write enable command strobe,DDR4 Write Enable
+ddr_reset_n,output,1,DDR4 I/O (1.2V SSTL),0,DDR4 active-low SDRAM memory reset signal,DDR4 Memory Reset
+ddr_odt,output,1,DDR4 I/O (1.2V SSTL),0,DDR4 on-die termination control signal,DDR4 ODT
+ddr_act_n,output,1,DDR4 I/O (1.2V SSTL),1,DDR4 active-low activation command input,DDR4 Activate
+ddr_dq,inout,64,DDR4 I/O (1.2V SSTL),Z,DDR4 bidirectional 64-bit wide data bus,DDR4 Data Bus
+ddr_dqs_p,inout,8,DDR4 I/O (1.2V SSTL),Z,DDR4 8-byte differential data strobes (positive),DDR4 DQS True
+ddr_dqs_n,inout,8,DDR4 I/O (1.2V SSTL),Z,DDR4 8-byte differential data strobes (negative),DDR4 DQS Complement
+pipe_clk,input,1,PCIe Clock Domain,0,PCIe 125 MHz / 250 MHz PIPE transceiver reference clock,PCIe Clock
+eth_tx_clk,input,1,Ethernet Clock Domain,0,Gigabit Ethernet GMII / RGMII transmit reference clock (125 MHz),Ethernet TX Clock
+eth_rx_clk,input,1,Ethernet Clock Domain,0,Gigabit Ethernet GMII / RGMII receive recovered clock (125 MHz),Ethernet RX Clock
+ulpi_clk,input,1,USB Clock Domain,0,USB 2.0 ULPI PHY interface clock (60 MHz),USB ULPI Clock
+mipi_rxbyteclkhs,input,1,MIPI Clock Domain,0,MIPI CSI-2 high-speed byte clock from camera D-PHY,MIPI Byte Clock
+hdmi_clk_pixel,input,1,Video Clock Domain,0,HDMI pixel clock generator reference input (148.5 MHz for 1080p),HDMI Pixel Clock
+hdmi_clk_tmds,input,1,Video Clock Domain,0,HDMI 10x / 5x TMDS serial bit clock (742.5 MHz),HDMI TMDS Clock
+hdmi_tmds_clk_p,output,1,HDMI TMDS (3.3V CML),0,HDMI differential TMDS clock line (positive),TMDS Clock +
+hdmi_tmds_clk_n,output,1,HDMI TMDS (3.3V CML),1,HDMI differential TMDS clock line (negative),TMDS Clock -
+hdmi_tmds_data_p,output,3,HDMI TMDS (3.3V CML),0x0,"HDMI 3-channel differential TMDS data lanes (positive) [Blue, Green, Red]",TMDS Data +
+hdmi_tmds_data_n,output,3,HDMI TMDS (3.3V CML),0x7,"HDMI 3-channel differential TMDS data lanes (negative) [Blue, Green, Red]",TMDS Data -
+rtc_clk,input,1,RTC Domain,0,Real-Time Clock external crystal oscillator input (32.768 kHz),RTC Clock
+uart_tx,output,5,LVCMOS 3.3V,0x1F,5x UART serial transmit data lines (UART0 console to UART4 peripheral),UART Transmit
+uart_rx,input,5,LVCMOS 3.3V,0x1F,5x UART serial receive data lines with internal pull-up,UART Receive
+can_tx,output,2,LVCMOS 3.3V,0x3,"2x Bosch CAN 2.0B bus transmit outputs (CAN0, CAN1)",CAN Transmit
+can_rx,input,2,LVCMOS 3.3V,0x3,2x Bosch CAN 2.0B bus receive inputs with dominant bit detection,CAN Receive

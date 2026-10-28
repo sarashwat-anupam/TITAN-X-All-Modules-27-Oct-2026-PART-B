@@ -1,0 +1,14 @@
+flowchart TD
+    subgraph L2_Subsystem["2MB Shared L2 Unified Cache"]
+        Ctrl["L2 Controller FSM<br/>l2_cache_ctrl.v"]
+        Tags["Tag Array & Status Bits<br/>l2_tag_array.v"]
+        DataArray["4-Bank Interleaved SRAM<br/>l2_data_array.v (2MB)"]
+        SnoopDir["MESI Snoop Filter Directory<br/>l2_snoop_filter.v"]
+    end
+
+    XBAR_S3["AXI4 Crossbar Slave 3<br/>0x0000_0000"] --> Ctrl
+    Ctrl <--> Tags
+    Ctrl <--> DataArray
+    Ctrl <--> SnoopDir
+    Ctrl -->|DDR4 Miss Refill Burst| DDR_Port["AXI4 Master to DDR4"]
+    SnoopDir -.->|Coherency Probe / Invalidate| CoreL1["L1 Caches (Cores 0..3)"]

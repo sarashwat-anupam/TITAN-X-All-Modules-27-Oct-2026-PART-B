@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph DDR4_Controller["DDR4 SDRAM Subsystem (ddr_ctrl_top)"]
+        AXI_Slave["64-bit AXI4 Slave<br/>(Crossbar S0)"]
+        CmdQueue["Command & Address Queue<br/>Read / Write Buffers"]
+        Sched["Bank-Aware Scheduler<br/>ddr_scheduler.v (32 Slots)"]
+        PHY_IF["DFI 4.0 PHY Interface<br/>ddr_phy_if.v"]
+    end
+
+    subgraph External_DDR4["External 64-bit DDR4 SDRAM (2400 MT/s)"]
+        DDR_Pads["ddr_addr, ddr_ba, ddr_bg, ddr_ck_p/n, ddr_dq[63:0], ddr_dqs[7:0]"]
+    end
+
+    AXI_Slave --> CmdQueue
+    CmdQueue --> Sched
+    Sched --> PHY_IF
+    PHY_IF <--> DDR_Pads

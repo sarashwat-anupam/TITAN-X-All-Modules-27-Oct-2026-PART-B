@@ -1,0 +1,20 @@
+flowchart LR
+    subgraph IF_Stage["rv_fetch Pipeline Stage"]
+        PCMux["PC Next Mux<br/>(PC+4 vs Target)"]
+        PCReg["PC Register<br/>(64-bit)"]
+        FSM["Fetch Control FSM<br/>F_REQ / F_WAIT"]
+        Align["Address Aligner<br/>PC[1:0] = 00"]
+    end
+    
+    branch_target --> PCMux
+    branch_taken --> PCMux
+    stall --> PCReg
+    PCMux --> PCReg
+    PCReg --> Align
+    Align --> imem_addr
+    FSM --> imem_arvalid
+    imem_arready --> FSM
+    imem_rvalid --> FSM
+    imem_rdata --> instr_out
+    PCReg --> pc_out
+    FSM --> valid_out

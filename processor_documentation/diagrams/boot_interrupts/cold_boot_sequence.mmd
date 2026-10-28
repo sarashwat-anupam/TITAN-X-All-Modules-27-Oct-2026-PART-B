@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor External as Board Power / Reset Pin
+    participant Sync as Reset Synchronizer
+    participant SecBoot as Secure Boot Engine
+    participant CPU as Core 0 (RV64GC)
+    participant ROM as AXI BootROM (0x1000_0000)
+    participant UART as UART 0 (0x4000_0000)
+    participant DDR as DDR4 Memory Controller
+
+    External->>Sync: Assert rst_n = 0 (Asynchronous)
+    Sync->>SecBoot: bus_rst_n released; core_rst_n held low
+    SecBoot->>ROM: Read 64KB Boot Image via AXI
+    ROM-->>SecBoot: 8-beat Burst Data
+    SecBoot->>SecBoot: Compute SHA-256 Digest & Check ECDSA
+    SecBoot->>Sync: Assert boot_pass = 1
+    Sync->>CPU: Release core_rst_n = 1
+    CPU->>ROM: Fetch Vector 0x1000_0000 (imem_arvalid)
+    ROM-->>CPU: 32-bit Instruction Word (csrr t0, mhartid)
+    CPU->>CPU: Initialize Stack Pointer sp = 0x2000_3FF0
+    CPU->>UART: Write Divisor Latches (115200 Baud)
+    CPU->>UART: Stream "SMVDU TITAN-X Booting..."
+    UART-->>External: Serial ASCII Transmission on uart_tx[0]
+    CPU->>DDR: Jump to 0x8000_0000 (jr t4)
+    DDR-->>CPU: Fetch Kernel Image & Execute

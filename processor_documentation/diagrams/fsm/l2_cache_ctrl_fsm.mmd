@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> ST_IDLE : Reset
+    ST_IDLE --> ST_TAG_LU : Crossbar Req (s_arvalid || s_awvalid)
+    ST_TAG_LU --> ST_HIT : Tag Match & Valid == 1
+    ST_TAG_LU --> ST_MISS_FETCH : Tag Mismatch (Cache Miss)
+    ST_HIT --> ST_RESP : Read Hit (Extract Data)
+    ST_HIT --> ST_WRTHR : Write Hit (Update SRAM Array)
+    ST_MISS_FETCH --> ST_FILL : DDR4 Read Data Arrives
+    ST_FILL --> ST_RESP : Line Allocated
+    ST_WRTHR --> ST_RESP : Write-through to DDR Complete
+    ST_RESP --> ST_IDLE : AXI Handshake (RVALID/BVALID Acked)

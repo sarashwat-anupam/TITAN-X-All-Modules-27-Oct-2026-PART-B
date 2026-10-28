@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant UART as UART 0 (u_uart0)
+    participant PLIC as PLIC (u_plic)
+    participant CPU as Core 0 CPU
+    participant ISR as OS Interrupt Handler
+
+    UART->>PLIC: Assert uart_irq (Line 20)
+    PLIC->>PLIC: Set pending[20] = 1; Evaluate Priority > Threshold
+    PLIC->>CPU: Assert External Interrupt line (meip = 1)
+    CPU->>CPU: Trap on meip: mepc <= PC, mcause <= 0x8000_0000_0000_000B
+    CPU->>ISR: Vector to mtvec BASE address
+    ISR->>PLIC: Read Claim Register (0x0C20_0004)
+    PLIC-->>ISR: Returns Interrupt ID = 20; Clears pending[20]
+    ISR->>UART: Read RBR Register (0x4000_0000) to fetch character
+    UART-->>ISR: Returns ASCII byte; Deasserts uart_irq
+    ISR->>PLIC: Write 20 to Complete Register (0x0C20_0004)
+    PLIC->>PLIC: Acknowledge completion; Ready for next priority
+    ISR->>CPU: Execute MRET (Restore PC <= mepc, re-enable MIE)

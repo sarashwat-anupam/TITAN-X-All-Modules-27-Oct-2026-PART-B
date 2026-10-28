@@ -1,0 +1,19 @@
+flowchart LR
+    subgraph FPU_Architecture["IEEE 754 Floating-Point Unit (rv_fpu)"]
+        FReg["32x 64-bit FP Register File<br/>(f0 - f31)"]
+        FMA["Fused Multiply-Add Engine<br/>(FMADD, FMSUB, NMADD)"]
+        FDivSqrt["Iterative FP Div / Sqrt Engine<br/>(Goldschmidt / Newton-Raphson)"]
+        FCVT["Integer-FP Conversion<br/>(FCVT.D.W, FCVT.L.D, etc.)"]
+        FClass["Classifier & Comparator<br/>(FEQ, FLT, FLE, FCLASS)"]
+        FCSR["FP Control & Status Register<br/>(FFLAGS, FRM)"]
+    end
+
+    FReg --> FMA
+    FReg --> FDivSqrt
+    FReg --> FCVT
+    FReg --> FClass
+    FCSR -.->|Rounding Mode| FMA
+    FMA --> fpu_result
+    FDivSqrt --> fpu_result
+    FCVT --> fpu_result
+    FClass --> fpu_result

@@ -1,0 +1,15 @@
+flowchart LR
+    subgraph Security_Enclave["Hardware Cryptographic Subsystem"]
+        TRNG["True Random Number Gen<br/>(Ring-Oscillator Jitter)"]
+        DRBG["NIST SP 800-90A DRBG<br/>(Deterministic Bit Gen)"]
+        AES["AES-128/192/256 Engine<br/>(ECB, CBC, CTR, GCM)"]
+        SHA["SHA-256 Engine<br/>(64-Round Compression)"]
+        ECDSA["ECDSA P-256 Engine<br/>(Point Multiplier)"]
+        ENVM["eNVM / OTP Controller<br/>(Root Key Vault)"]
+    end
+
+    TRNG -->|128-bit Seed Entropy| DRBG
+    ENVM -->|Device Root Keys| AES
+    ENVM -->|Factory Public Key| ECDSA
+    SHA -->|256-bit Hash Digest| ECDSA
+    AES <-->|AXI4-Stream Data| XBAR["System AXI4 Crossbar"]
