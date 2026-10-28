@@ -44,10 +44,10 @@ def gen_fig_02_01(out_dir):
     onchip_controllers = [
         ("DDR4 Controller", "32-Entry Sched. [A]", 75, "A"),
         ("BootROM & QSPI", "0x1000_0000 [C]", 120, "C"),
-        ("Gigabit MAC", "AXI4-DMA Master", 165, ""),
-        ("PCIe Controller", "AXI4-DMA Master", 210, ""),
-        ("USB 2.0 OTG", "AXI4-DMA Master", 255, ""),
-        ("Video ISP Top", "Bayer Debayer/DMA", 300, ""),
+        ("Gigabit MAC", "AXI4-DMA M10", 165, ""),
+        ("PCIe Controller", "AXI4-DMA M11", 210, ""),
+        ("USB 2.0 OTG", "AXI4-DMA M12", 255, ""),
+        ("Video ISP Top", "AXI-Stream Pipeline", 300, ""),
         ("HDMI Serializer", "TMDS 10:1 PHY", 345, ""),
         ("2x CAN 2.0B", "APB Peripheral [D]", 390, "D"),
         ("5x 16550 UARTs", "APB Peripheral [D]", 435, "D"),
@@ -95,7 +95,7 @@ def gen_fig_02_01(out_dir):
     c.draw_block(590, 242, 180, 26, "Branch Target Predictor", subtitle="BTB & BHT Direction FSM", font_size=7.2)
 
     c.draw_block(415, 274, 165, 26, "Instruction Decode & Formatter", subtitle="R, I, S, B, U, J Immediate Unit", font_size=7.2)
-    c.draw_block(590, 274, 180, 26, "Sv39 MMU & 64-Entry TLB", subtitle="3-Level Page Table Walker", font_size=7.2)
+    c.draw_block(590, 274, 180, 26, "Sv39 MMU & 64-Entry TLB", subtitle="3-Level Page Table Walk", font_size=7.2)
 
     # Register File (Subdivided Even / Odd)
     c.draw_subdivided_regfile(415, 308, 165, 62, "Register File (Bank A)", "Register File (Bank B)", 
@@ -107,7 +107,7 @@ def gen_fig_02_01(out_dir):
     c.draw_block(685, 308, 85, 62, ".MD Unit\nRadix-4 Mult\nWallace Tree\nRestoring Div", font_size=6.8)
 
     # Bypass & Forwarding Unit
-    c.draw_block(415, 380, 355, 24, "3-Level Operand Forwarding & Hazard Resolution Network", font_size=6.8)
+    c.draw_block(415, 380, 355, 24, "3-Level Operand Forwarding & Hazard Resolution Network (`rv_core_top.v`)", font_size=6.8)
     c.draw_block(415, 410, 355, 24, "Memory Stage (AXI4-M Load/Store) & Write-Back Commit", font_size=6.8)
     c.draw_block(415, 440, 355, 24, "CSR Unit (Zicsr), Privilege Mode Control (M/S/U) & Trap Vector", font_size=6.8)
 
@@ -145,48 +145,63 @@ def gen_fig_02_02(out_dir):
     c.draw_subsystem_boundary(30, 55, 760, 400, label="5-Core Heterogeneous RISC-V Processing Cluster (`titan_x_top.v`)")
 
     # 5 Cores arranged horizontally
-    core_w, core_h = 135, 240
-    core_y = 86
+    core_w, core_h = 135, 220
+    core_y = 106
     start_x = 45
     spacing = 150
 
+    # Ground truth master assignments from titan_x_top.v:
+    # Hart 0: M0 (IF), M4 (Data)
+    # Hart 1: M1 (IF), M5 (Data)
+    # Hart 2: M2 (IF), M6 (Data)
+    # Hart 3: M3 (IF), M7 (Data)
+    # Hart 4 Monitor: M8 (IF), M9 (Data)
     cores_info = [
-        ("Hart 0 (Core 0)", "RV64IM App Master\nM-Mode / S-Mode\nM0: Fetch | M5: Data\nPLIC[0,1] / RTC[0]"),
-        ("Hart 1 (Core 1)", "RV64IM Compute Hart\nDedicated Acceleration\nM1: Fetch | M6: Data\nPLIC[2,3] / RTC[1]"),
-        ("Hart 2 (Core 2)", "RV64IM Compute Hart\nDedicated Acceleration\nM2: Fetch | M7: Data\nPLIC[4,5] / RTC[2]"),
-        ("Hart 3 (Core 3)", "RV64IM Compute Hart\nDedicated Acceleration\nM3: Fetch | M8: Data\nPLIC[6,7] / RTC[3]"),
-        ("Hart 4 (Core 4)", "RV64IMAC Monitor\nReal-Time OS Supervisory\nM4: Fetch | M9: Data\nPLIC[8,9] / RTC[4]"),
+        ("Hart 0 (Core 0)", "RV64IM App Master\nM-Mode / S-Mode\nM0: Fetch | M4: Data\nPLIC[0,1] / RTC[0]"),
+        ("Hart 1 (Core 1)", "RV64IM Compute Hart\nDedicated Acceleration\nM1: Fetch | M5: Data\nPLIC[2,3] / RTC[1]"),
+        ("Hart 2 (Core 2)", "RV64IM Compute Hart\nDedicated Acceleration\nM2: Fetch | M6: Data\nPLIC[4,5] / RTC[2]"),
+        ("Hart 3 (Core 3)", "RV64IM Compute Hart\nDedicated Acceleration\nM3: Fetch | M7: Data\nPLIC[6,7] / RTC[3]"),
+        ("Hart 4 (Core 4)", "RV64IMAC Monitor\nReal-Time OS Supervisory\nM8: Fetch | M9: Data\nPLIC[8,9] / RTC[4]"),
+    ]
+
+    core_masters = [
+        (0, 4),  # Hart 0
+        (1, 5),  # Hart 1
+        (2, 6),  # Hart 2
+        (3, 7),  # Hart 3
+        (8, 9),  # Hart 4 Monitor
     ]
 
     for idx, (title, details) in enumerate(cores_info):
         cx = start_x + idx * spacing
-        c.draw_container_box(cx, core_y, core_w, core_h, title, subtitle=details, header_h=58, font_size=7.5)
+        c.draw_container_box(cx, core_y, core_w, core_h, title, subtitle=details, header_h=56, font_size=7.5)
         
         # Internal core details boxes
-        c.draw_block(cx + 8, core_y + 68, core_w - 16, 25, "5-Stage Pipeline\nIF-ID-EX-MEM-WB", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 98, core_w - 16, 25, "L1I: 32KB | L1D: 32KB\nAXI4 Fetch/Load-Store", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 128, core_w - 16, 25, "Privilege & CSR Unit\nMSTATUS / MEPC / MCAUSE", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 158, core_w - 16, 25, "MMU Sv39 / 64-TLB\n3-Level Page Table Walk", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 188, core_w - 16, 25, "AXI4-M Initiators\nDual 64-bit Master Ports", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 58, core_w - 16, 22, "5-Stage Pipeline\nIF-ID-EX-MEM-WB", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 84, core_w - 16, 22, "L1I: 32KB | L1D: 32KB\nAXI4 Fetch/Load-Store", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 110, core_w - 16, 22, "Privilege & CSR Unit\nMSTATUS / MEPC / MCAUSE", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 136, core_w - 16, 22, "MMU Sv39 / 64-TLB\n3-Level Page Table Walk", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 162, core_w - 16, 22, "AXI4-M Initiators\nDual 64-bit Master Ports", font_size=6.8)
 
-        # AXI4 Master buses leaving bottom of each core
+        # AXI4 Master buses leaving bottom of each core with exact RTL Master IDs
+        im_id, dm_id = core_masters[idx]
         c.draw_manhattan_bus([(cx + 35, core_y + core_h), (cx + 35, 355)], arrow="end", slash=False)
-        c.text(cx + 31, 342, f"M{idx}", font_size=6.5, font_weight="bold", text_anchor="end")
+        c.text(cx + 31, 342, f"M{im_id}", font_size=6.5, font_weight="bold", text_anchor="end")
         
         c.draw_manhattan_bus([(cx + 100, core_y + core_h), (cx + 100, 355)], arrow="end", slash=False)
-        c.text(cx + 104, 342, f"M{idx+5}", font_size=6.5, font_weight="bold", text_anchor="start")
+        c.text(cx + 104, 342, f"M{dm_id}", font_size=6.5, font_weight="bold", text_anchor="start")
 
     # Shared L2 Cache Bar
     c.draw_block(45, 355, 740, 36, "Shared L2 Cache Subsystem (512KB, 4-Way Set-Associative, MESI Snooping Protocol)", 
-                 subtitle="Aggregates M0..M9 Core Traffic | Connects to AXI4 Crossbar Slave Port S0", font_size=7.5)
+                 subtitle="Aggregates Core Master Traffic (M0..M9) | Connects to AXI4 Crossbar Slave Port S0", font_size=7.5)
 
-    # PLIC & RTC Interrupt distribution bus on top
-    c.draw_bus_backbone(45, 58, 740, 18, "PLIC External Interrupt Bus (10 Contexts: M/S Mode) & RTC Timer IRQ Bus (5 Harts)", orientation="horizontal")
+    # PLIC & RTC Interrupt distribution bus on top (clears subsystem boundary title at y=69)
+    c.draw_bus_backbone(45, 80, 740, 18, "PLIC External Interrupt Bus (10 Contexts: M/S Mode) & RTC Timer IRQ Bus (5 Harts)", orientation="horizontal")
     
     # Interrupt drop lines to each core
     for idx in range(5):
         cx = start_x + idx * spacing + core_w / 2
-        c.draw_manhattan_bus([(cx, 76), (cx, core_y)], arrow="end", slash=False)
+        c.draw_manhattan_bus([(cx, 98), (cx, core_y)], arrow="end", slash=False)
 
     # Footnotes
     notes = [

@@ -148,34 +148,92 @@ class CadCanvas:
             else:
                 self.text(x + w/2, y + h/2, title, font_size=8.0, font_weight="bold")
 
-    def draw_manhattan_bus(self, points, stroke_width=1.2, arrow="end", label="", bus_width="", slash=False, slash_idx=0, slash_offset=0.5):
+    def draw_terminal_block(self, x, y, w, h, title, subtitle="", direction="in", font_size=6.8):
+        """
+        Terminal station block for external or cross-subsystem input/output signals.
+        Renders a standardized CAD terminal station ensuring signals never start or
+        terminate in empty space.
+        """
+        fill = "#f8fafc"
+        self.rect(x, y, w, h, fill=fill, stroke="#000000", stroke_width=1.2)
+        if direction == "in":
+            # Chevron notch pointing right on right edge
+            self.polyline([(x + w, y + h*0.25), (x + w - 4, y + h*0.5), (x + w, y + h*0.75)], stroke="#000000", stroke_width=1.0)
+        elif direction == "out":
+            # Chevron notch pointing right on left edge
+            self.polyline([(x, y + h*0.25), (x + 4, y + h*0.5), (x, y + h*0.75)], stroke="#000000", stroke_width=1.0)
+            
+        lines = [l.strip() for l in title.split("\n") if l.strip()]
+        if subtitle:
+            lines.extend([l.strip() for l in subtitle.split("\n") if l.strip()])
+        total = len(lines)
+        spacing = 9.2 if total >= 3 else 11.0
+        start_y = y + (h - (total - 1) * spacing) / 2
+        for idx, l_str in enumerate(lines):
+            weight = "bold" if idx == 0 else "normal"
+            fsize = font_size if idx == 0 else max(6.0, font_size - 0.8)
+            col = "#000000" if idx == 0 else "#334155"
+            self.text(x + w/2, start_y + idx * spacing, l_str, font_size=fsize, font_weight=weight, fill=col)
+
+    def draw_manhattan_bus(self, points, stroke_width=1.2, arrow="end", label="", bus_width="", 
+                           slash=False, slash_idx=0, slash_offset=None, label_offset=None,
+                           custom_slash_pos=None, custom_label_pos=None):
         m_start = "arrow-rev" if arrow in ("start", "both") else None
         m_end = "arrow" if arrow in ("end", "both") else None
         self.polyline(points, stroke="#000000", stroke_width=stroke_width, fill="none",
                       marker_start=m_start, marker_end=m_end)
 
-        if slash and len(points) >= 2 and slash_idx < len(points) - 1:
-            p1 = points[slash_idx]
-            p2 = points[slash_idx + 1]
-            mx = p1[0] + (p2[0] - p1[0]) * slash_offset
-            my = p1[1] + (p2[1] - p1[1]) * slash_offset
+        # Disjoint offsets when both slash and label exist
+        if slash_offset is None:
+            slash_offset = 0.35 if (slash and label) else 0.5
+        if label_offset is None:
+            label_offset = 0.65 if (slash and label) else 0.5
+
+        if slash and (custom_slash_pos or (len(points) >= 2 and slash_idx < len(points) - 1)):
+            if custom_slash_pos:
+                mx, my = custom_slash_pos
+                is_horiz = True
+            else:
+                p1 = points[slash_idx]
+                p2 = points[slash_idx + 1]
+                mx = p1[0] + (p2[0] - p1[0]) * slash_offset
+                my = p1[1] + (p2[1] - p1[1]) * slash_offset
+                is_horiz = abs(p1[1] - p2[1]) < 2
             
+            # White halo behind slash line
+            self.rect(mx - 4, my - 5, 8, 10, fill="#ffffff", stroke="none")
             self.line(mx - 3.5, my + 4.5, mx + 3.5, my - 4.5, stroke="#000000", stroke_width=1.2)
             lbl = f"/{bus_width}" if bus_width and not bus_width.startswith("/") else bus_width
-            if abs(p1[1] - p2[1]) < 2:
+            lbl_w = max(10, len(lbl) * 5.5 + 4)
+            if is_horiz:
+                self.rect(mx - lbl_w/2, my - 13, lbl_w, 9, fill="#ffffff", stroke="none")
                 self.text(mx, my - 8, lbl, font_size=6.8, font_weight="bold")
             else:
+                self.rect(mx + 6, my - 5, lbl_w, 10, fill="#ffffff", stroke="none")
                 self.text(mx + 8, my, lbl, font_size=6.8, font_weight="bold", text_anchor="start")
 
-        elif label and len(points) >= 2 and slash_idx < len(points) - 1:
-            p1 = points[slash_idx]
-            p2 = points[slash_idx + 1]
-            mx = p1[0] + (p2[0] - p1[0]) * slash_offset
-            my = p1[1] + (p2[1] - p1[1]) * slash_offset
-            if abs(p1[1] - p2[1]) < 2:
-                self.text(mx, my - 6, label, font_size=6.8, font_weight="normal")
+        if label and (custom_label_pos or (len(points) >= 2 and slash_idx < len(points) - 1)):
+            if custom_label_pos:
+                lx, ly = custom_label_pos
+                is_horiz = True
             else:
-                self.text(mx + 6, my, label, font_size=6.8, font_weight="normal", text_anchor="start")
+                p1 = points[slash_idx]
+                p2 = points[slash_idx + 1]
+                lx = p1[0] + (p2[0] - p1[0]) * label_offset
+                ly = p1[1] + (p2[1] - p1[1]) * label_offset
+                is_horiz = abs(p1[1] - p2[1]) < 2
+            lbl_w = max(12, len(label) * 5.2 + 6)
+            if is_horiz:
+                # If both slash and label exist on horizontal line, put label BELOW the line to guarantee zero collision!
+                if slash:
+                    self.rect(lx - lbl_w/2, ly + 2, lbl_w, 10, fill="#ffffff", stroke="none")
+                    self.text(lx, ly + 9, label, font_size=6.8, font_weight="normal")
+                else:
+                    self.rect(lx - lbl_w/2, ly - 11, lbl_w, 9, fill="#ffffff", stroke="none")
+                    self.text(lx, ly - 6, label, font_size=6.8, font_weight="normal")
+            else:
+                self.rect(lx + 4, ly - 5, lbl_w, 10, fill="#ffffff", stroke="none")
+                self.text(lx + 6, ly, label, font_size=6.8, font_weight="normal", text_anchor="start")
 
     def draw_subdivided_regfile(self, x, y, w, h, bank_a_name, bank_b_name, regs_a, regs_b):
         self.rect(x, y, w, h, fill="#ffffff", stroke="#000000", stroke_width=1.5)

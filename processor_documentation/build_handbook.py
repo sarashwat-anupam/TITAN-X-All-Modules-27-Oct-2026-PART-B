@@ -43,6 +43,14 @@ def build_cad_figures():
         sys.exit(res.returncode)
     print(res.stdout.strip())
 
+    print("--> Running Automated CAD Diagram Linter Gatekeeper...")
+    lint_script = os.path.join(TOOLS_DIR, "lint_cad_diagrams.py")
+    res_lint = subprocess.run([sys.executable, lint_script], capture_output=True, text=True)
+    if res_lint.returncode != 0:
+        print("CAD Linter Gatekeeper FAILED:\n" + res_lint.stdout + "\n" + res_lint.stderr, file=sys.stderr)
+        sys.exit(res_lint.returncode)
+    print(res_lint.stdout.strip())
+
 def assemble_markdown():
     print("--> Assembling modular sections...")
     sections_content = []

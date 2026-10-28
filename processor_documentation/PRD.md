@@ -64,3 +64,32 @@ Every module dossier and CAD diagram must pass:
   - Zero ungrounded features or synthetic registers.
   - TI CAD vector diagrams throughout.
   - Headless Chrome PDF compilation passes without error.
+
+### [US-07] CAD Vector Engine Hardening & Terminal Station Infrastructure
+- **Scope**: Upgrade `cad_engine.py` with `draw_terminal_block`, minimum 35px boundary header clearances, slash halo padding rects, and line endpoint validation.
+- **Acceptance Criteria**: Zero slash-on-text collisions, standardized terminal blocks for all external and cross-stage connections.
+
+### [US-08] Core Processing Pipeline Figures Refactor (Figs 3-1 to 3-6)
+- **Scope**: Refactor all 6 core pipeline CAD figures (`figures_section_03.py`).
+- **Acceptance Criteria**:
+  - Eliminate floating wires into MUX A/B and branch condition line in Fig 3-1.
+  - Connect PC output directly to ARADDR in Fig 3-2; expand header clearance.
+  - Add WB Stage Ingest Station in Fig 3-3; route buses cleanly around Control Word Decoder; replace `rv_hazard.v` with `rv_core_top.v:295-310`.
+  - Add input stations in Fig 3-4; verify Fig 3-5 and 3-6.
+
+### [US-09] SoC Top, Interconnect & Peripheral Figures Refactor
+- **Scope**: Refactor figures in `figures_section_02.py`, `figures_section_04.py`, `figures_section_05.py`, `figures_section_06_07_08.py`.
+- **Acceptance Criteria**:
+  - Ground master IDs in Fig 2-2: Hart 0 (M0, M4), Hart 1 (M1, M5), Hart 2 (M2, M6), Hart 3 (M3, M7), Hart 4 (M8, M9).
+  - Ground Fig 5-1 masters and slaves to exact RTL (M0..M3 IF, M4..M7 D, M8 Mon IF, M9 Mon D, M10 GbE, M11 PCIe, M12 USB, M13..14 Tied; Slaves 3..8 DECERR).
+  - Ground Fig 6-2 to authentic video modules (`mipi_csi2_rx.v`, `isp_pipeline.v`, `hdmi_ctrl.v`).
+  - Expand header clearance and eliminate floating lines across all remaining figures.
+
+### [US-10] Automated CAD Diagram Linter (`lint_cad_diagrams.py`)
+- **Scope**: Create standalone validation tool parsing all 19 SVGs to check for line collisions, unconnected endpoints, and text-bounding box overlaps.
+- **Acceptance Criteria**: 100% passing across all 19 figures with 0 defects detected.
+
+### [US-11] Master Technical Handbook Re-compilation & Visual Proof Audit
+- **Scope**: Rebuild entire handbook via `build_handbook.py`, generate high-resolution PNGs via `pdftoppm`, and verify visual perfection against user screenshots.
+- **Acceptance Criteria**: Flawless PDF build, verified side-by-side against defect screenshots.
+

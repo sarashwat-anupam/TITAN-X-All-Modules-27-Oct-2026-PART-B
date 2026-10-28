@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" width="820" height="500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 510" width="840" height="510">
   <defs>
 
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -14,85 +14,129 @@
 
   </defs>
   <!-- Background -->
-  <rect x="0" y="0" width="820" height="500" fill="#ffffff" />
+  <rect x="0" y="0" width="840" height="510" fill="#ffffff" />
   
   <!-- CAD Diagram Content -->
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Application Core</text>
-  <text x="795.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Instruction Decode &amp; RegFile (`rv_decode.v`)</text>
-  <line x1="25.0" y1="30.0" x2="795.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Instruction Decode &amp; RegFile (`rv_decode.v`)</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
   <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-3. Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction</text>
-  <rect x="30.0" y="55.0" width="760.0" height="380.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <rect x="30.0" y="55.0" width="780.0" height="395.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="40.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Instruction Decode &amp; Register File Architecture (`rv_decode.v`)</text>
-  <rect x="45.0" y="90.0" width="115.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="102.5" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Instruction Latch</text>
-  <text x="102.5" y="120.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">INSTR [31:0]</text>
-  <text x="102.5" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(from IF/ID)</text>
-  <rect x="210.0" y="80.0" width="210.0" height="140.0" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
-  <line x1="210.0" y1="150.0" x2="420.0" y2="150.0" stroke="#000000" stroke-width="1.2" />
-  <text x="315.0" y="105.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Register File Bank A (Even Regs)</text>
-  <text x="315.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Even: x0, x2, x4, ... x30</text>
-  <text x="315.0" y="124.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual Read Port A (64-bit)</text>
-  <text x="315.0" y="175.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Register File Bank B (Odd Regs)</text>
-  <text x="315.0" y="185.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Odd: x1, x3, x5, ... x31</text>
-  <text x="315.0" y="194.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual Read Port B (64-bit)</text>
-  <polyline points="160.0,105.0 210.0,105.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="181.5" y1="109.5" x2="188.5" y2="100.5" stroke="#000000" stroke-width="1.2" />
-  <text x="185.0" y="97.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
-  <polyline points="160.0,135.0 210.0,135.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="181.5" y1="139.5" x2="188.5" y2="130.5" stroke="#000000" stroke-width="1.2" />
-  <text x="185.0" y="127.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
-  <polyline points="45.0,260.0 315.0,260.0 315.0,220.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="176.5" y1="264.5" x2="183.5" y2="255.5" stroke="#000000" stroke-width="1.2" />
-  <text x="180.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
-  <polyline points="45.0,290.0 345.0,290.0 345.0,220.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="191.5" y1="294.5" x2="198.5" y2="285.5" stroke="#000000" stroke-width="1.2" />
-  <text x="195.0" y="282.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
-  <rect x="45.0" y="175.0" width="115.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="102.5" y="181.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Immediate</text>
-  <text x="102.5" y="191.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Generator</text>
-  <text x="102.5" y="202.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- I-Type (Imm[11:0])</text>
-  <text x="102.5" y="212.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- S-Type (Store)</text>
-  <text x="102.5" y="223.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- B-Type (Branch)</text>
-  <text x="102.5" y="233.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- U/J-Type (LUI/JAL)</text>
-  <polyline points="102.0,150.0 102.0,175.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="98.5" y1="167.0" x2="105.5" y2="158.0" stroke="#000000" stroke-width="1.2" />
-  <text x="110.0" y="162.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/32</text>
-  <rect x="480.0" y="80.0" width="140.0" height="140.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="550.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Control Word</text>
-  <text x="550.0" y="118.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Decoder (`rv_decode.v`)</text>
-  <text x="550.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ALU Control [4:0]</text>
-  <text x="550.0" y="139.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Branch Type [2:0]</text>
-  <text x="550.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MemRead / MemWrite</text>
-  <text x="550.0" y="160.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RegWrite Enable</text>
-  <text x="550.0" y="171.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ALUSrcA / ALUSrcB</text>
-  <text x="550.0" y="181.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MemToReg Mux Select</text>
-  <text x="550.0" y="192.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Privilege Mode Check</text>
-  <polyline points="160.0,95.0 185.0,95.0 185.0,65.0 550.0,65.0 550.0,80.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="169.0" y1="99.5" x2="176.0" y2="90.5" stroke="#000000" stroke-width="1.2" />
-  <text x="172.5" y="87.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/7</text>
-  <rect x="480.0" y="245.0" width="140.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="550.0" y="256.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hazard Detection</text>
-  <text x="550.0" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Unit (`rv_hazard.v`)</text>
-  <text x="550.0" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Load-Use Detect</text>
-  <text x="550.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Control Hazard Flush</text>
-  <text x="550.0" y="298.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Multi-Cycle Stall</text>
-  <rect x="670.0" y="80.0" width="100.0" height="230.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.2" />
-  <text x="720.0" y="163.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ID/EX Pipeline Register</text>
-  <text x="720.0" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RS1 Data [63:0]</text>
-  <text x="720.0" y="184.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RS2 Data [63:0]</text>
-  <text x="720.0" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Immediate [63:0]</text>
-  <text x="720.0" y="205.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC [63:0]</text>
-  <text x="720.0" y="216.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RD Addr [4:0]</text>
-  <text x="720.0" y="226.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Control Vector [24:0]</text>
-  <polyline points="420.0,115.0 670.0,115.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="541.5" y1="119.5" x2="548.5" y2="110.5" stroke="#000000" stroke-width="1.2" />
-  <text x="545.0" y="107.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
-  <polyline points="420.0,185.0 670.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="541.5" y1="189.5" x2="548.5" y2="180.5" stroke="#000000" stroke-width="1.2" />
-  <text x="545.0" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
-  <polyline points="160.0,210.0 450.0,210.0 450.0,215.0 670.0,215.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <line x1="301.5" y1="214.5" x2="308.5" y2="205.5" stroke="#000000" stroke-width="1.2" />
-  <text x="305.0" y="202.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
-  <text x="35.0" y="455.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Register x0 is hardwired to 64'h0; writes to x0 are discarded without raising exceptions.</text>
-  <text x="35.0" y="467.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Register file supports asynchronous dual-port read and synchronous single-port write with internal bypass.</text>
+  <rect x="45.0" y="95.0" width="125.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="107.5" y="110.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Instruction Latch</text>
+  <text x="107.5" y="122.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">INSTR [31:0]</text>
+  <text x="107.5" y="134.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(from IF/ID)</text>
+  <rect x="45.0" y="165.0" width="125.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="107.5" y="176.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Immediate Generator</text>
+  <text x="107.5" y="187.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- I-Type (Imm[11:0])</text>
+  <text x="107.5" y="197.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- S-Type (Store)</text>
+  <text x="107.5" y="208.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- B-Type (Branch)</text>
+  <text x="107.5" y="218.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- U/J-Type (LUI/JAL)</text>
+  <polyline points="107.0,150.0 107.0,165.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="103.0" y="152.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="103.5" y1="162.0" x2="110.5" y2="153.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="113.0" y="152.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="115.0" y="157.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/32</text>
+  <rect x="45.0" y="245.0" width="125.0" height="65.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="170.0,261.2 166.0,277.5 170.0,293.8" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="107.5" y="268.3" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">WB Stage Ingest</text>
+  <text x="107.5" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RD Addr [4:0]</text>
+  <text x="107.5" y="286.7" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">WB Data [63:0]</text>
+  <rect x="215.0" y="80.0" width="205.0" height="140.0" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <line x1="215.0" y1="150.0" x2="420.0" y2="150.0" stroke="#000000" stroke-width="1.2" />
+  <text x="317.5" y="105.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Register File Bank A (Even Regs)</text>
+  <text x="317.5" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Even: x0, x2, x4, ... x30</text>
+  <text x="317.5" y="124.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual Read Port A (64-bit)</text>
+  <text x="317.5" y="175.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Register File Bank B (Odd Regs)</text>
+  <text x="317.5" y="185.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Odd: x1, x3, x5, ... x31</text>
+  <text x="317.5" y="194.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual Read Port B (64-bit)</text>
+  <polyline points="170.0,110.0 215.0,110.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="181.8" y="105.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="182.2" y1="114.5" x2="189.2" y2="105.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="178.2" y="97.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="185.8" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
+  <rect x="175.4" y="112.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="199.2" y="119.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RS1[4:0]</text>
+  <polyline points="170.0,135.0 215.0,135.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="181.8" y="130.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="182.2" y1="139.5" x2="189.2" y2="130.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="178.2" y="122.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="185.8" y="127.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
+  <rect x="175.4" y="137.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="199.2" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RS2[4:0]</text>
+  <polyline points="170.0,260.0 310.0,260.0 310.0,220.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="215.0" y="255.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="215.5" y1="264.5" x2="222.5" y2="255.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="211.5" y="247.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="219.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
+  <rect x="239.8" y="262.0" width="42.4" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="261.0" y="269.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RD[4:0]</text>
+  <polyline points="170.0,290.0 345.0,290.0 345.0,220.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="227.2" y="285.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="227.8" y1="294.5" x2="234.8" y2="285.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="221.0" y="277.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="231.2" y="282.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <rect x="246.9" y="292.0" width="73.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="283.8" y="299.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">WB Data[63:0]</text>
+  <rect x="465.0" y="240.0" width="160.0" height="105.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="545.0" y="266.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Control Word Decoder (`rv_decode.v`)</text>
+  <text x="545.0" y="276.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ALU Control [4:0] &amp; ALUSrc</text>
+  <text x="545.0" y="287.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Branch Type [2:0] &amp; Jump</text>
+  <text x="545.0" y="297.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MemRead / MemWrite Enable</text>
+  <text x="545.0" y="308.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RegWrite Enable &amp; Dest RD</text>
+  <text x="545.0" y="318.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Privilege Mode Check</text>
+  <polyline points="170.0,120.0 190.0,120.0 190.0,315.0 465.0,315.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="173.0" y="115.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="173.5" y1="124.5" x2="180.5" y2="115.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="169.5" y="107.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="177.0" y="112.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/7</text>
+  <rect x="288.4" y="327.0" width="63.2" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="320.0" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">OPCODE[6:0]</text>
+  <rect x="465.0" y="360.0" width="160.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="545.0" y="376.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hazard &amp; Stall Logic (`rv_decode.v`)</text>
+  <text x="545.0" y="387.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Load-Use Hazard Interlock</text>
+  <text x="545.0" y="397.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RAW Register Dependency Detect</text>
+  <text x="545.0" y="408.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Multi-Cycle Execution Freeze</text>
+  <rect x="675.0" y="80.0" width="115.0" height="345.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.2" />
+  <text x="732.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ID/EX Pipeline Register</text>
+  <text x="732.5" y="231.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RS1 Data [63:0]</text>
+  <text x="732.5" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RS2 Data [63:0]</text>
+  <text x="732.5" y="252.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Immediate [63:0]</text>
+  <text x="732.5" y="263.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC [63:0]</text>
+  <text x="732.5" y="273.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RD Addr [4:0]</text>
+  <text x="732.5" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Control Vector [24:0]</text>
+  <polyline points="420.0,110.0 675.0,110.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="505.2" y="105.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="505.8" y1="114.5" x2="512.8" y2="105.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="499.0" y="97.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="509.2" y="102.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <rect x="562.0" y="112.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="585.8" y="119.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RS1_DATA</text>
+  <polyline points="420.0,160.0 675.0,160.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="505.2" y="155.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="505.8" y1="164.5" x2="512.8" y2="155.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="499.0" y="147.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="509.2" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <rect x="562.0" y="162.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="585.8" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RS2_DATA</text>
+  <polyline points="170.0,195.0 195.0,195.0 195.0,226.0 675.0,226.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="536.0" y="221.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="536.5" y1="230.5" x2="543.5" y2="221.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="529.8" y="213.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="540.0" y="218.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <rect x="162.4" y="197.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="186.2" y="204.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">IMM_DATA</text>
+  <polyline points="625.0,275.0 675.0,275.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="638.5" y="270.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="639.0" y1="279.5" x2="646.0" y2="270.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="632.2" y="262.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="642.5" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/25</text>
+  <rect x="633.7" y="277.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="657.5" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">CTRL_VEC</text>
+  <polyline points="625.0,390.0 675.0,390.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="634.0" y="379.0" width="32.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="650.0" y="384.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">STALL</text>
+  <text x="35.0" y="465.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Register x0 is hardwired to 64'h0; writes to x0 are discarded without raising exceptions.</text>
+  <text x="35.0" y="477.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Register file supports asynchronous dual-port read and synchronous single-port write with internal bypass.</text>
 </svg>
