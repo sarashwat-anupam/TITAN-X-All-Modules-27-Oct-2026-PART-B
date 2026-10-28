@@ -6,7 +6,7 @@ fifo_async,Common Standard Cells,common/fifo_async/fifo_async.v,9,3,0,clk_sys (1
 reset_sync,Common Standard Cells,common/reset_sync/reset_sync.v,3,2,0,clk_sys (100 MHz),Active-Low Asynchronous,23,"Asynchronous assert, synchronous deassert power-on reset synchronizer"
 stdcell_stubs,Includes & Macros,includes/stdcell_stubs.v,4,2,0,clk_sys (100 MHz),Active-High / Synchronous,31,"Standard cell behavioral models (ICG, clock buffers, level shifters)"
 rv_fetch,CPU Frontend,frontend/rv_fetch/rv_fetch.v,10,6,0,clk_sys (100 MHz),Active-Low Asynchronous,168,"Instruction fetch engine with PC generation, alignment, and AXI4-Lite cache interface"
-rv_decode,CPU Frontend,frontend/rv_decode/rv_decode.v,10,23,0,clk_sys (100 MHz),Active-Low Asynchronous,334,"RV64GC instruction decoder, immediate generator, and control word sequencer"
+rv_decode,CPU Frontend,frontend/rv_decode/rv_decode.v,10,23,0,clk_sys (100 MHz),Active-Low Asynchronous,334,"RV64IM 32-bit instruction decoder, immediate generator, and control word sequencer"
 rv_icache,CPU Frontend,frontend/rv_icache/rv_icache.v,13,11,0,clk_sys (100 MHz),Active-Low Asynchronous,298,32KB 4-way set-associative VIPT L1 instruction cache with SECDED ECC
 rv_bpu,CPU Frontend,frontend/rv_bpu/rv_bpu.v,10,4,0,clk_sys (100 MHz),Active-Low Asynchronous,192,Branch Prediction Unit featuring Gshare 2-bit saturating counters and 16-entry RAS
 rv_execute,CPU Backend,backend/rv_execute/rv_execute.v,41,16,0,clk_sys (100 MHz),Active-Low Asynchronous,636,"Execution unit: 64-bit ALU, barrel shifter, Radix-4 multiplier, restoring divider"
@@ -24,7 +24,7 @@ rv_debug,CPU Backend,backend/rv_debug/rv_debug.v,18,17,0,clk_sys (100 MHz),Activ
 rv_monitor_core,CPU Backend,backend/rv_monitor_core/rv_monitor_core.v,20,20,0,clk_sys (100 MHz),Active-Low Asynchronous,206,"Dedicated RV64IMAC telemetry, fault detection, and watchdog security monitor core"
 clint,CPU Backend,backend/clint/clint.v,7,4,0,clk_sys (100 MHz),Active-Low Asynchronous,97,Core-Local Interruptor providing 64-bit real-time timer (mtime/mtimecmp) and software IPIs
 plic,CPU Backend,backend/plic/plic.v,8,3,0,clk_sys (100 MHz),Active-Low Asynchronous,105,Platform-Level Interrupt Controller routing 186 external interrupt lines with priority thresholding
-rv_core_top,CPU Backend,backend/rv_core_top/rv_core_top.v,24,28,0,clk_sys (100 MHz),Active-Low Asynchronous,314,"Complete single-core RV64GC integrated pipeline integrating frontend, backend, caches, MMU, CSRs"
+rv_core_top,CPU Backend,backend/rv_core_top/rv_core_top.v,24,28,0,clk_sys (100 MHz),Active-Low Asynchronous,314,"64-bit RV64IM + Zicsr in-order 5-stage CPU core with direct uncached AXI4 master interface"
 axi4_crossbar,Interconnect Fabric,interconnect/axi4_crossbar/axi4_crossbar.v,26,23,0,clk_sys (100 MHz),Active-Low Asynchronous,482,High-performance 15-Master x 9-Slave non-blocking AXI4 crossbar switch matrix
 apb_bridge,Interconnect Fabric,interconnect/apb_bridge/apb_bridge.v,14,14,0,clk_sys (100 MHz),Active-Low Asynchronous,185,AXI4-Lite to APB4 bridge converting 64-bit burst transactions to 32-bit APB transfers
 axi4_to_ahb,Interconnect Fabric,interconnect/axi4_to_ahb/axi4_to_ahb.v,16,16,0,clk_sys (100 MHz),Active-Low Asynchronous,125,AXI4 to AHB-Lite bus bridge with burst size conversion and error propagation

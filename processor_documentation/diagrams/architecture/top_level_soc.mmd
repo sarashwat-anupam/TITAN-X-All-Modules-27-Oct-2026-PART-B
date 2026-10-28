@@ -1,97 +1,38 @@
 flowchart TB
-    subgraph CoreCluster["Heterogeneous Multi-Core Processing Subsystem"]
-        Core0["Core 0: RV64GC<br/>(32KB I$ / 32KB D$)"]
-        Core1["Core 1: RV64GC<br/>(32KB I$ / 32KB D$)"]
-        Core2["Core 2: RV64GC<br/>(32KB I$ / 32KB D$)"]
-        Core3["Core 3: RV64GC<br/>(32KB I$ / 32KB D$)"]
-        MonCore["Security Core: RV64IMAC<br/>(System Telemetry & Monitor)"]
-        CLINT["CLINT<br/>Timer & Software IPI"]
-        PLIC["PLIC<br/>186 External Interrupts"]
+    subgraph Masters["AXI4 Bus Masters (Initiators)"]
+        direction TB
+        subgraph Cores["Heterogeneous Compute Cluster (Harts 0..4)"]
+            direction LR
+            C0["Hart 0: RV64IM<br/>M0: Fetch | M4: Data"] --- C1["Hart 1: RV64IM<br/>M1: Fetch | M5: Data"] --- C2["Hart 2: RV64IM<br/>M2: Fetch | M6: Data"] --- C3["Hart 3: RV64IM<br/>M3: Fetch | M7: Data"] --- C4["Hart 4: RV64IMAC<br/>M8: Fetch | M9: Data"]
+        end
+        subgraph DMA["High-Speed DMA Initiators"]
+            direction LR
+            DM10["GbE MAC<br/>M10 (DMA)"] --- DM11["PCIe Gen2<br/>M11 (DMA)"] --- DM12["USB 2.0 OTG<br/>M12 (DMA)"] --- DM_UN["M13 & M14<br/>(Tied Low in RTL)"]
+        end
     end
 
-    subgraph Interconnect["AXI4 Crossbar Fabric (15M x 9S @ 100-200 MHz)"]
-        XBAR["Non-Blocking AXI4 Crossbar Matrix<br/>64-bit Data / 40-bit Physical Address"]
-        QoS["QoS Controller<br/>Traffic Bandwidth Limiter"]
-        MPU["Interconnect MPU<br/>Memory Firewall"]
+    subgraph Fabric["System Interconnect Matrix"]
+        XBAR["15-Master x 9-Slave Non-Blocking AXI4 Crossbar (axi4_crossbar.v)<br/>64-bit Data Bus | 40-bit Physical Address | Queue-Based Tracking"]
     end
 
-    subgraph MemoryHierarchy["Coherent Memory & Storage Subsystem"]
-        L2["2MB Shared L2 Cache<br/>4-Way Set-Associative"]
-        Snoop["MESI Snoop Filter<br/>Directory Coherence"]
-        DDRCtrl["DDR4 SDRAM Controller<br/>Bank-Aware Scheduler"]
-        DDRPHY["DFI 4.0 DDR4 PHY<br/>64-bit DQ @ 2400 MT/s"]
-        BootROM["AXI BootROM (64KB)<br/>0x1000_0000"]
+    subgraph Targets["AXI4 Bus Slaves (Targets)"]
+        direction TB
+        subgraph Memory["Main Memory & Boot Slaves"]
+            direction LR
+            S0["Slave 0: DDR4 SDRAM Controller<br/>0x8000_0000 - 0xFFFF_FFFF (2GB)"] --- S2["Slave 2: On-Chip BootROM<br/>0x1000_0000 - 0x1FFF_FFFF (256MB)"]
+        end
+        subgraph APB["Slave 1: Synchronous APB Peripheral Bridge (0x4000_0000)"]
+            direction LR
+            P_UART["5x 16550 UARTs<br/>(0x4000_0000..4000)"] --- P_CAN["2x CAN 2.0B<br/>(0x400B..400C)"] --- P_RTC["32.768 kHz RTC<br/>(Drives timer_irq)"] --- P_SEC["Crypto Enclave<br/>(AES, DRBG, Boot)"] --- P_VID["Video Control<br/>(MIPI, ISP, HDMI)"]
+        end
+        subgraph Unmapped["Slaves 3..8: Unmapped Space"]
+            DEC["Hardware DECERR Responders<br/>(Slaves 3-8 return 2'b11 DECERR & 0xDEAD_DEAD_DEAD_DEAD)"]
+        end
     end
 
-    subgraph Peripherals["Industrial Peripheral & Expansion Subsystem"]
-        APB["AXI4-to-APB4 Bridge<br/>0x4000_0000"]
-        UART["5x 16550 UARTs<br/>(Console & Comm)"]
-        CAN["2x CAN 2.0B Controller"]
-        RTC["32.768 kHz RTC"]
-        WDT["Windowed Watchdog"]
-        SPI["Quad-SPI / SPI Master"]
-        I2C["I2C Fast Mode Master"]
-        GPIO["32-bit GPIO Controller"]
-    end
-
-    subgraph HighSpeedIO["High-Speed Networking & Expansion"]
-        GbE["Gigabit Ethernet MAC<br/>Scatter-Gather DMA"]
-        PCIe["PCIe Gen2 x1 Controller<br/>PIPE Interface"]
-        USB["USB 2.0 OTG Link<br/>ULPI Interface"]
-    end
-
-    subgraph SecurityEnclave["Hardware Root-of-Trust & Security Enclave"]
-        SecBoot["Secure Boot Verifier<br/>ECDSA / SHA-256"]
-        AES["AES-128/192/256 Engine"]
-        SHA["SHA-256 Hash Accelerator"]
-        TRNG["True Random Number Gen"]
-        DRBG["NIST SP 800-90A DRBG"]
-        ENVM["Secure eNVM / OTP Fuses"]
-    end
-
-    subgraph VisionPipeline["High-Definition Vision & Display Pipeline"]
-        MIPI["4-Lane MIPI CSI-2 RX"]
-        ISP["Hardware Bayer ISP"]
-        VDMA["Triple-Buffer VDMA"]
-        HDMI["HDMI 1.4 TMDS Transmitter<br/>1080p60 Pixel Engine"]
-    end
-
-    Core0 -->|M0: IMEM, M4: DMEM| XBAR
-    Core1 -->|M1: IMEM, M5: DMEM| XBAR
-    Core2 -->|M2: IMEM, M6: DMEM| XBAR
-    Core3 -->|M3: IMEM, M7: DMEM| XBAR
-    MonCore -->|M8: IMEM, M9: DMEM| XBAR
-    GbE -->|M10: Ethernet DMA| XBAR
-    PCIe -->|M11: PCIe DMA| XBAR
-    USB -->|M12: USB DMA| XBAR
-    VDMA -->|M13: Video DMA| XBAR
-
-    XBAR -->|S0: 0x8000_0000| DDRCtrl
-    XBAR -->|S1: 0x4000_0000| APB
-    XBAR -->|S2: 0x1000_0000| BootROM
-    XBAR -->|S3: 0x0000_0000| L2
-
-    L2 <--> Snoop
-    Snoop -.->|Coherence Invalidation| Core0
-    Snoop -.->|Coherence Invalidation| Core1
-    Snoop -.->|Coherence Invalidation| Core2
-    Snoop -.->|Coherence Invalidation| Core3
-    DDRCtrl <--> DDRPHY
-
-    APB --> UART
-    APB --> CAN
-    APB --> RTC
-    APB --> WDT
-    APB --> SPI
-    APB --> I2C
-    APB --> GPIO
-    APB --> SecBoot
-    APB --> AES
-    APB --> DRBG
-    APB --> ENVM
-    APB --> MIPI
-    APB --> ISP
-    APB --> HDMI
-
-    MIPI --> ISP --> VDMA --> DDRCtrl
-    VDMA --> HDMI
+    Cores ==>|M0..M9| XBAR
+    DMA ==>|M10..M12| XBAR
+    XBAR ==>|S0| S0
+    XBAR ==>|S1| APB
+    XBAR ==>|S2| S2
+    XBAR ==>|S3..S8| DEC

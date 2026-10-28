@@ -1,14 +1,20 @@
 flowchart LR
-    subgraph Video_Pipeline["Monolithic Video Processing Pipeline"]
-        MIPI["mipi_csi2_rx<br/>4-Lane D-PHY Deserializer<br/>(800 Mbps/lane)"]
-        ISP["isp_pipeline<br/>Bayer CFA Demosaicing<br/>Gamma & White Balance"]
-        VDMA["vdma<br/>Triple-Buffer Circular Swap<br/>64-bit AXI4 Burst Master"]
-        HDMI["hdmi_ctrl<br/>TMDS 8b/10b Serializer<br/>1080p60 Pixel Clock"]
+    subgraph Camera["Camera Sensor Interface"]
+        DPHY["4-Lane D-PHY RX<br/>mipi_rxbyteclkhs = 100 MHz"]
+        MIPI["mipi_csi2_rx.v<br/>Packet Header Unpack & ECC Check"]
     end
 
-    Camera["External MIPI Camera"] --> MIPI
-    MIPI -->|AXI4-Stream Raw Bayer| ISP
-    ISP -->|AXI4-Stream 24-bit RGB| VDMA
-    VDMA <-->|Framebuffer Write / Read| DDR4["DDR4 SDRAM"]
-    VDMA -->|AXI4-Stream Display Scan| HDMI
-    HDMI --> Display["HDMI 1.4 Display (1080p60)"]
+    subgraph ColorProcessing["Image Signal Processor"]
+        ISP["isp_pipeline.v<br/>Bayer CFA Demosaic (3x3)<br/>Black Level & Gamma Correction"]
+    end
+
+    subgraph Display["HDMI 1.4 TMDS Output"]
+        HDMI["hdmi_ctrl.v<br/>8b/10b Serializer<br/>1080p60 Pixel Clock"]
+        TMDS_PINS["HDMI TMDS Pins<br/>tmds_clk_p/n<br/>tmds_data_p/n[2:0]"]
+    end
+
+    DPHY --> MIPI
+    MIPI -->|AXI-Stream (isp_tdata)| ISP
+    ISP -.->|m_axis_tdata UNCONNECTED in top| Floating[Floating Port]
+    TiedZero[Inputs Tied to 32'h0] -.->|s_axis_tdata| HDMI
+    HDMI --> TMDS_PINS

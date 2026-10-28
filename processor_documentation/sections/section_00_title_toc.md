@@ -1,106 +1,82 @@
 # SMVDU TITAN-X SoC Technical Handbook
-## Architectural Specification, RTL Implementation, Verification Evidence & Integration Manual
+## Verified Architecture, RTL Implementation, Verification Evidence & Subsystem Integration Manual
 
 ---
 
-**Document ID:** SMVDU-TITAN-X-DS-2026-REV3  
-**Classification:** Technical Reference Manual / Open-Silicon Publication  
+**Document ID:** SMVDU-TITAN-X-TRM-2026-REV4  
+**Classification:** Engineering Technical Reference Manual  
 **Author:** Shri Mata Vaishno Devi University (SMVDU) SoC Design & Verification Engineering Team  
-**Target RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit Clean)  
+**RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit `08c2613`)  
 **Publication Date:** October 28, 2026  
-**License:** CERN-OHL-W / Apache 2.0 Open Hardware  
+**Document Status:** Rebuilt from Ground-Truth RTL Evidence  
 
 ---
 
 ### Executive Summary
 
-The **SMVDU TITAN-X SoC** is a 64-bit multi-core heterogeneous system-on-chip architected for high-performance edge computing, secure industrial automation, and vision intelligence. Fabricated on an open-source standard cell target (SkyWater 130nm / TSMC 180nm macros), TITAN-X integrates four 64-bit RISC-V application cores (`RV64GC`) with an independent security monitor core (`RV64IMAC`), coupled through a non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix.
+The **SMVDU TITAN-X SoC** is a 64-bit multi-core heterogeneous RISC-V system-on-chip architected for embedded industrial control, edge communications, and vision processing. This Technical Reference Manual documents the actual implemented synthesizable RTL baseline across 71 Verilog modules, distinguishing between modules integrated into the monolithic SoC top-level (`titan_x_top.v`) and standalone leaf IP modules verified in isolation.
 
-The architecture features a multi-tiered coherent memory hierarchy comprising 32KB L1 instruction and data caches per core, a unified 2MB 4-way set-associative L2 cache with directory-based snoop filtering, and a high-throughput DDR4-2400 memory controller with bank-conflict-aware scheduling. Peripherals encompass dual Gigabit Ethernet, PCI Express Gen2 x1, USB 2.0 On-The-Go, MIPI CSI-2 4-lane camera receiver, real-time image signal processor (ISP), and 1080p60 HDMI 1.4 TMDS transmitter. Hardware root-of-trust security is established through an autonomous cryptographic enclave executing hardware AES-256, SHA-256, ECDSA P-256 signature verification, and NIST SP 800-90A random bit generation.
-
-This Technical Handbook serves as the authoritative, definitive reference for the microprocessor. Every architectural parameter, timing diagram, register map, finite-state machine, and datapath equation presented herein is extracted directly from the 71 verified synthesizable RTL modules and backed by 110 self-checking testbenches, formal Z3 proofs, and UVM constrained-random suites.
+The monolithic SoC baseline integrates:
+- **Heterogeneous Compute Cluster**: 4x 64-bit RISC-V application cores (`rv_core_top`) executing the **RV64IM + Zicsr** instruction set, alongside 1x dedicated security and power monitor core (`rv_monitor_core`) executing **RV64IMAC**. Cores interface to the system interconnect as direct, uncached AXI4 masters.
+- **System Interconnect**: A non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix (`axi4_crossbar`), with active address routing to DDR4 SDRAM (`0x8000_0000`), APB Peripherals (`0x4000_0000`), and on-chip BootROM (`0x1000_0000`). Unmapped slave slots (Slaves 3–8) are secured by internal hardware DECERR responders.
+- **DDR4 Memory Controller**: High-throughput memory controller (`ddr_ctrl_top`) with bank-conflict-aware command scheduling (`ddr_scheduler`) and physical interface (`ddr_phy_if`).
+- **Interrupt Infrastructure**: Platform-Level Interrupt Controller (`plic`) arbitrating 186 external interrupt lines across 10 target contexts (5 harts x Machine & Supervisor modes), with core timer interrupts driven by the Real-Time Clock (`rtc`).
+- **Integrated Peripherals & Accelerators**: 5x 16550 UARTs, 2x Bosch CAN 2.0B controllers, Gigabit Ethernet MAC (`gem_ethernet`), PCI Express Gen2 x1 endpoint (`pcie_top`), USB 2.0 OTG (`usb_otg`), hardware AES cipher engine, DRBG random bit generator, Secure Boot authenticator (`secure_boot`), MIPI CSI-2 RX, ISP pipeline, and HDMI 1.4 TMDS transmitter.
+- **Standalone Subsystem IP Library**: The repository further contains 25 standalone, unit-verified IP modules—including 32KB L1 instruction and data caches, Sv39 virtual memory MMU/TLB/PTW, 16-region PMP, IEEE 754 double-precision FPU, Gshare branch predictor, Core-Local Interruptor (CLINT), Video DMA (VDMA), and storage controllers (QSPI, eMMC)—which are fully verified via self-checking testbenches and documented herein for system integration.
 
 ---
 
 ### Table of Contents
 
 - **Part I: Processor Specification Sheet**
-  - 1.1 Microarchitectural Overview & Silicon Target
-  - 1.2 Absolute Maximum Ratings & Operating Envelopes
-  - 1.3 Target Clock Frequencies & Multi-Domain Clock Trees
-  - 1.4 Power-Domain Architecture & Clock Gating Efficiency
-  - 1.5 Microarchitecture Status & Verification Closure Matrix
-- **Part II: Chip Architecture**
-  - 2.1 Top-Level SoC Block Diagram & Hierarchy
-  - 2.2 Heterogeneous Multi-Core Cluster (4x RV64GC + 1x RV64IMAC)
-  - 2.3 Non-Blocking 15x9 AXI4 Interconnect Switch Fabric
-  - 2.4 Complete System Memory Aperture & Peripheral Address Map
-  - 2.5 Clock, Reset & Power Management Infrastructure
-- **Part III: RTL Design and Major Module Explanations**
-  - 3.1 Standardized 9-Part Documentation Architecture
-  - 3.2 CPU Frontend Subsystem (`rv_fetch`, `rv_decode`, `rv_icache`, `rv_bpu`)
-  - 3.3 CPU Backend Execution & Memory Subsystem (`rv_execute`, `rv_mem`, `rv_writeback`, `rv_regfile`, `rv_csr`, `rv_dcache`, `rv_fpu`)
-  - 3.4 Virtual Memory & Security Management (`rv_mmu`, `rv_tlb`, `rv_ptw`, `rv_pmp`)
-  - 3.5 Interrupt Architecture & Telemetry (`clint`, `plic`, `rv_debug`, `rv_monitor_core`)
-  - 3.6 Memory & DDR4 Subsystem (`l2_cache_top`, `l2_cache_ctrl`, `l2_tag_array`, `l2_data_array`, `l2_snoop_filter`, `ddr_ctrl_top`, `ddr_scheduler`, `ddr_phy_if`)
-  - 3.7 Interconnect & Bridge Fabric (`axi4_crossbar`, `apb_bridge`, `axi4_to_ahb`, `ahb_to_apb`, `qos_controller`, `mpu`, `mmu_arbiter`, `axi4_burst_to_lite`)
-  - 3.8 Industrial Peripherals, Video & Cryptographic Enclave
-- **Part IV: Datapath and Control-Path Architecture**
-  - 4.1 64-bit Integer ALU & Arithmetic Datapath
-  - 4.2 Barrel Shifter & Multi-Cycle Multiply/Divide Logic
-  - 4.3 Double-Precision IEEE 754 Floating-Point Datapath
-  - 4.4 Instruction Decode Multiplexer Select Truth Tables
-- **Part V: Instruction Set and Execution**
-  - 5.1 RV64GC Base and Extension Instruction Coverage
-  - 5.2 Cycle-Accurate Instruction Latency & Throughput Table
-  - 5.3 Privileged Machine & Supervisor CSR Register Files
-- **Part VI: Finite-State Machines and Control Sequencing**
-  - 6.1 Comprehensive FSM Inventory & State Encodings
-  - 6.2 Instruction Fetch & Cache Refill State Sequences
-  - 6.3 L2 Coherency & Snooping FSMs
-  - 6.4 DDR4 SDRAM Command Scheduler 8-Bank State Engines
-  - 6.5 Peripheral & Bridge FSM State Transitions
-- **Part VII: Pipelining and Hazard Management**
-  - 7.1 Classical 5-Stage In-Order Pipeline Organization
-  - 7.2 Data Hazard Detection & Triple-Bypass Forwarding Network
-  - 7.3 Load-Use Interlocks & Structural Multiplier Stalls
-  - 7.4 Branch Prediction Mispredict Penalty & Pipeline Flush Sequencing
-- **Part VIII: Reset, Boot, Interrupts, and Exceptions**
-  - 8.1 Power-On Reset Deassertion Sequencing & Clock Domain Handshake
-  - 8.2 Hardware Root-of-Trust Secure Boot & BootROM Zero-Stage Loader
-  - 8.3 Core-Local Interruptor (CLINT) Real-Time Timer & IPI
-  - 8.4 Platform-Level Interrupt Controller (PLIC) Multi-Core Arbitration
-  - 8.5 Trap Entry, Exception Vectoring & MRET State Restoration
-- **Part IX: Memory, Interconnect, Cache, and Coherency**
-  - 9.1 L1 Harvard Cache Subsystem (32KB I-Cache / 32KB D-Cache)
-  - 9.2 Shared Unified 2MB L2 Cache Architecture
-  - 9.3 Directory-Based Hardware Snoop Filter & MESI Protocol
-  - 9.4 High-Speed Multi-Bank DDR4 Controller & DFI 4.0 Interface
-  - 9.5 APB4 Peripheral Subsystem Decoding Matrix
-- **Part X: Other Important Functional Units**
-  - 10.1 Hardware Cryptographic Accelerators (AES-256, SHA-256, ECDSA, TRNG, DRBG)
-  - 10.2 High-Definition Video Pipeline (MIPI CSI-2, ISP Engine, VDMA, HDMI TMDS)
-  - 10.3 High-Speed Serial Interfaces (Gigabit Ethernet, PCIe Gen2, USB 2.0 OTG)
-- **Part XI: Verification Architecture and Evidence**
-  - 11.1 Multi-Tier Verification Methodology & 110 Testbench Suite
-  - 11.2 Formal Property Verification (SymbiYosys / Z3 SMT2 Bounded Proofs)
-  - 11.3 Universal Verification Methodology (UVM) Constrained-Random Environment
-  - 11.4 Power-Aware & Code Coverage Closure Analysis (>77.4% Line Coverage)
-  - 11.5 Architectural Code Review Audit (Defect Register & Tape-Out Mitigation)
-- **Part XII: Cross-Referenced Operational Walkthroughs**
-  - 12.1 Cold-Boot to DDR4 Kernel Handoff Execution Trace
-  - 12.2 L1 Cache Miss, L2 Cache Hit & Line Refill Cycle Trace
-  - 12.3 External Peripheral Interrupt Servicing, Claim & Completion Flow
-  - 12.4 Continuous Video Streaming & Framebuffer DDR4 Swapping Trace
-- **Part XIII: Appendices and Reference Material**
-  - 13.1 Complete 71-Module RTL Directory & Source Glossary
-  - 13.2 Full Top-Level Pinout & Electrical Signal Dictionary
-  - 13.3 Peripheral Address Aperture & Register Address Dictionary
-- **Part XIV: Diagram Engineering Requirements**
-  - 14.1 Mermaid Architecture & Vector Graphic Palette Tokens
-  - 14.2 Structural Legend & Bus Syntax Notation
-- **Part XV: Document Quality, Format, and Deliverables**
-  - 15.1 Commercial Datasheet Typography & Layout Standard
-  - 15.2 Deliverables File Manifest
-- **Part XVI: Quality Assurance and Completion Criteria**
-  - 16.1 10-Point Technical Handbook Sign-off Checklist
+  - 1.1 Microarchitectural Overview & Implementation Baseline
+  - 1.2 Evidence Classification & Specification Matrix (Confirmed vs. Targets)
+  - 1.3 System Clocking & Multi-Domain Clock Infrastructure
+  - 1.4 Power-Aware Architecture & Clock Gating Cell Analysis
+- **Part II: Chip Architecture & Interconnect Topology**
+  - 2.1 Monolithic SoC Top-Level Hierarchy (`titan_x_top`)
+  - 2.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4)
+  - 2.3 Non-Blocking 15x9 AXI4 Interconnect Switch Matrix
+  - 2.4 Authoritative System Memory Aperture & Peripheral Address Map
+  - 2.5 Reset Distribution Tree & Boot Sequencing
+- **Part III: CPU Core Architecture & Pipeline Execution**
+  - 3.1 5-Stage In-Order Pipeline Organization (`rv_core_top`)
+  - 3.2 Instruction Fetch Unit (`rv_fetch`) & AXI4-Lite Handshake
+  - 3.3 Instruction Decode Unit (`rv_decode`) & Register File (`rv_regfile`)
+  - 3.4 Execution Unit (`rv_execute`), ALU & Arithmetic Datapath
+  - 3.5 Radix-4 Multiplier & 64-Cycle Restoring Divider
+  - 3.6 Memory Stage (`rv_mem`) & Architectural Writeback (`rv_writeback`)
+  - 3.7 Data Forwarding Networks & Hazard Interlock Resolution
+  - 3.8 Privileged Control & Status Register Unit (`rv_csr`)
+- **Part IV: Interrupt Architecture & Exception Handling**
+  - 4.1 Platform-Level Interrupt Controller (`plic`) Multi-Core Routing
+  - 4.2 Real-Time Clock (`rtc`) & Timer Interrupt Delivery
+  - 4.3 Trap Entry, Vectoring (`mtvec`), and Return (`mret`) Flow
+- **Part V: Memory Hierarchy & Interconnect Subsystems**
+  - 5.1 AXI4 Crossbar Architecture, Arbitration & DECERR Handling
+  - 5.2 AXI-to-AHB & APB Peripheral Bridge Subsystem
+  - 5.3 DDR4 Memory Controller (`ddr_ctrl_top`) & Bank Scheduler
+  - 5.4 Standalone Cache Architecture (`rv_icache`, `rv_dcache`, `l2_cache_top`)
+- **Part VI: Integrated Communications, Video & Security Peripherals**
+  - 6.1 Industrial Serial Peripherals (UART 0..4, CAN 0..1)
+  - 6.2 High-Speed Networking & Expansion (GbE MAC, PCIe Gen2, USB 2.0)
+  - 6.3 Hardware Root-of-Trust & Cryptographic Enclave (Secure Boot, AES, DRBG)
+  - 6.4 Real-Time Vision & Display Pipeline (MIPI CSI-2, ISP, HDMI)
+- **Part VII: Standalone Subsystem IP Catalog**
+  - 7.1 Virtual Memory Subsystem (Sv39 MMU, 64-Entry TLB, 3-Level PTW)
+  - 7.2 Physical Memory Protection (`rv_pmp`)
+  - 7.3 Double-Precision Floating-Point Unit (`rv_fpu`)
+  - 7.4 Branch Prediction Unit (`rv_bpu`)
+  - 7.5 Core-Local Interruptor (`clint`)
+  - 7.6 Video Direct Memory Access (`vdma`) & Storage Controllers (`mmc`, `qspi`)
+- **Part VIII: Verification Evidence & Test Traceability**
+  - 8.1 Multi-Tier Verification Methodology
+  - 8.2 Directed Simulation Suite (109 Unit TBs & SoC Integration)
+  - 8.3 Formal Property Verification (SymbiYosys / Z3 SMT-BMC Proofs)
+  - 8.4 UVM Constrained-Random Interconnect Environment
+  - 8.5 Verilator Code Coverage Closure Analysis (>77.4% Line Coverage)
+  - 8.6 Authentic Multi-Core Firmware Boot Benchmark & Contention Analysis
+- **Part IX: Appendices & Engineering Reference**
+  - 9.1 Complete 71-Module RTL Directory & Source Glossary
+  - 9.2 Full Top-Level Pinout & Electrical Signal Reference (34 Pins)
+  - 9.3 Quality Assurance & Verification Traceability Matrix

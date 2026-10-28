@@ -1,31 +1,28 @@
 flowchart LR
-    subgraph S1["Stage 1: Fetch (IF)"]
-        IF["rv_fetch<br/>PC Generation<br/>AXI-Lite IMEM"]
+    subgraph Stage1["1. Fetch (IF)"]
+        Fetch["rv_fetch<br/>PC Generation<br/>AXI4-Lite Master"]
     end
-    subgraph S2["Stage 2: Decode (ID)"]
-        ID["rv_decode<br/>Instruction Unpack<br/>Imm Sign-Extension"]
-        RF["rv_regfile<br/>2R/1W GPR Array"]
+    subgraph Stage2["2. Decode (ID)"]
+        Decode["rv_decode<br/>Instruction Parse<br/>rv_regfile (32x64)"]
     end
-    subgraph S3["Stage 3: Execute (EX)"]
-        EX["rv_execute<br/>64-bit ALU & Shifter<br/>Radix-4 Multiplier"]
-        FPU["rv_fpu<br/>IEEE 754 Engine"]
+    subgraph Stage3["3. Execute (EX)"]
+        Execute["rv_execute<br/>64-bit ALU<br/>Radix-4 Multiplier<br/>64-cycle Divider"]
     end
-    subgraph S4["Stage 4: Memory (MEM)"]
-        MEM["rv_mem<br/>Byte-lane Strobe<br/>AXI-Lite DMEM"]
+    subgraph Stage4["4. Memory (MEM)"]
+        Memory["rv_mem<br/>Load/Store Align<br/>AXI4-Lite Master"]
     end
-    subgraph S5["Stage 5: Writeback (WB)"]
-        WB["rv_writeback<br/>Retirement Mux<br/>Exception Arbitrate"]
+    subgraph Stage5["5. Writeback (WB)"]
+        Writeback["rv_writeback<br/>GPR Commit<br/>Forwarding Gen"]
     end
 
-    IF -->|pc_out, instr_out| ID
-    ID <-->|rd_addr, rd_data| RF
-    ID -->|operands, alu_op| EX
-    EX -->|fpu_start| FPU
-    FPU -->|fpu_result| EX
-    EX -->|alu_result, rs2_out| MEM
-    MEM -->|mem_rdata, alu_pass| WB
-    WB -->|wb_data, wb_rd, wb_we| RF
+    Fetch -->|fe_pc, fe_instr| Decode
+    Decode -->|de_rs1, de_rs2, imm| Execute
+    Execute -->|ex_alures, ex_rs2| Memory
+    Memory -->|mem_result, mem_rd| Writeback
+    Writeback -->|wb_data, wb_rd, wb_we| Decode
 
-    MEM -.->|fwd_mem_data (MEM-to-EX)| EX
-    WB -.->|fwd_wb_data (WB-to-EX)| EX
-    EX -.->|branch_taken, branch_target| IF
+    Execute -.->|fwd_ex_data (Dist 1)| Execute
+    Memory -.->|fwd_mem_data (Dist 2)| Execute
+    Writeback -.->|fwd_wb_data (Dist 3)| Execute
+
+    Execute -->|branch_taken, branch_target| Fetch
