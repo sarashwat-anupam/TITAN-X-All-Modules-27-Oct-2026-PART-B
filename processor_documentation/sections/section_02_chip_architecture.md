@@ -11,7 +11,6 @@ The architecture partitions system responsibilities between the high-throughput 
   <img src="figures/fig_02_01_top_level_soc.svg" alt="Figure 2-1: SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)" />
   <div class="cad-caption"><strong>Figure 2-1.</strong> SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)</div>
 </div>
-</div>
 
 ---
 
@@ -23,7 +22,6 @@ The processor compute cluster consists of five 64-bit RISC-V cores instantiated 
 <div class="cad-figure">
   <img src="figures/fig_02_02_core_cluster.svg" alt="Figure 2-2: Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology" />
   <div class="cad-caption"><strong>Figure 2-2.</strong> Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology</div>
-</div>
 </div>
 
 ### 1. Application Processing Cores (Harts 0..3)

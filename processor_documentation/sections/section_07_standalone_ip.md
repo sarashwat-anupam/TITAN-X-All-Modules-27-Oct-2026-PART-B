@@ -17,7 +17,6 @@ The TITAN-X repository contains 25 standalone, unit-verified IP modules that exi
   <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 7-1: Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification" />
   <div class="cad-caption"><strong>Figure 7-1.</strong> Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</div>
 </div>
-</div>
 
 - **Translation Flow**: Virtual Address (VA) bits `[38:12]` (VPN[2:0]) are checked against the 64-entry fully-associative TLB. On a TLB hit, the physical page number (PPN) is returned in 1 clock cycle.
 - **Hardware Page Table Walker (`rv_ptw.v`)**: On a TLB miss, the PTW autonomously traverses the 3-level page table starting from `satp.PPN`, fetches page table entries (PTEs) over AXI, verifies access permissions (Read, Write, Execute, User), and updates the TLB.

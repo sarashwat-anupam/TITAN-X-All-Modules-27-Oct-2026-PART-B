@@ -17,7 +17,6 @@ External peripheral interrupts in the SMVDU TITAN-X SoC are prioritized and rout
   <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 4-1: 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing" />
   <div class="cad-caption"><strong>Figure 4-1.</strong> 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing</div>
 </div>
-</div>
 
 ### 1. Priority Evaluation & Threshold Filtering
 - **Source Priorities**: Each interrupt source $k \in [1, 185]$ has a 3-bit priority register (`priority_reg[k]`) programmable from 0 to 7. A priority of 0 disables the interrupt source.
@@ -66,7 +65,6 @@ The PLIC configuration interface is accessed over the APB fabric at base address
   <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 4-2: 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator" />
   <div class="cad-caption"><strong>Figure 4-2.</strong> 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator</div>
 </div>
-</div>
 
 ### 1. Clock Domain Crossing (CDC) Synchronizer
 - The 32.768 kHz RTC clock toggles a 1-bit register (`rtc_tick_toggle`).
@@ -95,7 +93,6 @@ The PLIC configuration interface is accessed over the APB fabric at base address
 <div class="cad-figure">
   <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 4-3: Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow" />
   <div class="cad-caption"><strong>Figure 4-3.</strong> Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow</div>
-</div>
 </div>
 
 ### Exception & Interrupt Cause Codes Table (`mcause`)

@@ -9,7 +9,6 @@ To ensure absolute silicon readiness and microarchitectural correctness, the SMV
   <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 8-1: Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off" />
   <div class="cad-caption"><strong>Figure 8-1.</strong> Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off</div>
 </div>
-</div>
 
 ---
 
@@ -66,7 +65,6 @@ Hardware code coverage was evaluated using Verilator line coverage instrumentati
 <div class="cad-figure">
   <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 8-2: Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization" />
   <div class="cad-caption"><strong>Figure 8-2.</strong> Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization</div>
-</div>
 </div>
 
 ### Telemetry Benchmark Observations

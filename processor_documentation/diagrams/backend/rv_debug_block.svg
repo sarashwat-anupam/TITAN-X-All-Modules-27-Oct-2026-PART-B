@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="720" height="480" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <rect x="15.0" y="15.0" width="690.0" height="450.0" fill="#ffffff" stroke="#000000" stroke-width="2.0" />
+  <text x="691.0" y="30.0" font-family="Arial, Helvetica, sans-serif" font-size="10.0pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">RV_DEBUG Block Diagram</text>
+  <text x="691.0" y="42.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">RISC-V Debug Specification v0.13, IEEE 1149.1 JTAG TAP</text>
+  <rect x="180.0" y="70.0" width="360.0" height="310.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="360.0" y="213.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RV_DEBUG</text>
+  <text x="360.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="8.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">CORE MODULE</text>
+  <text x="360.0" y="237.0" font-family="Arial, Helvetica, sans-serif" font-size="8.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">JTAG Debug Module &amp; Debug Transport Module (DTM)</text>
+  <line x1="180.0" y1="100.0" x2="100.0" y2="100.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">clk</text>
+  <line x1="180.0" y1="138.0" x2="100.0" y2="138.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="138.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">rst_n</text>
+  <line x1="180.0" y1="176.0" x2="100.0" y2="176.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">tck</text>
+  <line x1="180.0" y1="214.0" x2="100.0" y2="214.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">tms</text>
+  <line x1="180.0" y1="252.0" x2="100.0" y2="252.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">tdi</text>
+  <line x1="180.0" y1="290.0" x2="100.0" y2="290.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="290.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">hart_halted</text>
+  <line x1="137.0" y1="294.0" x2="143.0" y2="286.0" stroke="#000000" stroke-width="1.0" />
+  <text x="140.0" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/NUM_HARTS-1:0</text>
+  <line x1="180.0" y1="328.0" x2="100.0" y2="328.0" stroke="#000000" stroke-width="1.2" marker-start="url(#arrow-rev)" />
+  <text x="96.0" y="328.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">hart_running</text>
+  <line x1="137.0" y1="332.0" x2="143.0" y2="324.0" stroke="#000000" stroke-width="1.0" />
+  <text x="140.0" y="322.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/NUM_HARTS-1:0</text>
+  <line x1="540.0" y1="100.0" x2="620.0" y2="100.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">tdo</text>
+  <line x1="540.0" y1="138.0" x2="620.0" y2="138.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="138.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">halt_req</text>
+  <line x1="577.0" y1="142.0" x2="583.0" y2="134.0" stroke="#000000" stroke-width="1.0" />
+  <text x="580.0" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/NUM_HARTS-1:0</text>
+  <line x1="540.0" y1="176.0" x2="620.0" y2="176.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">resume_req</text>
+  <line x1="577.0" y1="180.0" x2="583.0" y2="172.0" stroke="#000000" stroke-width="1.0" />
+  <text x="580.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/NUM_HARTS-1:0</text>
+  <line x1="540.0" y1="214.0" x2="620.0" y2="214.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">reg_sel</text>
+  <line x1="577.0" y1="218.0" x2="583.0" y2="210.0" stroke="#000000" stroke-width="1.0" />
+  <text x="580.0" y="208.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/4:0</text>
+  <line x1="540.0" y1="252.0" x2="620.0" y2="252.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">reg_wr</text>
+  <line x1="540.0" y1="290.0" x2="620.0" y2="290.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="290.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">reg_wdata</text>
+  <line x1="577.0" y1="294.0" x2="583.0" y2="286.0" stroke="#000000" stroke-width="1.0" />
+  <text x="580.0" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/63:0</text>
+  <line x1="540.0" y1="328.0" x2="620.0" y2="328.0" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="624.0" y="328.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">cmd_exec</text>
+  <text x="30.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Operating Frequency: 125 – 200 MHz (Core), &lt;10 MHz (JTAG TCK)</text>
+  <text x="30.0" y="422.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Hardware Standard: RISC-V Debug Specification v0.13, IEEE 1149.1 JTAG TAP</text>
+  <text x="30.0" y="435.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. RTL Ground-Truth Source: rv_debug.v</text>
+</svg>

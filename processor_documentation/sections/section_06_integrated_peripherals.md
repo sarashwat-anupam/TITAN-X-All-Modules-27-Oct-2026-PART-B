@@ -110,7 +110,6 @@ To service industrial telemetry, diagnostic consoles, and fieldbus networking, T
   <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1: Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder" />
   <div class="cad-caption"><strong>Figure 6-1.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder</div>
 </div>
-</div>
 
 ### 1. Hardware AES Engine (`u_aes`)
 - **Mapping**: APB Slave at `0x4008_0000` (`psel_aes`); PLIC IRQ 11.
@@ -141,7 +140,6 @@ To service industrial telemetry, diagnostic consoles, and fieldbus networking, T
 <div class="cad-figure">
   <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2: MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer" />
   <div class="cad-caption"><strong>Figure 6-2.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer</div>
-</div>
 </div>
 
 > [!NOTE]

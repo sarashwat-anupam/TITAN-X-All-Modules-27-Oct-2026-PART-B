@@ -9,7 +9,6 @@ The primary computational engine of the SMVDU TITAN-X SoC is the 64-bit applicat
   <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 3-1: Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths" />
   <div class="cad-caption"><strong>Figure 3-1.</strong> Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths</div>
 </div>
-</div>
 
 ### Module Header: rv_core_top.v
 ```
@@ -39,7 +38,6 @@ The instruction fetch unit generates sequential program counters, latches branch
 <div class="cad-figure">
   <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 3-2: Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface" />
   <div class="cad-caption"><strong>Figure 3-2.</strong> Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface</div>
-</div>
 </div>
 
 ### 1. Interface Signal Table
@@ -83,7 +81,6 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2'b00\} \quad (\text{Eq. 3.2})$$
   <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 3-3: Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction" />
   <div class="cad-caption"><strong>Figure 3-3.</strong> Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction</div>
 </div>
-</div>
 
 ### 1. Architectural Register File Specifications
 - **Register Count**: 32 general-purpose registers ($x0$ to $x31$) of 64 bits each.
@@ -117,7 +114,6 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2'b00\} \quad (\text{Eq. 3.2})$$
   <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 3-4: 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)" />
   <div class="cad-caption"><strong>Figure 3-4.</strong> 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)</div>
 </div>
-</div>
 
 ### 1. 64-bit ALU Operations & Word Semantics
 The ALU completes integer arithmetic, comparison, and shift operations in 1 combinational clock cycle. For RV64I word operations (`ADDW`, `SUBW`, `SLLW`, `SRLW`, `SRAW`), the result is sign-extended from bit 31:
@@ -149,7 +145,6 @@ $$\text{Result}_W = \{\{32\{\text{Result}[31]\}\}, \text{Result}[31:0]\} \quad (
 <div class="cad-figure">
   <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 3-5: Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture" />
   <div class="cad-caption"><strong>Figure 3-5.</strong> Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</div>
-</div>
 </div>
 
 ### Instruction Timing & Cycle Latency Table (NEORV32 Pattern)
@@ -208,7 +203,6 @@ $$\text{Result}_W = \{\{32\{\text{Result}[31]\}\}, \text{Result}[31:0]\} \quad (
 <div class="cad-figure">
   <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 3-6: Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration" />
   <div class="cad-caption"><strong>Figure 3-6.</strong> Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration</div>
-</div>
 </div>
 
 ### Mathematical Formulation of Forwarding Logic

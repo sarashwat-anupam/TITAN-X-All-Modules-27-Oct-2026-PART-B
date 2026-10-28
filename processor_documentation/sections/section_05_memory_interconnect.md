@@ -17,7 +17,6 @@ The core communications backbone of the TITAN-X SoC is the 15-Master $\times$ 9-
   <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 5-1: Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology" />
   <div class="cad-caption"><strong>Figure 5-1.</strong> Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology</div>
 </div>
-</div>
 
 ### 1. Queue-Based Routing Protocol
 The crossbar switch coordinates independent read and write channels using internal FIFO-based tracking queues:
@@ -70,7 +69,6 @@ All on-chip low-speed and communications peripheral registers reside in the Slav
   <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 5-2: 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface" />
   <div class="cad-caption"><strong>Figure 5-2.</strong> 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</div>
 </div>
-</div>
 
 ### 1. Controller Architecture & Sub-Modules
 - **AXI4 Slave Frontend**: Accepts read and write requests from Crossbar Slave 0 at base address `0x8000_0000`.
@@ -96,7 +94,6 @@ All on-chip low-speed and communications peripheral registers reside in the Slav
 <div class="cad-figure">
   <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 5-3: 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers" />
   <div class="cad-caption"><strong>Figure 5-3.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers</div>
-</div>
 </div>
 
 > [!IMPORTANT]
