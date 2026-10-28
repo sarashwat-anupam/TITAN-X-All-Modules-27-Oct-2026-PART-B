@@ -1,0 +1,30 @@
+flowchart TB
+    subgraph RTC_Subsystem["Real-Time Counter (rtc.v) Clock Domain Crossing & Comparators"]
+        direction TB
+        subgraph SlowDomain["rtc_clk Domain (32.768 kHz Async Clock)"]
+            TICK_FLOP["1-bit Toggle Flop<br/><code>always @(posedge rtc_clk)</code><br/>rtc_tick_toggle <= ~rtc_tick_toggle"]
+        end
+
+        subgraph CDC_Barrier["Clock Domain Crossing Boundary"]
+            direction LR
+            CDC_LINE["Async 1-bit Signal (rtc_tick_toggle)"]
+        end
+
+        subgraph FastDomain["Primary clk Domain (100 MHz SoC Bus Clock)"]
+            direction TB
+            SYNC_REGS["3-Stage Synchronizer Shift Register<br/><code>sync_q <= {sync_q[1:0], rtc_tick_toggle}</code><br/>Eliminates Metastability (MTBF > 10^9 Years)"]
+            EDGE_DET["Edge Detector<br/><code>tick_pulse = sync_q[2] ^ sync_q[1]</code>"]
+            MTIME["64-bit Monotonic Time Counter (mtime)<br/>Increments on tick_pulse"]
+            
+            subgraph Comparators["5x Independent 64-bit mtimecmp Comparators"]
+                direction LR
+                CMP0["mtimecmp[0]<br/>-> timer_irq[0] (Hart 0)"]
+                CMP1["mtimecmp[1]<br/>-> timer_irq[1] (Hart 1)"]
+                CMP2["mtimecmp[2]<br/>-> timer_irq[2] (Hart 2)"]
+                CMP3["mtimecmp[3]<br/>-> timer_irq[3] (Hart 3)"]
+                CMP4["mtimecmp[4]<br/>-> timer_irq[4] (Hart 4)"]
+            end
+        end
+    end
+
+    SlowDomain --> CDC_Barrier --> SYNC_REGS --> EDGE_DET --> MTIME --> Comparators

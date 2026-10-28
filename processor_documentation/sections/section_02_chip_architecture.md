@@ -53,6 +53,36 @@ flowchart TB
 
 The processor compute cluster consists of five 64-bit RISC-V cores instantiated in [`top/titan_x_top/titan_x_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L241-L330):
 
+```mermaid
+flowchart TB
+    subgraph Cluster["Heterogeneous Multi-Core Processing Cluster (5 Cores)"]
+        direction TB
+        subgraph AppCores["Application Compute Cores (Harts 0..3: RV64IM + Zicsr)"]
+            direction LR
+            H0["<b>Hart 0</b><br/>RV64IM + Zicsr<br/>M0: IF (AXI-RO)<br/>M4: MEM (AXI-RW)<br/>IRQ: PLIC[0,1] / RTC[0]"]
+            H1["<b>Hart 1</b><br/>RV64IM + Zicsr<br/>M1: IF (AXI-RO)<br/>M5: MEM (AXI-RW)<br/>IRQ: PLIC[2,3] / RTC[1]"]
+            H2["<b>Hart 2</b><br/>RV64IM + Zicsr<br/>M2: IF (AXI-RO)<br/>M6: MEM (AXI-RW)<br/>IRQ: PLIC[4,5] / RTC[2]"]
+            H3["<b>Hart 3</b><br/>RV64IM + Zicsr<br/>M3: IF (AXI-RO)<br/>M7: MEM (AXI-RW)<br/>IRQ: PLIC[6,7] / RTC[3]"]
+        end
+
+        subgraph MonCore["Dedicated Telemetry & Security Monitor Core (Hart 4: RV64IMAC)"]
+            direction LR
+            H4["<b>Hart 4 (Monitor)</b><br/>RV64IMAC Privileged Machine Mode<br/>M8: IF (AXI-RO) | M9: MEM (AXI-RW)<br/>IRQ: PLIC[8,9] / RTC[4]<br/>Direct Cryptographic & Health Telemetry Access"]
+        end
+
+        subgraph CtrlSignals["Control & Interrupt Distribution"]
+            direction LR
+            RST["core_rst_n<br/>(Gated by Secure Boot)"]
+            RTC_IN["timer_irq[4:0]<br/>(Real-Time Clock)"]
+            PLIC_IN["irq_m_ext[4:0] & irq_s_ext[4:0]<br/>(PLIC 186-Source Fabric)"]
+            SW_IN["sw_irq[4:0] = 5'h0<br/>(Tied Statically Low in RTL)"]
+        end
+    end
+
+    CtrlSignals ==> AppCores
+    CtrlSignals ==> MonCore
+```
+
 ### 1. Application Processing Cores (Harts 0..3)
 - **RTL Module**: [`backend/rv_core_top/rv_core_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v)
 - **Implemented ISA**: **RV64IM + Zicsr** [RTL-confirmed].

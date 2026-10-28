@@ -145,6 +145,6 @@ The integrated clock gating cell consists of a level-sensitive negative-latch fo
 ### Verified Power Control Characteristics
 
 1. **Sequential Power Suppression [Verification-confirmed]**: Power-aware verification (`verification/coverage/tb_power_aware_clock_gate.v`) confirms that when clock gating enable is deasserted (`EN = 0`) and test bypass is disabled (`TE = 0`), the output clock `GCLK` remains quiescent at 0:
-   $$P_{	ext{dynamic}} = lpha \cdot C_L \cdot V_{DD}^2 \cdot f_{	ext{clk}} = 0	ext{ W}$$
+   $$P_{\text{dynamic}} = \alpha \cdot C_L \cdot V_{DD}^2 \cdot f_{\text{clk}} = 0\text{ W} \quad (\text{Eq. 1.1})$$
 2. **Glitch Immunity [Verification-confirmed]**: Because the latch updates on the falling edge of `CLK`, asynchronous enable transitions during `CLK = 1` are filtered out, completely preventing runt or glitch clock pulses.
 3. **DFT Scan Override [Verification-confirmed]**: Assertion of `TE = 1` forces clock propagation regardless of functional enable status, guaranteeing full scan observability during Automated Test Pattern Generation (ATPG).

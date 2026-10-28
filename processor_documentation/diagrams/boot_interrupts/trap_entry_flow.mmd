@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    participant Core as CPU Core Pipeline (rv_core_top)
+    participant CSR as CSR Unit (rv_csr)
+    participant PLIC as Interrupt Controller (PLIC/RTC)
+    participant MEM as Memory / Interconnect
+    participant ISR as Trap Handler Routine
+
+    PLIC->>Core: Assert Interrupt Request (irq_m_ext / timer_irq)
+    Note over Core: Check MIE bit in mstatus && mie bit
+    Core->>Core: Detect Interrupt at Instruction Boundary
+    Core->>Core: Flush Fetch, Decode, Execute Stages
+    Core->>CSR: Latch Faulting/Next PC into mepc
+    Core->>CSR: Set mcause[63]=1 (Interrupt) + Exception Code
+    Core->>CSR: Set mstatus.MPIE <= mstatus.MIE; mstatus.MIE <= 0
+    CSR->>Core: Return Target Vector Base Address (mtvec)
+    Core->>MEM: Fetch Instruction from mtvec Vector Address
+    Core->>ISR: Execute Interrupt Service Routine
+    ISR->>PLIC: Read Claim Register (Clear Pending Bit)
+    ISR->>ISR: Process Device Driver Service
+    ISR->>PLIC: Write Complete Register (Release Interrupt)
+    ISR->>Core: Execute mret Instruction
+    Core->>CSR: Restore mstatus.MIE <= mstatus.MPIE; Set Privilege
+    CSR->>Core: Redirect Fetch to Address in mepc
+    Core->>MEM: Resume Preempted Execution Stream

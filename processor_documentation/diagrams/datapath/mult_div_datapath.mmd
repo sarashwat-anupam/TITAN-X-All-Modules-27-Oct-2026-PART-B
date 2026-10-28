@@ -1,0 +1,34 @@
+flowchart TB
+    subgraph M_Extension["M-Extension Multicycle Arithmetic Subsystem"]
+        direction TB
+        subgraph FSM_CTRL["Decoupled Multicycle Controller (mx_state)"]
+            direction LR
+            IDLE["MX_IDLE<br/>(Awaiting MUL / DIV Op)"]
+            MUL_RUN["MX_MUL<br/>(3 Pipelined Cycles)"]
+            DIV_RUN["MX_DIV<br/>(64 Serial Cycles)"]
+            DONE["MX_DONE<br/>(Asserts stall_req Deassertion)"]
+        end
+
+        subgraph Multiplier["Radix-4 Booth Multiplier (rv_multiplier.v)"]
+            direction TB
+            BOOTH["Radix-4 Booth Recoder<br/>(Encodes 32 Groups of {-2, -1, 0, +1, +2})"]
+            PP_TREE["Partial Product Accumulation Tree<br/>(32 64-bit Sign-Extended Sums)"]
+            MUL_RES["Product Register [127:0]<br/>(MUL: [63:0], MULH/SU/U: [127:64])"]
+        end
+
+        subgraph Divider["64-Cycle Restoring Divider (rv_divider.v)"]
+            direction TB
+            PRE_CHECK{"Divisor == 0 OR<br/>Overflow (-2^63 / -1)?"}
+            QUICK_EXIT["Early-Exit Bypass<br/>(1-Cycle Result Commit)"]
+            RESTORE_LOOP["Bit-Serial Restoring Iteration Loop<br/>(64 Cycles: Left Shift, Subtract, Restore)"]
+            DIV_RES["Quotient & Remainder Registers<br/>(DIV: Quotient, REM: Remainder)"]
+        end
+    end
+
+    IDLE -- "is_mul" --> MUL_RUN
+    IDLE -- "is_div" --> DIV_RUN
+    MUL_RUN --> BOOTH --> PP_TREE --> MUL_RES --> DONE
+    DIV_RUN --> PRE_CHECK
+    PRE_CHECK -- "Yes" --> QUICK_EXIT --> DONE
+    PRE_CHECK -- "No" --> RESTORE_LOOP --> DIV_RES --> DONE
+    DONE --> IDLE

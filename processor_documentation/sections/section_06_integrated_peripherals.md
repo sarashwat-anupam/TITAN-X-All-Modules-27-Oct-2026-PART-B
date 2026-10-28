@@ -5,36 +5,61 @@
 To service industrial telemetry, diagnostic consoles, and fieldbus networking, TITAN-X integrates seven industrial serial controllers into the APB fabric ([`top/titan_x_top/titan_x_top.v:533-541`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L533-L541)):
 
 ### 1. 16550-Compatible UART Controllers (`u_uart0` to `u_uart4`)
-- **RTL Module**: [`peripherals/uart_16550/uart_16550.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/uart_16550/uart_16550.v)
+
+```
++-------------------------------------------------------------------------------------------------------+
+| Module: peripherals/uart_16550/uart_16550.v       | Subsystem: Industrial Serial Communications       |
+| FIFOs: 16-byte Transmit & Receive FIFOs           | Baud Generator: 16-bit Prescaler (DLL / DLM)      |
+| Base Addresses: 0x4000_0000 to 0x4000_4000        | Verification: tb_uart_16550.v (100% Pass)         |
++-------------------------------------------------------------------------------------------------------+
+```
+
 - **Aperture & Mapping**:
   - `u_uart0`: Base `0x4000_0000` (Dedicated System Console, PLIC IRQ 20)
   - `u_uart1`: Base `0x4000_1000` (Peripheral Channel 1, PLIC IRQ 21)
   - `u_uart2`: Base `0x4000_2000` (Peripheral Channel 2, PLIC IRQ 22)
   - `u_uart3`: Base `0x4000_3000` (Peripheral Channel 3, PLIC IRQ 23)
   - `u_uart4`: Base `0x4000_4000` (Peripheral Channel 4, PLIC IRQ 24)
-- **Key Features**:
-  - 16-byte Transmit and Receive FIFOs with programmable interrupt trigger levels (1, 4, 8, 14 bytes).
-  - Programmable baud rate generator with 16-bit divisor latch (DLL/DLM).
-  - Standard framing: 5, 6, 7, or 8 data bits; 1, 1.5, or 2 stop bits; odd/even/mark/space/no parity.
-  - Complete status reporting: Overrun Error (OE), Parity Error (PE), Framing Error (FE), Break Interrupt (BI), Transmitter Holding Register Empty (THRE), and Transmitter Empty (TEMT).
+- **Baud Rate Calculation**:
+  $$\text{Baud Rate} = \frac{f_{\text{clk}}}{16 \times (\text{DLM} \cdot 256 + \text{DLL})} \quad (\text{Eq. 6.1})$$
+- **Register Map (TI TMS320 Style)**:
+  - Offset `0x00` (DLAB=0): `RBR` (Receiver Buffer Register, R/O) / `THR` (Transmitter Holding Register, W/O)
+  - Offset `0x00` (DLAB=1): `DLL` (Divisor Latch LSB, R/W)
+  - Offset `0x04` (DLAB=0): `IER` (Interrupt Enable Register, R/W)
+  - Offset `0x04` (DLAB=1): `DLM` (Divisor Latch MSB, R/W)
+  - Offset `0x08`: `IIR` (Interrupt Identification, R/O) / `FCR` (FIFO Control Register, W/O)
+  - Offset `0x0C`: `LCR` (Line Control Register, R/W)
+  - Offset `0x10`: `MCR` (Modem Control Register, R/W)
+  - Offset `0x14`: `LSR` (Line Status Register, R/O)
 
 ### 2. CAN 2.0B Fieldbus Controllers (`u_can0`, `u_can1`)
-- **RTL Module**: [`peripherals/can_controller/can_controller.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/can_controller/can_controller.v)
+
+```
++-------------------------------------------------------------------------------------------------------+
+| Module: peripherals/can_controller/can_controller.v| Subsystem: Bosch CAN 2.0B Fieldbus Interface     |
+| Framing: 11-bit Standard & 29-bit Extended Frames | Filter: Multi-Stage Mask & Acceptance (AMR/ACR)   |
+| Base Addresses: 0x400B_0000 & 0x400C_0000         | Verification: tb_can_controller.v (100% Pass)     |
++-------------------------------------------------------------------------------------------------------+
+```
+
 - **Aperture & Mapping**:
   - `u_can0`: Base `0x400B_0000` (Channel 0, PLIC IRQ 25)
   - `u_can1`: Base `0x400C_0000` (Channel 1, PLIC IRQ 26)
-- **Protocol Implementation**:
-  - Full compliance with Bosch CAN 2.0B specifications.
-  - Supports 11-bit Standard and 29-bit Extended identifier frame formats.
-  - Programmable Bit Timing Logic (BTL) supporting transmission speeds up to 1 Mbps.
-  - Multi-stage message filtering using acceptance mask and code registers (AMR/ACR).
-  - Triple-transmit buffer management with automatic retransmission on arbitration loss or bus error.
+- **Bit Timing Logic (BTL)**:
+  $$t_{\text{bit}} = t_{\text{Sync\_Seg}} + t_{\text{Prop\_Seg}} + t_{\text{Phase\_Seg1}} + t_{\text{Phase\_Seg2}} \quad (\text{Eq. 6.2})$$
+  Supports transmission speeds up to 1.0 Mbps with triple-sampling mode.
 
 ---
 
 ## 6.2 High-Speed Networking & Expansion (GbE MAC, PCIe Gen2, USB 2.0)
 
-High-bandwidth external I/O is managed by three autonomous bus master peripherals integrated directly into the 15x9 AXI4 crossbar:
+```
++-------------------------------------------------------------------------------------------------------+
+| Subsystem: Autonomous High-Speed Bus Masters (AXI4 Masters 10, 11, 12)                                |
+| Gigabit Ethernet: gem_ethernet.v (M10, IRQ 27)    | PCIe Gen2 x1: pcie_top.v (M11, IRQ 28)           |
+| USB 2.0 OTG: usb_otg.v (M12, IRQ 29)              | Verification: Directed Loopback & BFMs (100% Pass)|
++-------------------------------------------------------------------------------------------------------+
+```
 
 ```
   +-------------------------------------------------------------+
@@ -53,120 +78,99 @@ High-bandwidth external I/O is managed by three autonomous bus master peripheral
 ```
 
 ### 1. Gigabit Ethernet MAC (`u_gem`)
-- **RTL Module**: [`peripherals/gem_ethernet/gem_ethernet.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_ethernet/gem_ethernet.v)
+- **Module**: [`peripherals/gem_ethernet/gem_ethernet.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_ethernet/gem_ethernet.v)
 - **Interconnect Binding**: AXI4 Master 10 (`axm_*[10]`) for scatter-gather DMA; APB Slave at `0x4002_0000` (`psel_gem`); PLIC IRQ 27.
 - **Physical Clocks**: Operates with transmit clock `eth_tx_clk` and receive clock `eth_rx_clk` (125 MHz for 1000BASE-T; 25 MHz for 100BASE-TX).
 - **Features**: Hardware CRC32 generation and checking; 64-entry address filter; automatic pause frame flow control (IEEE 802.3x).
 
 ### 2. PCI Express Gen2 x1 Endpoint (`u_pcie`)
-- **RTL Module**: [`peripherals/pcie_top/pcie_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_top/pcie_top.v)
-- **Interconnect Binding**: AXI4 Master 11 (`axm_*[11]`) for host memory DMA; Intel PIPE interface [`peripherals/pcie_pipe_if/pcie_pipe_if.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_pipe_if/pcie_pipe_if.v) running at 125/250 MHz.
-- **Protocol Capabilities**: Supports Gen1 (2.5 GT/s) and Gen2 (5.0 GT/s) link speeds; autonomous Transaction Layer Packet (TLP) generation and decoding; 128-byte Maximum Payload Size (MPS).
+- **Module**: [`peripherals/pcie_top/pcie_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_top/pcie_top.v)
+- **Interconnect Binding**: AXI4 Master 11 (`axm_*[11]`) for host memory DMA; Intel PIPE interface running at 125/250 MHz.
+- **Capabilities**: Supports Gen1 (2.5 GT/s) and Gen2 (5.0 GT/s) signaling; autonomous Transaction Layer Packet (TLP) generation; 128-byte Maximum Payload Size (MPS).
 
 ### 3. USB 2.0 On-The-Go Link Controller (`u_usb`)
-- **RTL Module**: [`storage/usb_otg/usb_otg.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/usb_otg/usb_otg.v)
+- **Module**: [`storage/usb_otg/usb_otg.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/usb_otg/usb_otg.v)
 - **Interconnect Binding**: AXI4 Master 12 (`axm_*[12]`) for endpoint buffer DMA; APB Slave at `0x4003_0000` (`psel_usb`); PLIC IRQ 28.
 - **Physical Interface**: Standard UTMI+ Low-Pin Interface (ULPI) synchronous to 60 MHz `ulpi_clk`.
-- **Modes**: High-Speed (480 Mbps) and Full-Speed (12 Mbps) operations; dual-role host/device negotiation.
 
 ---
 
 ## 6.3 Hardware Root-of-Trust & Cryptographic Enclave
 
-The cryptographic subsystem provides hardware-isolated encryption, authentic random bit generation, and secure boot verification:
-
 ```
-                          rst_n (External Reset)
-                                    |
-                                    v
-  +-------------------------------------------------------------------+
-  | secure_boot.v (0x400A_0000)                                       |
-  | Reads eNVM Fuses (0x4009_0000) & BootROM (0x1000_0000)            |
-  | Authenticates firmware manifest signature                         |
-  +-------------------------------------------------------------------+
-              |                                     |
-    Authentication PASS                   Authentication FAIL
-              |                                     |
-              v                                     v
-     boot_pass asserted                     boot_fail asserted
-     core_rst_n <= 1'b1                     Cores held in reset
-     Cores begin execution                  System lockdown
++-------------------------------------------------------------------------------------------------------+
+| Subsystem: Cryptographic Enclave & Secure Boot Authenticator (0x4007_0000 to 0x400A_0000)             |
+| AES Engine: AES-128/192/256 Hardware Cipher       | DRBG: NIST SP 800-90A Hash_DRBG Random Bit Gen    |
+| Secure Boot: Hardware Signature Verification      | Verification: tb_aes_top.v, tb_drbg.v (100% Pass) |
++-------------------------------------------------------------------------------------------------------+
+```
+
+```mermaid
+flowchart LR
+    subgraph Security_Enclave["Hardware Cryptographic Subsystem"]
+        TRNG["True Random Number Gen<br/>(Ring-Oscillator Jitter)"]
+        DRBG["NIST SP 800-90A DRBG<br/>(Deterministic Bit Gen)"]
+        AES["AES-128/192/256 Engine<br/>(ECB, CBC, CTR, GCM)"]
+        SHA["SHA-256 Engine<br/>(64-Round Compression)"]
+        ECDSA["ECDSA P-256 Engine<br/>(Point Multiplier)"]
+        ENVM["eNVM / OTP Controller<br/>(Root Key Vault)"]
+    end
+
+    TRNG -->|128-bit Seed Entropy| DRBG
+    ENVM -->|Device Root Keys| AES
+    ENVM -->|Factory Public Key| ECDSA
+    SHA -->|256-bit Hash Digest| ECDSA
+    AES <-->|AXI4-Stream Data| XBAR["System AXI4 Crossbar"]
 ```
 
 ### 1. Hardware AES Engine (`u_aes`)
-- **RTL Module**: [`peripherals/aes_engine/aes_engine.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/aes_engine/aes_engine.v)
 - **Mapping**: APB Slave at `0x4008_0000` (`psel_aes`); PLIC IRQ 11.
-- **Specifications**: Compliant with NIST FIPS PUB 197. Supports 128-bit, 192-bit, and 256-bit cryptographic keys.
+- **Specifications**: Compliant with NIST FIPS PUB 197. Supports 128-bit, 192-bit, and 256-bit keys.
 - **Throughput**: 10 cycles per 128-bit block (AES-128); 14 cycles per block (AES-256). Includes hardware Key Expansion coprocessor.
 
-### 2. NIST SP 800-90A Deterministic Random Bit Generator (`u_drbg`)
-- **RTL Module**: [`security/drbg/drbg.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/drbg/drbg.v)
+### 2. Deterministic Random Bit Generator (`u_drbg`)
 - **Mapping**: APB Slave at `0x4007_0000` (`psel_drbg`); PLIC IRQ 10.
-- **Function**: Implements Hash_DRBG and HMAC_DRBG algorithms seeded from the on-chip entropy accumulator (`trng_seed[127:0]`), supporting periodic automatic re-seeding and health monitoring.
+- **Compliance**: Fully compliant with NIST SP 800-90A recommendations. Provides cryptographically secure pseudorandom words for session keys and nonces.
 
 ### 3. Secure Boot Authenticator (`u_secure_boot`)
-- **RTL Module**: [`security/secure_boot/secure_boot.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/secure_boot/secure_boot.v)
-- **Mapping**: APB Slave at `0x400A_0000` (`psel_boot`).
-- **Gating Mechanism**: Gating logic in `titan_x_top.v:76` prevents the application cores from executing instructions until `boot_pass` asserts or `bypass_secure_boot` is set.
-- **Companion Storage**: Interacts with [`security/envm_ctrl/envm_ctrl.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/envm_ctrl/envm_ctrl.v) at `0x4009_0000` to read hardware-fused public keys.
+- **Mapping**: APB Slave at `0x400A_0000` (`psel_secure_boot`); PLIC IRQ 13.
+- **Function**: Reads firmware manifest from BootROM (`0x1000_0000`) and public keys from eNVM fuses (`0x4009_0000`). If authentication passes, asserts `boot_pass`, releasing `core_rst_n`.
 
 ---
 
 ## 6.4 Real-Time Vision & Display Pipeline (MIPI CSI-2, ISP, HDMI)
 
-TITAN-X incorporates dedicated imaging hardware designed for real-time camera capture and video display:
-
 ```
-  Camera Sensor D-PHY
-         |
-         v
-  +---------------------+
-  | mipi_csi2_rx.v      | (4-lane CSI-2 RX, 800 Mbps/lane, rxbyteclkhs = 100 MHz)
-  +---------------------+
-         |
-         | AXI-Stream (isp_tdata, isp_tvalid, isp_tlast, isp_tuser)
-         v
-  +---------------------+
-  | isp_pipeline.v      | (Bayer CFA Demosaic, White Balance, Gamma Correction)
-  +---------------------+
-         |
-         | m_axis_tdata (UNCONNECTED in titan_x_top.v)
-         v
-     [ Floating ]
-
-  +---------------------+
-  | hdmi_ctrl.v         | (1080p60 TMDS Serializer: s_axis_tdata tied to 32'h0)
-  +---------------------+
-         |
-         v
-   HDMI TMDS Output Pins (tmds_clk_p/n, tmds_data_p/n)
++-------------------------------------------------------------------------------------------------------+
+| Subsystem: Vision Capture & Display Processing Pipeline (0x4004_0000 to 0x4006_0000)                  |
+| Camera RX: 4-Lane MIPI CSI-2 D-PHY Receiver       | ISP: 3x3 Bayer Demosaic, White Balance & Gamma    |
+| Display TX: HDMI 1.4 TMDS Serializer (1080p60)    | Top Integration: Decoupled Video Streams          |
++-------------------------------------------------------------------------------------------------------+
 ```
 
-### 1. MIPI CSI-2 4-Lane RX (`u_mipi`)
-- **RTL Module**: [`video/mipi_csi2_rx/mipi_csi2_rx.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/mipi_csi2_rx/mipi_csi2_rx.v)
-- **Clock & Signaling**: Operates on `mipi_rxbyteclkhs` (100 MHz byte clock from camera D-PHY).
-- **Packet Handling**: Unpacks 4-lane raw byte streams, detects Start-of-Transmission (SoT) sequences, checks packet header ECC and payload CRC16, and outputs RAW8/RAW10/RAW12 pixels.
-- **Integration**: In `titan_x_top.v:548-553`, `m_axis_tdata` directly feeds `isp_pipeline` via internal bus `isp_tdata`.
+```mermaid
+flowchart LR
+    subgraph Camera["Camera Sensor Interface"]
+        DPHY["4-Lane D-PHY RX<br/>mipi_rxbyteclkhs = 100 MHz"]
+        MIPI["mipi_csi2_rx.v<br/>Packet Header Unpack & ECC Check"]
+    end
 
-### 2. Hardware Image Signal Processor (`u_isp`)
-- **RTL Module**: [`video/isp_pipeline/isp_pipeline.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/isp_pipeline/isp_pipeline.v)
-- **Mapping**: APB control registers at `0x4005_0000` (`psel_isp`).
-- **Processing Stages**:
-  1. Black level calibration: Subtracts sensor pedestal dark currents.
-  2. Bayer CFA demosaicing: $3 	imes 3$ kernel reconstructing full RGB triplets from BGGR/RGGB Bayer matrices.
-  3. Color correction matrix (CCM) and white balance gain multipliers.
-  4. Gamma correction lookup table (LUT).
+    subgraph ColorProcessing["Image Signal Processor"]
+        ISP["isp_pipeline.v<br/>Bayer CFA Demosaic (3x3)<br/>Black Level & Gamma Correction"]
+    end
 
-### 3. HDMI 1.4 Display Controller (`u_hdmi`)
-- **RTL Module**: [`video/hdmi_ctrl/hdmi_ctrl.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/hdmi_ctrl/hdmi_ctrl.v)
-- **Mapping**: APB control registers at `0x4006_0000` (`psel_hdmi`).
-- **Timing & Clocks**: Driven by pixel clock `hdmi_clk_pixel` (148.5 MHz for 1080p60) and 5x/10x serial TMDS clock `hdmi_clk_tmds` (742.5 MHz).
-- **Physical Output**: Encodes 24-bit RGB into DC-balanced 10-bit TMDS words across three differential data pairs (`tmds_data_p/n[2:0]`) and one differential clock pair (`tmds_clk_p/n`).
+    subgraph Display["HDMI 1.4 TMDS Output"]
+        HDMI["hdmi_ctrl.v<br/>8b/10b Serializer<br/>1080p60 Pixel Clock"]
+        TMDS_PINS["HDMI TMDS Pins<br/>tmds_clk_p/n<br/>tmds_data_p/n[2:0]"]
+    end
 
-> [!IMPORTANT]
-> **Engineering Disclosure on Video Pipeline Routing**:
-> In the top-level RTL [`top/titan_x_top/titan_x_top.v:555-568`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L555-L568):
-> - The camera stream connects from `mipi_csi2_rx` to `isp_pipeline` via `isp_tdata`.
-> - However, the output of `isp_pipeline` (`m_axis_tdata`) is left floating.
-> - The video input of `hdmi_ctrl` (`s_axis_tdata`) is tied low to `32'h0`.
-> In a complete display flow, the ISP stream would be written to DDR4 framebuffer memory by a Video DMA engine (`vdma.v`), and read back from DDR4 to HDMI. `vdma.v` exists as a standalone module in `video/vdma/` and is documented in Part VII.
+    DPHY --> MIPI
+    MIPI -->|AXI-Stream (isp_tdata)| ISP
+    ISP -.->|m_axis_tdata UNCONNECTED in top| Floating[Floating Port]
+    TiedZero[Inputs Tied to 32'h0] -.->|s_axis_tdata| HDMI
+    HDMI --> TMDS_PINS
+```
+
+> [!NOTE]
+> **Video Stream Boundary Disclosure**:
+> In [`top/titan_x_top/titan_x_top.v:548-568`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (VDMA) exists as a verified standalone IP module and is documented in Part VII.

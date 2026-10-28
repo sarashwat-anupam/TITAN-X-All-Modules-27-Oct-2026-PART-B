@@ -1,8 +1,21 @@
-flowchart TD
-    Tier1["Tier 1: Directed Self-Checking Testbenches<br/>(110 Unit & Subsystem Testbenches)"] --> Closure
-    Tier2["Tier 2: Formal Property Verification<br/>(SymbiYosys / Z3 SMT-BMC Proofs)"] --> Closure
-    Tier3["Tier 3: UVM Constrained-Random Environment<br/>(AXI4 Agents, Scoreboards, Sequences)"] --> Closure
-    Tier4["Tier 4: Power-Aware & Code Coverage<br/>(Verilator Instrumentation >77.4% Line)"] --> Closure
-    Tier5["Tier 5: Multi-Core Firmware & SoC Boot<br/>(29/29 System Tests Passing)"] --> Closure
-    
-    Closure["100% ASIC Architectural Sign-off<br/>Tape-Out Ready"]
+flowchart LR
+    subgraph PhaseA["Phase 1 to 4: Specification & Verification Harness"]
+        direction TB
+        P1["<b>1. Specification Analysis</b><br/>Extract 71-Module RTL Boundary,<br/>Ports & 6-Level Verification Taxonomy"]
+        P2["<b>2. Verification Plan</b><br/>Define Scenarios, Corner Cases,<br/>Bus Protocol Assertions"]
+        P3["<b>3. UVM Environment</b><br/>VIP Agents, Sequences, Scoreboards<br/>(tb_axi4_crossbar_uvm.sv)"]
+        P4["<b>4. SVA Formal Properties</b><br/>Z3 SMT-BMC Invariant Proofs<br/>(Regfile, Fetch, Snoop, Bus)"]
+        P1 --> P2 --> P3 --> P4
+    end
+
+    subgraph PhaseB["Phase 5 to 8: Execution, Coverage & Sign-Off"]
+        direction TB
+        P5["<b>5. Testbench Stimulus</b><br/>Directed Unit Vectors (109 TBs)<br/>& Random Interconnect Bursts"]
+        P6["<b>6. Simulation Engine</b><br/>Icarus Verilog & Verilator<br/>29/29 SoC Regressions Passing"]
+        P7["<b>7. Coverage Closure</b><br/>>77.4% Line Coverage (1,092 Pts),<br/>TGL, State & Branch Metrics"]
+        P8["<b>8. Sign-Off Telemetry</b><br/>Hardware Boot Benchmarks,<br/>Firmware DDR4 Commit Log"]
+        P5 --> P6 --> P7 --> P8
+    end
+
+    PhaseA ==> PhaseB
+    PhaseB -.->|Continuous Regression Closure| PhaseA

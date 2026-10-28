@@ -1,0 +1,33 @@
+flowchart TB
+    subgraph ForwardingNetwork["Pipeline RAW Dependency Bypass & Interlock Topology"]
+        direction TB
+        subgraph Stages["Pipeline Execution Sequence"]
+            direction LR
+            ID_STAGE["Decode Stage (ID)<br/>rs1_addr, rs2_addr<br/>Load-Use Hazard Detect"]
+            EX_STAGE["Execute Stage (EX)<br/>Operand Mux A & B<br/>ALU / Multiplier / Divider"]
+            MEM_STAGE["Memory Stage (MEM)<br/>mem_rd, mem_result<br/>AXI4 Data Bus Master"]
+            WB_STAGE["Writeback Stage (WB)<br/>wb_rd, wb_data<br/>Register File Commit"]
+        end
+
+        subgraph HazardLogic["Hazard Detection & Forwarding Comparators"]
+            direction LR
+            D1["Distance 1 (EX-to-EX)<br/>ex_rd == id_rs1/rs2<br/>ex_regwrite = 1"]
+            D2["Distance 2 (MEM-to-EX)<br/>mem_rd == id_rs1/rs2<br/>mem_regwrite = 1"]
+            D3["Distance 3 (WB-to-EX)<br/>wb_rd == id_rs1/rs2<br/>wb_regwrite = 1"]
+            LU_STALL["Load-Use Hazard<br/>ex_is_load && (ex_rd == id_rs1/rs2)<br/><b>Inject 1-Cycle Stall Bubble</b>"]
+        end
+    end
+
+    ID_STAGE -->|Operands| EX_STAGE
+    EX_STAGE -->|ALU Result| MEM_STAGE
+    MEM_STAGE -->|Mem Data| WB_STAGE
+
+    EX_STAGE -.->|fwd_ex_data (Dist 1)| D1
+    MEM_STAGE -.->|fwd_mem_data (Dist 2)| D2
+    WB_STAGE -.->|fwd_wb_data (Dist 3)| D3
+
+    D1 ==>|Bypass Op A/B| EX_STAGE
+    D2 ==>|Bypass Op A/B| EX_STAGE
+    D3 ==>|Bypass Op A/B| EX_STAGE
+
+    LU_STALL ==>|Freeze PC & IF/ID, Flush ID/EX| ID_STAGE

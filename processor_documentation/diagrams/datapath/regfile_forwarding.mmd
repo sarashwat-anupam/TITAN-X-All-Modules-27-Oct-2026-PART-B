@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph Regfile["rv_regfile (32 x 64-bit Architectural Registers)"]
+        direction TB
+        subgraph WritePort["Synchronous Write Port"]
+            WB_IN["wb_we, wb_rd[4:0], wb_data[63:0]<br/>(Active at posedge clk)"]
+            X0_CHECK{"wb_rd == 5'd0?"}
+            ARRAY["32 x 64-bit Register Array<br/>(regs[1] .. regs[31])"]
+            ZERO["x0 Tied Statically to 64'h0"]
+        end
+
+        subgraph ReadPorts["Dual Asynchronous Read Ports with Internal Bypass"]
+            direction LR
+            subgraph Port1["Read Port 1 (RS1)"]
+                RS1_ADDR["rs1_addr[4:0]"]
+                BYP1{"rs1_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
+                RS1_OUT["rs1_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
+            end
+            subgraph Port2["Read Port 2 (RS2)"]
+                RS2_ADDR["rs2_addr[4:0]"]
+                BYP2{"rs2_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
+                RS2_OUT["rs2_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
+            end
+        end
+    end
+
+    WB_IN --> X0_CHECK
+    X0_CHECK -- "No (rd != 0)" --> ARRAY
+    X0_CHECK -- "Yes (rd == 0)" --> ZERO
+
+    ARRAY --> BYP1
+    ARRAY --> BYP2
+    WB_IN -.->|Internal Write-Through Bypass| BYP1
+    WB_IN -.->|Internal Write-Through Bypass| BYP2
+    RS1_ADDR --> BYP1
+    RS2_ADDR --> BYP2
+    BYP1 --> RS1_OUT
+    BYP2 --> RS2_OUT
