@@ -12,38 +12,12 @@
 
 External peripheral interrupts in the SMVDU TITAN-X SoC are prioritized and routed by the Platform-Level Interrupt Controller ([`backend/plic/plic.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/plic/plic.v)). The PLIC arbitrates up to **186 external interrupt lines** across **10 target execution contexts** (5 harts $\times$ Machine and Supervisor privilege modes):
 
-```mermaid
-flowchart TD
-    subgraph Sources["186 External Interrupt Sources"]
-        UART_IRQ["UART 0..4 (IRQ 20..24)"]
-        CAN_IRQ["CAN 0..1 (IRQ 25..26)"]
-        ETH_IRQ["GbE MAC (IRQ 27)"]
-        USB_IRQ["USB OTG (IRQ 28)"]
-        MIPI_IRQ["MIPI / Video (IRQ 29..31)"]
-        SEC_IRQ["Crypto Enclave (IRQ 10..13)"]
-    end
 
-    subgraph PLIC_Core["PLIC Arbitration Core"]
-        Prio["Priority Registers (3-bit, 0..7)<br/>0x0000_0004 - 0x0000_02EC"]
-        Pend["Pending Array (186-bit)"]
-        Enables["Context Enable Bitmasks<br/>0x0000_2000 - 0x0000_2238"]
-        Arbiter["Priority Encoder & Threshold Comparator"]
-    end
-
-    subgraph Targets["Core Contexts"]
-        Core0_M["Core 0 Machine (MEIP)"]
-        Core0_S["Core 0 Supervisor (SEIP)"]
-        CoreN["Cores 1..4 (M / S)"]
-    end
-
-    Sources --> Pend
-    Prio --> Arbiter
-    Pend --> Arbiter
-    Enables --> Arbiter
-    Arbiter --> Core0_M
-    Arbiter --> Core0_S
-    Arbiter --> CoreN
-```
+<div class="cad-figure">
+  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 4-1: 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing" />
+  <div class="cad-caption"><strong>Figure 4-1.</strong> 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing</div>
+</div>
+</div>
 
 ### 1. Priority Evaluation & Threshold Filtering
 - **Source Priorities**: Each interrupt source $k \in [1, 185]$ has a 3-bit priority register (`priority_reg[k]`) programmable from 0 to 7. A priority of 0 disables the interrupt source.
@@ -87,38 +61,12 @@ The PLIC configuration interface is accessed over the APB fabric at base address
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph RTC_Subsystem["Real-Time Counter (rtc.v) Clock Domain Crossing & Comparators"]
-        direction TB
-        subgraph SlowDomain["rtc_clk Domain (32.768 kHz Async Clock)"]
-            TICK_FLOP["1-bit Toggle Flop<br/><code>always @(posedge rtc_clk)</code><br/>rtc_tick_toggle <= ~rtc_tick_toggle"]
-        end
 
-        subgraph CDC_Barrier["Clock Domain Crossing Boundary"]
-            direction LR
-            CDC_LINE["Async 1-bit Signal (rtc_tick_toggle)"]
-        end
-
-        subgraph FastDomain["Primary clk Domain (100 MHz SoC Bus Clock)"]
-            direction TB
-            SYNC_REGS["3-Stage Synchronizer Shift Register<br/><code>sync_q <= {sync_q[1:0], rtc_tick_toggle}</code><br/>Eliminates Metastability (MTBF > 10^9 Years)"]
-            EDGE_DET["Edge Detector<br/><code>tick_pulse = sync_q[2] ^ sync_q[1]</code>"]
-            MTIME["64-bit Monotonic Time Counter (mtime)<br/>Increments on tick_pulse"]
-            
-            subgraph Comparators["5x Independent 64-bit mtimecmp Comparators"]
-                direction LR
-                CMP0["mtimecmp[0]<br/>-> timer_irq[0] (Hart 0)"]
-                CMP1["mtimecmp[1]<br/>-> timer_irq[1] (Hart 1)"]
-                CMP2["mtimecmp[2]<br/>-> timer_irq[2] (Hart 2)"]
-                CMP3["mtimecmp[3]<br/>-> timer_irq[3] (Hart 3)"]
-                CMP4["mtimecmp[4]<br/>-> timer_irq[4] (Hart 4)"]
-            end
-        end
-    end
-
-    SlowDomain --> CDC_Barrier --> SYNC_REGS --> EDGE_DET --> MTIME --> Comparators
-```
+<div class="cad-figure">
+  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 4-2: 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator" />
+  <div class="cad-caption"><strong>Figure 4-2.</strong> 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator</div>
+</div>
+</div>
 
 ### 1. Clock Domain Crossing (CDC) Synchronizer
 - The 32.768 kHz RTC clock toggles a 1-bit register (`rtc_tick_toggle`).
@@ -143,33 +91,12 @@ flowchart TB
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Core as CPU Core Pipeline (rv_core_top)
-    participant CSR as CSR Unit (rv_csr)
-    participant PLIC as Interrupt Controller (PLIC/RTC)
-    participant MEM as Memory / Interconnect
-    participant ISR as Trap Handler Routine
 
-    PLIC->>Core: Assert Interrupt Request (irq_m_ext / timer_irq)
-    Note over Core: Check MIE bit in mstatus && mie bit
-    Core->>Core: Detect Interrupt at Instruction Boundary
-    Core->>Core: Flush Fetch, Decode, Execute Stages
-    Core->>CSR: Latch Faulting/Next PC into mepc
-    Core->>CSR: Set mcause[63]=1 (Interrupt) + Exception Code
-    Core->>CSR: Set mstatus.MPIE <= mstatus.MIE; mstatus.MIE <= 0
-    CSR->>Core: Return Target Vector Base Address (mtvec)
-    Core->>MEM: Fetch Instruction from mtvec Vector Address
-    Core->>ISR: Execute Interrupt Service Routine
-    ISR->>PLIC: Read Claim Register (Clear Pending Bit)
-    ISR->>ISR: Process Device Driver Service
-    ISR->>PLIC: Write Complete Register (Release Interrupt)
-    ISR->>Core: Execute mret Instruction
-    Core->>CSR: Restore mstatus.MIE <= mstatus.MPIE; Set Privilege
-    CSR->>Core: Redirect Fetch to Address in mepc
-    Core->>MEM: Resume Preempted Execution Stream
-```
+<div class="cad-figure">
+  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 4-3: Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow" />
+  <div class="cad-caption"><strong>Figure 4-3.</strong> Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow</div>
+</div>
+</div>
 
 ### Exception & Interrupt Cause Codes Table (`mcause`)
 | Interrupt Flag (`mcause[63]`) | Exception Code (`mcause[62:0]`) | Description / Trap Cause | Action / Hardware Handling |

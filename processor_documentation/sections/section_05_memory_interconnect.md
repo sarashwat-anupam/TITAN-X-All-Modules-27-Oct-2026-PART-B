@@ -12,36 +12,12 @@
 
 The core communications backbone of the TITAN-X SoC is the 15-Master $\times$ 9-Slave non-blocking AXI4 switch fabric implemented in [`interconnect/axi4_crossbar/axi4_crossbar.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_crossbar/axi4_crossbar.v):
 
-```mermaid
-flowchart TB
-    subgraph Masters["15 AXI4 Master Agents"]
-        M0_3["M0..M3: Core 0..3 Fetch (Read-Only)"]
-        M4_7["M4..M7: Core 0..3 Data (Read/Write)"]
-        M8_9["M8..M9: Monitor Core (Fetch & Data)"]
-        M10_12["M10..M12: DMA (GbE, PCIe, USB)"]
-        M13_14["M13..M14: Unused (Tied Low)"]
-    end
 
-    subgraph CrossbarEngine["axi4_crossbar.v Engine"]
-        AR_Arb["Read Address Queue & Arbiter<br/>Round-Robin Arbitration"]
-        AW_Arb["Write Address Queue & Arbiter<br/>wr_wq[m] Lifetime FIFO"]
-        B_Track["b_own[s] Response Tracking FIFO"]
-        R_Track["r_own[s] Data Routing FIFO"]
-    end
-
-    subgraph Slaves["9 AXI4 Slave Interfaces"]
-        S0["Slave 0: DDR4 SDRAM Controller<br/>0x8000_0000 - 0xFFFF_FFFF (2GB)"]
-        S1["Slave 1: AXI4-to-AHB / APB Bridge<br/>0x4000_0000 - 0x7FFF_FFFF (1GB)"]
-        S2["Slave 2: AXI On-Chip BootROM<br/>0x1000_0000 - 0x1FFF_FFFF (256MB)"]
-        S3_8["Slaves 3..8: Hardware DECERR Responders<br/>Returns 2'b11 / 0xDEAD..."]
-    end
-
-    Masters --> CrossbarEngine
-    CrossbarEngine --> S0
-    CrossbarEngine --> S1
-    CrossbarEngine --> S2
-    CrossbarEngine --> S3_8
-```
+<div class="cad-figure">
+  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 5-1: Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology" />
+  <div class="cad-caption"><strong>Figure 5-1.</strong> Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology</div>
+</div>
+</div>
 
 ### 1. Queue-Based Routing Protocol
 The crossbar switch coordinates independent read and write channels using internal FIFO-based tracking queues:
@@ -89,24 +65,12 @@ All on-chip low-speed and communications peripheral registers reside in the Slav
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart LR
-    subgraph DDR4_Controller["DDR4 SDRAM Subsystem (ddr_ctrl_top)"]
-        AXI_Slave["64-bit AXI4 Slave<br/>(Crossbar S0)"]
-        CmdQueue["Command & Address Queue<br/>Read / Write Buffers"]
-        Sched["Bank-Aware Scheduler<br/>ddr_scheduler.v (32 Slots)"]
-        PHY_IF["DFI 4.0 PHY Interface<br/>ddr_phy_if.v"]
-    end
 
-    subgraph External_DDR4["External 64-bit DDR4 SDRAM (2400 MT/s)"]
-        DDR_Pads["ddr_addr, ddr_ba, ddr_bg, ddr_ck_p/n, ddr_dq[63:0], ddr_dqs[7:0]"]
-    end
-
-    AXI_Slave --> CmdQueue
-    CmdQueue --> Sched
-    Sched --> PHY_IF
-    PHY_IF <--> DDR_Pads
-```
+<div class="cad-figure">
+  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 5-2: 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface" />
+  <div class="cad-caption"><strong>Figure 5-2.</strong> 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</div>
+</div>
+</div>
 
 ### 1. Controller Architecture & Sub-Modules
 - **AXI4 Slave Frontend**: Accepts read and write requests from Crossbar Slave 0 at base address `0x8000_0000`.
@@ -128,22 +92,12 @@ flowchart LR
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TD
-    subgraph L2_Subsystem["2MB Shared L2 Unified Cache"]
-        Ctrl["L2 Controller FSM<br/>l2_cache_ctrl.v"]
-        Tags["Tag Array & Status Bits<br/>l2_tag_array.v"]
-        DataArray["4-Bank Interleaved SRAM<br/>l2_data_array.v (2MB)"]
-        SnoopDir["MESI Snoop Filter Directory<br/>l2_snoop_filter.v"]
-    end
 
-    XBAR_S3["AXI4 Crossbar Slave 3<br/>0x0000_0000"] --> Ctrl
-    Ctrl <--> Tags
-    Ctrl <--> DataArray
-    Ctrl <--> SnoopDir
-    Ctrl -->|DDR4 Miss Refill Burst| DDR_Port["AXI4 Master to DDR4"]
-    SnoopDir -.->|Coherency Probe / Invalidate| CoreL1["L1 Caches (Cores 0..3)"]
-```
+<div class="cad-figure">
+  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 5-3: 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers" />
+  <div class="cad-caption"><strong>Figure 5-3.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers</div>
+</div>
+</div>
 
 > [!IMPORTANT]
 > **Engineering Transparency on Cache Integration**:

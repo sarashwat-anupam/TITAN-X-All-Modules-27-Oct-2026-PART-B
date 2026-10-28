@@ -105,23 +105,12 @@ To service industrial telemetry, diagnostic consoles, and fieldbus networking, T
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart LR
-    subgraph Security_Enclave["Hardware Cryptographic Subsystem"]
-        TRNG["True Random Number Gen<br/>(Ring-Oscillator Jitter)"]
-        DRBG["NIST SP 800-90A DRBG<br/>(Deterministic Bit Gen)"]
-        AES["AES-128/192/256 Engine<br/>(ECB, CBC, CTR, GCM)"]
-        SHA["SHA-256 Engine<br/>(64-Round Compression)"]
-        ECDSA["ECDSA P-256 Engine<br/>(Point Multiplier)"]
-        ENVM["eNVM / OTP Controller<br/>(Root Key Vault)"]
-    end
 
-    TRNG -->|128-bit Seed Entropy| DRBG
-    ENVM -->|Device Root Keys| AES
-    ENVM -->|Factory Public Key| ECDSA
-    SHA -->|256-bit Hash Digest| ECDSA
-    AES <-->|AXI4-Stream Data| XBAR["System AXI4 Crossbar"]
-```
+<div class="cad-figure">
+  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1: Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder" />
+  <div class="cad-caption"><strong>Figure 6-1.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder</div>
+</div>
+</div>
 
 ### 1. Hardware AES Engine (`u_aes`)
 - **Mapping**: APB Slave at `0x4008_0000` (`psel_aes`); PLIC IRQ 11.
@@ -148,28 +137,12 @@ flowchart LR
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart LR
-    subgraph Camera["Camera Sensor Interface"]
-        DPHY["4-Lane D-PHY RX<br/>mipi_rxbyteclkhs = 100 MHz"]
-        MIPI["mipi_csi2_rx.v<br/>Packet Header Unpack & ECC Check"]
-    end
 
-    subgraph ColorProcessing["Image Signal Processor"]
-        ISP["isp_pipeline.v<br/>Bayer CFA Demosaic (3x3)<br/>Black Level & Gamma Correction"]
-    end
-
-    subgraph Display["HDMI 1.4 TMDS Output"]
-        HDMI["hdmi_ctrl.v<br/>8b/10b Serializer<br/>1080p60 Pixel Clock"]
-        TMDS_PINS["HDMI TMDS Pins<br/>tmds_clk_p/n<br/>tmds_data_p/n[2:0]"]
-    end
-
-    DPHY --> MIPI
-    MIPI -->|AXI-Stream (isp_tdata)| ISP
-    ISP -.->|m_axis_tdata UNCONNECTED in top| Floating[Floating Port]
-    TiedZero[Inputs Tied to 32'h0] -.->|s_axis_tdata| HDMI
-    HDMI --> TMDS_PINS
-```
+<div class="cad-figure">
+  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2: MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer" />
+  <div class="cad-caption"><strong>Figure 6-2.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer</div>
+</div>
+</div>
 
 > [!NOTE]
 > **Video Stream Boundary Disclosure**:

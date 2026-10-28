@@ -4,29 +4,12 @@
 
 To ensure absolute silicon readiness and microarchitectural correctness, the SMVDU TITAN-X SoC undergoes rigorous multi-tier verification synthesizing the industry-standard 8-phase Design Verification (DV) workflow:
 
-```mermaid
-flowchart LR
-    subgraph PhaseA["Phase 1 to 4: Specification & Verification Harness"]
-        direction TB
-        P1["<b>1. Specification Analysis</b><br/>Extract 71-Module RTL Boundary,<br/>Ports & 6-Level Verification Taxonomy"]
-        P2["<b>2. Verification Plan</b><br/>Define Scenarios, Corner Cases,<br/>Bus Protocol Assertions"]
-        P3["<b>3. UVM Environment</b><br/>VIP Agents, Sequences, Scoreboards<br/>(tb_axi4_crossbar_uvm.sv)"]
-        P4["<b>4. SVA Formal Properties</b><br/>Z3 SMT-BMC Invariant Proofs<br/>(Regfile, Fetch, Snoop, Bus)"]
-        P1 --> P2 --> P3 --> P4
-    end
 
-    subgraph PhaseB["Phase 5 to 8: Execution, Coverage & Sign-Off"]
-        direction TB
-        P5["<b>5. Testbench Stimulus</b><br/>Directed Unit Vectors (109 TBs)<br/>& Random Interconnect Bursts"]
-        P6["<b>6. Simulation Engine</b><br/>Icarus Verilog & Verilator<br/>29/29 SoC Regressions Passing"]
-        P7["<b>7. Coverage Closure</b><br/>>77.4% Line Coverage (1,092 Pts),<br/>TGL, State & Branch Metrics"]
-        P8["<b>8. Sign-Off Telemetry</b><br/>Hardware Boot Benchmarks,<br/>Firmware DDR4 Commit Log"]
-        P5 --> P6 --> P7 --> P8
-    end
-
-    PhaseA ==> PhaseB
-    PhaseB -.->|Continuous Regression Closure| PhaseA
-```
+<div class="cad-figure">
+  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 8-1: Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off" />
+  <div class="cad-caption"><strong>Figure 8-1.</strong> Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off</div>
+</div>
+</div>
 
 ---
 
@@ -79,40 +62,12 @@ Hardware code coverage was evaluated using Verilator line coverage instrumentati
 
 ## 8.6 Authentic Multi-Core Firmware Boot Benchmark & Contention Analysis
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant H0 as Hart 0 (RV64IM)
-    participant H1_3 as Harts 1..3 (RV64IM)
-    participant H4 as Hart 4 (Monitor)
-    participant XBAR as AXI4 Crossbar (15x9)
-    participant ROM as BootROM (Slave 2: 0x1000_0000)
-    participant DDR4 as DDR4 Controller (Slave 0: 0x8000_0000)
 
-    Note over H0,H4: Reset Deassertion (core_rst_n <= 1) at posedge clk
-    par Concurrent Fetch Requests
-        H0->>XBAR: M0 AR (Addr: 0x1000_0000)
-        H1_3->>XBAR: M1..M3 AR (Addr: 0x1000_0000)
-        H4->>XBAR: M8 AR (Addr: 0x1000_0000)
-    end
-    Note over XBAR: Round-Robin Arbitration on Slave 2 (BootROM)
-    XBAR->>ROM: Grants M0 First (Single-Beat 32-bit Fetch)
-    ROM-->>XBAR: Returns Boot Instruction
-    XBAR-->>H0: R Beat (Instruction Latched)
-    Note over H1_3,H4: Harts 1..4 experience ~950 cycle fetch wait states due to ROM bus contention
-    XBAR->>ROM: Sequentially Services M1, M2, M3, M8
-    ROM-->>XBAR: Returns Instructions for Harts 1..4
-    XBAR-->>H1_3: R Beats Latched
-    XBAR-->>H4: R Beat Latched
-    Note over H0,H4: Application Cores Execute Initialization Loop
-    H0->>XBAR: M4 AW & W (Addr: 0x8000_0000, Data: 0xCAFE_0000)
-    H1_3->>XBAR: M5..M7 AW & W (Addr: 0x8000_0008..18, Data: 0xCAFE_0001..03)
-    XBAR->>DDR4: Routes Writes to Slave 0
-    DDR4-->>XBAR: B Channel OKAY
-    XBAR-->>H0: Write Response (Commit Confirmed)
-    XBAR-->>H1_3: Write Responses (Commit Confirmed)
-    Note over H0,H4: Telemetry: 231 Retired Instructions, 100% Sign-Off Pass
-```
+<div class="cad-figure">
+  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 8-2: Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization" />
+  <div class="cad-caption"><strong>Figure 8-2.</strong> Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization</div>
+</div>
+</div>
 
 ### Telemetry Benchmark Observations
 1. **Concurrent Reset Release**: At $t = 100$ ns, reset deasserts. All five cores simultaneously request instructions from `0x1000_0000`.

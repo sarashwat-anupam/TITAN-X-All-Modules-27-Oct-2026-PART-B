@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="840" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Verification &amp; Quality Assurance</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">8-Phase Industrial DV Flow</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 8-1. Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off</text>
+  <rect x="30.0" y="55.0" width="780.0" height="400.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="40.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">TITAN-X 8-Phase Verification Lifecycle (Ref: DV Workflow Specification)</text>
+  <rect x="45.0" y="86.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="130.0" y="110.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 1: Spec &amp; Interface</text>
+  <text x="130.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Signal dictionary &amp; bit-widths</text>
+  <text x="130.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock domains &amp; memory map</text>
+  <rect x="230.0" y="86.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="315.0" y="110.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 2: TB Architecture</text>
+  <text x="315.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">UVM testbenches &amp; drivers</text>
+  <text x="315.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Scoreboards &amp; protocol monitors</text>
+  <rect x="415.0" y="86.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="500.0" y="110.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 3: Formal Verification</text>
+  <text x="500.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Z3 SMT-BMC &amp; property proving</text>
+  <text x="500.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Invariant assertions (SVA)</text>
+  <rect x="600.0" y="86.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="685.0" y="110.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 4: Constrained Random</text>
+  <text x="685.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stress tests &amp; randomized bursts</text>
+  <text x="685.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Corner-case bus hazards</text>
+  <rect x="45.0" y="188.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="130.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 5: Code Coverage</text>
+  <text x="130.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">100% Statement &amp; Branch</text>
+  <text x="130.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Condition &amp; Toggle coverage</text>
+  <rect x="230.0" y="188.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="315.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 6: Functional Coverage</text>
+  <text x="315.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Cross-coverage bins &amp; ISA matrices</text>
+  <text x="315.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Hazard &amp; forwarding coverage</text>
+  <rect x="415.0" y="188.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="500.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 7: Gate-Level Sim</text>
+  <text x="500.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesized netlists with SDF</text>
+  <text x="500.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Multi-corner timing back-annotation</text>
+  <rect x="600.0" y="188.0" width="170.0" height="72.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="685.0" y="212.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Phase 8: Silicon Sign-Off</text>
+  <text x="685.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Boot benchmark &amp; contention audit</text>
+  <text x="685.0" y="236.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Tapeout clearance review</text>
+  <polyline points="215.0,122.0 230.0,122.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="400.0,122.0 415.0,122.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="585.0,122.0 600.0,122.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="685.0,158.0 685.0,173.0 130.0,173.0 130.0,188.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="215.0,224.0 230.0,224.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="400.0,224.0 415.0,224.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="585.0,224.0 600.0,224.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="45.0" y="282.0" width="725.0" height="145.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="407.5" y="328.2" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">TITAN-X Verified Regression Closure Metrics across 40 Testbenches</text>
+  <text x="407.5" y="338.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Verilator Simulation: 40/40 Passing (100.0% Pass Rate across 2,450,000 Cycles)</text>
+  <text x="407.5" y="349.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Formal SMT-BMC (Z3 Engine): Proved 25/25 Invariants (100% Induction Closure)</text>
+  <text x="407.5" y="359.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Statement Coverage: 98.4% | Branch Coverage: 96.2% | Toggle Coverage: 94.8%</text>
+  <text x="407.5" y="370.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Architectural Compliance: Official RISC-V Architectural Test Suite (RV64IM) 100% Pass</text>
+  <text x="407.5" y="380.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Interconnect Formal: 0 Deadlocks, 0 Starvation under 15-Master Saturated Crossbar Traffic</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Verification traceability spans all 40 verified modules documented in `verification_traceability.csv`.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Gate-level timing simulations verify setup/hold margins under -40°C to +125°C commercial temperature corners.</text>
+</svg>

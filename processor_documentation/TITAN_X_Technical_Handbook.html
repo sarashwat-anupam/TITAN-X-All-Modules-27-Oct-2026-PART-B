@@ -114,15 +114,33 @@ code {
     border-radius: 3px;
     color: #0369a1;
 }
-.mermaid {
+.cad-figure {
     text-align: center;
-    margin: 10pt 0;
+    margin: 14pt auto;
+    padding: 0;
     page-break-inside: avoid;
     background: #ffffff;
 }
-.mermaid svg {
-    max-width: 95% !important;
+.cad-figure img {
+    max-width: 100% !important;
     height: auto !important;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+}
+.cad-caption {
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: #334155;
+    margin-top: 5pt;
+    margin-bottom: 3pt;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.cad-caption strong {
+    color: #0f172a;
 }
 hr {
     border: 0;
@@ -146,17 +164,6 @@ MathJax = {
 };
 </script>
 <script src="tex-svg.js"></script>
-<script src="mermaid.min.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-        mermaid.initialize({
-            startOnLoad: true,
-            theme: "default",
-            flowchart: { useMaxWidth: true, htmlLabels: true },
-            sequence: { useMaxWidth: true }
-        });
-    });
-</script>
 </head>
 <body>
 <h1 id="smvdu-titan-x-soc-technical-handbook">SMVDU TITAN-X SoC Technical Handbook</h1>
@@ -584,80 +591,19 @@ MathJax = {
 <h2 id="21-monolithic-soc-top-level-hierarchy-titan_x_top">2.1 Monolithic SoC Top-Level Hierarchy (<code>titan_x_top</code>)</h2>
 <p>The <strong>SMVDU TITAN-X SoC</strong> integrates a 64-bit heterogeneous multi-core processor cluster, a high-throughput system crossbar, main memory and boot controllers, and an extensive suite of industrial communications, video, and cryptographic accelerators into a monolithic top-level module (<a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v"><code>top/titan_x_top/titan_x_top.v</code></a>).</p>
 <p>The architecture partitions system responsibilities between the high-throughput application computing cluster, dedicated hardware protocol engines, and security coprocessors:</p>
-<pre class="mermaid">
-flowchart TB
-    subgraph Masters["AXI4 Bus Masters (Initiators)"]
-        direction TB
-        subgraph Cores["Heterogeneous Compute Cluster (Harts 0..4)"]
-            direction LR
-            C0["Hart 0: RV64IM<br/>M0: Fetch | M4: Data"] --- C1["Hart 1: RV64IM<br/>M1: Fetch | M5: Data"] --- C2["Hart 2: RV64IM<br/>M2: Fetch | M6: Data"] --- C3["Hart 3: RV64IM<br/>M3: Fetch | M7: Data"] --- C4["Hart 4: RV64IMAC<br/>M8: Fetch | M9: Data"]
-        end
-        subgraph DMA["High-Speed DMA Initiators"]
-            direction LR
-            DM10["GbE MAC<br/>M10 (DMA)"] --- DM11["PCIe Gen2<br/>M11 (DMA)"] --- DM12["USB 2.0 OTG<br/>M12 (DMA)"] --- DM_UN["M13 & M14<br/>(Tied Low in RTL)"]
-        end
-    end
-
-    subgraph Fabric["System Interconnect Matrix"]
-        XBAR["15-Master x 9-Slave Non-Blocking AXI4 Crossbar (axi4_crossbar.v)<br/>64-bit Data Bus | 40-bit Physical Address | Queue-Based Tracking"]
-    end
-
-    subgraph Targets["AXI4 Bus Slaves (Targets)"]
-        direction TB
-        subgraph Memory["Main Memory & Boot Slaves"]
-            direction LR
-            S0["Slave 0: DDR4 SDRAM Controller<br/>0x8000_0000 - 0xFFFF_FFFF (2GB)"] --- S2["Slave 2: On-Chip BootROM<br/>0x1000_0000 - 0x1FFF_FFFF (256MB)"]
-        end
-        subgraph APB["Slave 1: Synchronous APB Peripheral Bridge (0x4000_0000)"]
-            direction LR
-            P_UART["5x 16550 UARTs<br/>(0x4000_0000..4000)"] --- P_CAN["2x CAN 2.0B<br/>(0x400B..400C)"] --- P_RTC["32.768 kHz RTC<br/>(Drives timer_irq)"] --- P_SEC["Crypto Enclave<br/>(AES, DRBG, Boot)"] --- P_VID["Video Control<br/>(MIPI, ISP, HDMI)"]
-        end
-        subgraph Unmapped["Slaves 3..8: Unmapped Space"]
-            DEC["Hardware DECERR Responders<br/>(Slaves 3-8 return 2'b11 DECERR & 0xDEAD_DEAD_DEAD_DEAD)"]
-        end
-    end
-
-    Cores ==>|M0..M9| XBAR
-    DMA ==>|M10..M12| XBAR
-    XBAR ==>|S0| S0
-    XBAR ==>|S1| APB
-    XBAR ==>|S2| S2
-    XBAR ==>|S3..S8| DEC
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_02_01_top_level_soc.svg" alt="Figure 2-1: SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)" />
+  <div class="cad-caption"><strong>Figure 2-1.</strong> SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)</div>
+</div>
+</div>
 <hr />
 <h2 id="22-heterogeneous-multi-core-processing-cluster-harts-04">2.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4)</h2>
 <p>The processor compute cluster consists of five 64-bit RISC-V cores instantiated in <a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L241-L330"><code>top/titan_x_top/titan_x_top.v</code></a>:</p>
-<pre class="mermaid">
-flowchart TB
-    subgraph Cluster["Heterogeneous Multi-Core Processing Cluster (5 Cores)"]
-        direction TB
-        subgraph AppCores["Application Compute Cores (Harts 0..3: RV64IM + Zicsr)"]
-            direction LR
-            H0["<b>Hart 0</b><br/>RV64IM + Zicsr<br/>M0: IF (AXI-RO)<br/>M4: MEM (AXI-RW)<br/>IRQ: PLIC[0,1] / RTC[0]"]
-            H1["<b>Hart 1</b><br/>RV64IM + Zicsr<br/>M1: IF (AXI-RO)<br/>M5: MEM (AXI-RW)<br/>IRQ: PLIC[2,3] / RTC[1]"]
-            H2["<b>Hart 2</b><br/>RV64IM + Zicsr<br/>M2: IF (AXI-RO)<br/>M6: MEM (AXI-RW)<br/>IRQ: PLIC[4,5] / RTC[2]"]
-            H3["<b>Hart 3</b><br/>RV64IM + Zicsr<br/>M3: IF (AXI-RO)<br/>M7: MEM (AXI-RW)<br/>IRQ: PLIC[6,7] / RTC[3]"]
-        end
-
-        subgraph MonCore["Dedicated Telemetry & Security Monitor Core (Hart 4: RV64IMAC)"]
-            direction LR
-            H4["<b>Hart 4 (Monitor)</b><br/>RV64IMAC Privileged Machine Mode<br/>M8: IF (AXI-RO) | M9: MEM (AXI-RW)<br/>IRQ: PLIC[8,9] / RTC[4]<br/>Direct Cryptographic & Health Telemetry Access"]
-        end
-
-        subgraph CtrlSignals["Control & Interrupt Distribution"]
-            direction LR
-            RST["core_rst_n<br/>(Gated by Secure Boot)"]
-            RTC_IN["timer_irq[4:0]<br/>(Real-Time Clock)"]
-            PLIC_IN["irq_m_ext[4:0] & irq_s_ext[4:0]<br/>(PLIC 186-Source Fabric)"]
-            SW_IN["sw_irq[4:0] = 5'h0<br/>(Tied Statically Low in RTL)"]
-        end
-    end
-
-    CtrlSignals ==> AppCores
-    CtrlSignals ==> MonCore
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_02_02_core_cluster.svg" alt="Figure 2-2: Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology" />
+  <div class="cad-caption"><strong>Figure 2-2.</strong> Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology</div>
+</div>
+</div>
 <h3 id="1-application-processing-cores-harts-03">1. Application Processing Cores (Harts 0..3)</h3>
 <ul>
 <li><strong>RTL Module</strong>: <a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v"><code>backend/rv_core_top/rv_core_top.v</code></a></li>
@@ -1140,37 +1086,11 @@ Note that `watchdog_timer.v`, `gpio_ctrl.v`, `i2c_master.v`, `spi_master.v`, `qs
 <h1 id="part-iii-cpu-core-architecture-pipeline-execution">Part III: CPU Core Architecture &amp; Pipeline Execution</h1>
 <h2 id="31-5-stage-in-order-pipeline-organization-rv_core_top">3.1 5-Stage In-Order Pipeline Organization (<code>rv_core_top</code>)</h2>
 <p>The primary computational engine of the SMVDU TITAN-X SoC is the 64-bit application core implemented in <a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v"><code>backend/rv_core_top/rv_core_top.v</code></a>. The core implements an in-order, single-issue, five-stage classic RISC pipeline:</p>
-<pre class="mermaid">
-flowchart LR
-    subgraph Stage1["1. Fetch (IF)"]
-        Fetch["rv_fetch<br/>PC Generation<br/>AXI4-Lite Master"]
-    end
-    subgraph Stage2["2. Decode (ID)"]
-        Decode["rv_decode<br/>Instruction Parse<br/>rv_regfile (32x64)"]
-    end
-    subgraph Stage3["3. Execute (EX)"]
-        Execute["rv_execute<br/>64-bit ALU<br/>Radix-4 Multiplier<br/>64-cycle Divider"]
-    end
-    subgraph Stage4["4. Memory (MEM)"]
-        Memory["rv_mem<br/>Load/Store Align<br/>AXI4-Lite Master"]
-    end
-    subgraph Stage5["5. Writeback (WB)"]
-        Writeback["rv_writeback<br/>GPR Commit<br/>Forwarding Gen"]
-    end
-
-    Fetch -->|fe_pc, fe_instr| Decode
-    Decode -->|de_rs1, de_rs2, imm| Execute
-    Execute -->|ex_alures, ex_rs2| Memory
-    Memory -->|mem_result, mem_rd| Writeback
-    Writeback -->|wb_data, wb_rd, wb_we| Decode
-
-    Execute -.->|fwd_ex_data (Dist 1)| Execute
-    Memory -.->|fwd_mem_data (Dist 2)| Execute
-    Writeback -.->|fwd_wb_data (Dist 3)| Execute
-
-    Execute -->|branch_taken, branch_target| Fetch
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 3-1: Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths" />
+  <div class="cad-caption"><strong>Figure 3-1.</strong> Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths</div>
+</div>
+</div>
 <h3 id="module-header-rv_core_topv">Module Header: rv_core_top.v</h3>
 <pre><code>+-------------------------------------------------------------------------------------------------------+
 | Module: rv_core_top.v                 | Subsystem: CPU Application Processing Cluster                 |
@@ -1188,29 +1108,11 @@ flowchart LR
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
 <p>The instruction fetch unit generates sequential program counters, latches branch and exception redirections, and drives single-beat 32-bit instruction fetch requests over the AXI4 read channels:</p>
-<pre class="mermaid">
-flowchart LR
-    subgraph IF_Stage["rv_fetch Pipeline Stage"]
-        PCMux["PC Next Mux<br/>(PC+4 vs Target)"]
-        PCReg["PC Register<br/>(64-bit)"]
-        FSM["Fetch Control FSM<br/>F_REQ / F_WAIT"]
-        Align["Address Aligner<br/>PC[1:0] = 00"]
-    end
-    
-    branch_target --> PCMux
-    branch_taken --> PCMux
-    stall --> PCReg
-    PCMux --> PCReg
-    PCReg --> Align
-    Align --> imem_addr
-    FSM --> imem_arvalid
-    imem_arready --> FSM
-    imem_rvalid --> FSM
-    imem_rdata --> instr_out
-    PCReg --> pc_out
-    FSM --> valid_out
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 3-2: Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface" />
+  <div class="cad-caption"><strong>Figure 3-2.</strong> Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface</div>
+</div>
+</div>
 <h3 id="1-interface-signal-table">1. Interface Signal Table</h3>
 <table>
 <thead>
@@ -1329,46 +1231,11 @@ $$\text{imem_araddr} = {\text{PC}[39:2], 2'b00} \quad (\text{Eq. 3.2})$$</p>
 | Decoded Formats: R, I, S, B, U, J     | Verification: tb_rv_decode.v, Z3 SMT-BMC (25 Cycles Passed)   |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph Regfile["rv_regfile (32 x 64-bit Architectural Registers)"]
-        direction TB
-        subgraph WritePort["Synchronous Write Port"]
-            WB_IN["wb_we, wb_rd[4:0], wb_data[63:0]<br/>(Active at posedge clk)"]
-            X0_CHECK{"wb_rd == 5'd0?"}
-            ARRAY["32 x 64-bit Register Array<br/>(regs[1] .. regs[31])"]
-            ZERO["x0 Tied Statically to 64'h0"]
-        end
-
-        subgraph ReadPorts["Dual Asynchronous Read Ports with Internal Bypass"]
-            direction LR
-            subgraph Port1["Read Port 1 (RS1)"]
-                RS1_ADDR["rs1_addr[4:0]"]
-                BYP1{"rs1_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
-                RS1_OUT["rs1_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
-            end
-            subgraph Port2["Read Port 2 (RS2)"]
-                RS2_ADDR["rs2_addr[4:0]"]
-                BYP2{"rs2_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
-                RS2_OUT["rs2_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
-            end
-        end
-    end
-
-    WB_IN --> X0_CHECK
-    X0_CHECK -- "No (rd != 0)" --> ARRAY
-    X0_CHECK -- "Yes (rd == 0)" --> ZERO
-
-    ARRAY --> BYP1
-    ARRAY --> BYP2
-    WB_IN -.->|Internal Write-Through Bypass| BYP1
-    WB_IN -.->|Internal Write-Through Bypass| BYP2
-    RS1_ADDR --> BYP1
-    RS2_ADDR --> BYP2
-    BYP1 --> RS1_OUT
-    BYP2 --> RS2_OUT
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 3-3: Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction" />
+  <div class="cad-caption"><strong>Figure 3-3.</strong> Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction</div>
+</div>
+</div>
 <h3 id="1-architectural-register-file-specifications">1. Architectural Register File Specifications</h3>
 <ul>
 <li><strong>Register Count</strong>: 32 general-purpose registers ($x0$ to $x31$) of 64 bits each.</li>
@@ -1421,40 +1288,11 @@ flowchart TB
 | Forwarding: 3-Level Operand Bypass    | Verification: tb_rv_execute.v, tb_rv_alu.v (100% Pass)        |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph ALU_Datapath["64-bit Integer Execution Datapath"]
-        OpA_Mux["Operand A Selection Mux<br/>(Reg RS1, PC, Forward MEM, Forward WB)"]
-        OpB_Mux["Operand B Selection Mux<br/>(Reg RS2, Immediate, Forward MEM, Forward WB)"]
-        
-        AdderSub["64-bit Adder / Subtractor<br/>(ADD, SUB, ADDW, SUBW)"]
-        Shifter["64-bit Barrel Shifter<br/>(SLL, SRL, SRA, SLLW, SRLW, SRAW)"]
-        Logic["Bitwise Logic Block<br/>(AND, OR, XOR)"]
-        Comparator["Set-Less-Than Comparator<br/>(SLT, SLTU)"]
-        BranchComp["Branch Resolution Logic<br/>(BEQ, BNE, BLT, BGE, BLTU, BGEU)"]
-        
-        OutMux["ALU Result Output Mux<br/>(Controls 64-bit / 32-bit Sign Ext)"]
-    end
-
-    OpA_Mux --> AdderSub
-    OpB_Mux --> AdderSub
-    OpA_Mux --> Shifter
-    OpB_Mux --> Shifter
-    OpA_Mux --> Logic
-    OpB_Mux --> Logic
-    OpA_Mux --> Comparator
-    OpB_Mux --> Comparator
-    OpA_Mux --> BranchComp
-    OpB_Mux --> BranchComp
-
-    AdderSub --> OutMux
-    Shifter --> OutMux
-    Logic --> OutMux
-    Comparator --> OutMux
-    OutMux --> alu_result
-    BranchComp --> branch_taken
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 3-4: 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)" />
+  <div class="cad-caption"><strong>Figure 3-4.</strong> 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)</div>
+</div>
+</div>
 <h3 id="1-64-bit-alu-operations-word-semantics">1. 64-bit ALU Operations &amp; Word Semantics</h3>
 <p>The ALU completes integer arithmetic, comparison, and shift operations in 1 combinational clock cycle. For RV64I word operations (<code>ADDW</code>, <code>SUBW</code>, <code>SLLW</code>, <code>SRLW</code>, <code>SRAW</code>), the result is sign-extended from bit 31:
 $$\text{Result}_W = {{32{\text{Result}[31]}}, \text{Result}[31:0]} \quad (\text{Eq. 3.3})$$</p>
@@ -1508,43 +1346,11 @@ $$\text{Result}_W = {{32{\text{Result}[31]}}, \text{Result}[31:0]} \quad (\text{
 | Architecture: Radix-4 Booth / Wallace | Verification: tb_rv_multiplier.v, tb_rv_divider.v (100% Pass) |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph M_Extension["M-Extension Multicycle Arithmetic Subsystem"]
-        direction TB
-        subgraph FSM_CTRL["Decoupled Multicycle Controller (mx_state)"]
-            direction LR
-            IDLE["MX_IDLE<br/>(Awaiting MUL / DIV Op)"]
-            MUL_RUN["MX_MUL<br/>(3 Pipelined Cycles)"]
-            DIV_RUN["MX_DIV<br/>(64 Serial Cycles)"]
-            DONE["MX_DONE<br/>(Asserts stall_req Deassertion)"]
-        end
-
-        subgraph Multiplier["Radix-4 Booth Multiplier (rv_multiplier.v)"]
-            direction TB
-            BOOTH["Radix-4 Booth Recoder<br/>(Encodes 32 Groups of {-2, -1, 0, +1, +2})"]
-            PP_TREE["Partial Product Accumulation Tree<br/>(32 64-bit Sign-Extended Sums)"]
-            MUL_RES["Product Register [127:0]<br/>(MUL: [63:0], MULH/SU/U: [127:64])"]
-        end
-
-        subgraph Divider["64-Cycle Restoring Divider (rv_divider.v)"]
-            direction TB
-            PRE_CHECK{"Divisor == 0 OR<br/>Overflow (-2^63 / -1)?"}
-            QUICK_EXIT["Early-Exit Bypass<br/>(1-Cycle Result Commit)"]
-            RESTORE_LOOP["Bit-Serial Restoring Iteration Loop<br/>(64 Cycles: Left Shift, Subtract, Restore)"]
-            DIV_RES["Quotient & Remainder Registers<br/>(DIV: Quotient, REM: Remainder)"]
-        end
-    end
-
-    IDLE -- "is_mul" --> MUL_RUN
-    IDLE -- "is_div" --> DIV_RUN
-    MUL_RUN --> BOOTH --> PP_TREE --> MUL_RES --> DONE
-    DIV_RUN --> PRE_CHECK
-    PRE_CHECK -- "Yes" --> QUICK_EXIT --> DONE
-    PRE_CHECK -- "No" --> RESTORE_LOOP --> DIV_RES --> DONE
-    DONE --> IDLE
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 3-5: Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture" />
+  <div class="cad-caption"><strong>Figure 3-5.</strong> Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</div>
+</div>
+</div>
 <h3 id="instruction-timing-cycle-latency-table-neorv32-pattern">Instruction Timing &amp; Cycle Latency Table (NEORV32 Pattern)</h3>
 <table>
 <thead>
@@ -1650,42 +1456,11 @@ flowchart TB
 | Load-Use Stall Penalty: 1 Pipeline Bubble                                                             |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph ForwardingNetwork["Pipeline RAW Dependency Bypass & Interlock Topology"]
-        direction TB
-        subgraph Stages["Pipeline Execution Sequence"]
-            direction LR
-            ID_STAGE["Decode Stage (ID)<br/>rs1_addr, rs2_addr<br/>Load-Use Hazard Detect"]
-            EX_STAGE["Execute Stage (EX)<br/>Operand Mux A & B<br/>ALU / Multiplier / Divider"]
-            MEM_STAGE["Memory Stage (MEM)<br/>mem_rd, mem_result<br/>AXI4 Data Bus Master"]
-            WB_STAGE["Writeback Stage (WB)<br/>wb_rd, wb_data<br/>Register File Commit"]
-        end
-
-        subgraph HazardLogic["Hazard Detection & Forwarding Comparators"]
-            direction LR
-            D1["Distance 1 (EX-to-EX)<br/>ex_rd == id_rs1/rs2<br/>ex_regwrite = 1"]
-            D2["Distance 2 (MEM-to-EX)<br/>mem_rd == id_rs1/rs2<br/>mem_regwrite = 1"]
-            D3["Distance 3 (WB-to-EX)<br/>wb_rd == id_rs1/rs2<br/>wb_regwrite = 1"]
-            LU_STALL["Load-Use Hazard<br/>ex_is_load && (ex_rd == id_rs1/rs2)<br/><b>Inject 1-Cycle Stall Bubble</b>"]
-        end
-    end
-
-    ID_STAGE -->|Operands| EX_STAGE
-    EX_STAGE -->|ALU Result| MEM_STAGE
-    MEM_STAGE -->|Mem Data| WB_STAGE
-
-    EX_STAGE -.->|fwd_ex_data (Dist 1)| D1
-    MEM_STAGE -.->|fwd_mem_data (Dist 2)| D2
-    WB_STAGE -.->|fwd_wb_data (Dist 3)| D3
-
-    D1 ==>|Bypass Op A/B| EX_STAGE
-    D2 ==>|Bypass Op A/B| EX_STAGE
-    D3 ==>|Bypass Op A/B| EX_STAGE
-
-    LU_STALL ==>|Freeze PC & IF/ID, Flush ID/EX| ID_STAGE
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 3-6: Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration" />
+  <div class="cad-caption"><strong>Figure 3-6.</strong> Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration</div>
+</div>
+</div>
 <h3 id="mathematical-formulation-of-forwarding-logic">Mathematical Formulation of Forwarding Logic</h3>
 <ol>
 <li><strong>Distance 1 Forwarding (EX-to-EX)</strong>:
@@ -1805,39 +1580,11 @@ flowchart TB
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
 <p>External peripheral interrupts in the SMVDU TITAN-X SoC are prioritized and routed by the Platform-Level Interrupt Controller (<a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/plic/plic.v"><code>backend/plic/plic.v</code></a>). The PLIC arbitrates up to <strong>186 external interrupt lines</strong> across <strong>10 target execution contexts</strong> (5 harts $\times$ Machine and Supervisor privilege modes):</p>
-<pre class="mermaid">
-flowchart TD
-    subgraph Sources["186 External Interrupt Sources"]
-        UART_IRQ["UART 0..4 (IRQ 20..24)"]
-        CAN_IRQ["CAN 0..1 (IRQ 25..26)"]
-        ETH_IRQ["GbE MAC (IRQ 27)"]
-        USB_IRQ["USB OTG (IRQ 28)"]
-        MIPI_IRQ["MIPI / Video (IRQ 29..31)"]
-        SEC_IRQ["Crypto Enclave (IRQ 10..13)"]
-    end
-
-    subgraph PLIC_Core["PLIC Arbitration Core"]
-        Prio["Priority Registers (3-bit, 0..7)<br/>0x0000_0004 - 0x0000_02EC"]
-        Pend["Pending Array (186-bit)"]
-        Enables["Context Enable Bitmasks<br/>0x0000_2000 - 0x0000_2238"]
-        Arbiter["Priority Encoder & Threshold Comparator"]
-    end
-
-    subgraph Targets["Core Contexts"]
-        Core0_M["Core 0 Machine (MEIP)"]
-        Core0_S["Core 0 Supervisor (SEIP)"]
-        CoreN["Cores 1..4 (M / S)"]
-    end
-
-    Sources --> Pend
-    Prio --> Arbiter
-    Pend --> Arbiter
-    Enables --> Arbiter
-    Arbiter --> Core0_M
-    Arbiter --> Core0_S
-    Arbiter --> CoreN
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 4-1: 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing" />
+  <div class="cad-caption"><strong>Figure 4-1.</strong> 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing</div>
+</div>
+</div>
 <h3 id="1-priority-evaluation-threshold-filtering">1. Priority Evaluation &amp; Threshold Filtering</h3>
 <ul>
 <li><strong>Source Priorities</strong>: Each interrupt source $k \in [1, 185]$ has a 3-bit priority register (<code>priority_reg[k]</code>) programmable from 0 to 7. A priority of 0 disables the interrupt source.</li>
@@ -1876,39 +1623,11 @@ flowchart TD
 | Verification: tb_rtc.v (100% Pass)    | Status: [RTL-confirmed: Drives Core Timer Interrupts]         |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph RTC_Subsystem["Real-Time Counter (rtc.v) Clock Domain Crossing & Comparators"]
-        direction TB
-        subgraph SlowDomain["rtc_clk Domain (32.768 kHz Async Clock)"]
-            TICK_FLOP["1-bit Toggle Flop<br/><code>always @(posedge rtc_clk)</code><br/>rtc_tick_toggle <= ~rtc_tick_toggle"]
-        end
-
-        subgraph CDC_Barrier["Clock Domain Crossing Boundary"]
-            direction LR
-            CDC_LINE["Async 1-bit Signal (rtc_tick_toggle)"]
-        end
-
-        subgraph FastDomain["Primary clk Domain (100 MHz SoC Bus Clock)"]
-            direction TB
-            SYNC_REGS["3-Stage Synchronizer Shift Register<br/><code>sync_q <= {sync_q[1:0], rtc_tick_toggle}</code><br/>Eliminates Metastability (MTBF > 10^9 Years)"]
-            EDGE_DET["Edge Detector<br/><code>tick_pulse = sync_q[2] ^ sync_q[1]</code>"]
-            MTIME["64-bit Monotonic Time Counter (mtime)<br/>Increments on tick_pulse"]
-            
-            subgraph Comparators["5x Independent 64-bit mtimecmp Comparators"]
-                direction LR
-                CMP0["mtimecmp[0]<br/>-> timer_irq[0] (Hart 0)"]
-                CMP1["mtimecmp[1]<br/>-> timer_irq[1] (Hart 1)"]
-                CMP2["mtimecmp[2]<br/>-> timer_irq[2] (Hart 2)"]
-                CMP3["mtimecmp[3]<br/>-> timer_irq[3] (Hart 3)"]
-                CMP4["mtimecmp[4]<br/>-> timer_irq[4] (Hart 4)"]
-            end
-        end
-    end
-
-    SlowDomain --> CDC_Barrier --> SYNC_REGS --> EDGE_DET --> MTIME --> Comparators
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 4-2: 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator" />
+  <div class="cad-caption"><strong>Figure 4-2.</strong> 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator</div>
+</div>
+</div>
 <h3 id="1-clock-domain-crossing-cdc-synchronizer">1. Clock Domain Crossing (CDC) Synchronizer</h3>
 <ul>
 <li>The 32.768 kHz RTC clock toggles a 1-bit register (<code>rtc_tick_toggle</code>).</li>
@@ -1930,34 +1649,11 @@ flowchart TB
 | Vector Modes: Direct (All Traps to BASE)| Vectored (Asynchronous Interrupts to BASE + 4*Cause)        |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-sequenceDiagram
-    autonumber
-    participant Core as CPU Core Pipeline (rv_core_top)
-    participant CSR as CSR Unit (rv_csr)
-    participant PLIC as Interrupt Controller (PLIC/RTC)
-    participant MEM as Memory / Interconnect
-    participant ISR as Trap Handler Routine
-
-    PLIC->>Core: Assert Interrupt Request (irq_m_ext / timer_irq)
-    Note over Core: Check MIE bit in mstatus && mie bit
-    Core->>Core: Detect Interrupt at Instruction Boundary
-    Core->>Core: Flush Fetch, Decode, Execute Stages
-    Core->>CSR: Latch Faulting/Next PC into mepc
-    Core->>CSR: Set mcause[63]=1 (Interrupt) + Exception Code
-    Core->>CSR: Set mstatus.MPIE <= mstatus.MIE; mstatus.MIE <= 0
-    CSR->>Core: Return Target Vector Base Address (mtvec)
-    Core->>MEM: Fetch Instruction from mtvec Vector Address
-    Core->>ISR: Execute Interrupt Service Routine
-    ISR->>PLIC: Read Claim Register (Clear Pending Bit)
-    ISR->>ISR: Process Device Driver Service
-    ISR->>PLIC: Write Complete Register (Release Interrupt)
-    ISR->>Core: Execute mret Instruction
-    Core->>CSR: Restore mstatus.MIE <= mstatus.MPIE; Set Privilege
-    CSR->>Core: Redirect Fetch to Address in mepc
-    Core->>MEM: Resume Preempted Execution Stream
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 4-3: Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow" />
+  <div class="cad-caption"><strong>Figure 4-3.</strong> Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow</div>
+</div>
+</div>
 <h3 id="exception-interrupt-cause-codes-table-mcause">Exception &amp; Interrupt Cause Codes Table (<code>mcause</code>)</h3>
 <table>
 <thead>
@@ -2066,37 +1762,11 @@ sequenceDiagram
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
 <p>The core communications backbone of the TITAN-X SoC is the 15-Master $\times$ 9-Slave non-blocking AXI4 switch fabric implemented in <a href="file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_crossbar/axi4_crossbar.v"><code>interconnect/axi4_crossbar/axi4_crossbar.v</code></a>:</p>
-<pre class="mermaid">
-flowchart TB
-    subgraph Masters["15 AXI4 Master Agents"]
-        M0_3["M0..M3: Core 0..3 Fetch (Read-Only)"]
-        M4_7["M4..M7: Core 0..3 Data (Read/Write)"]
-        M8_9["M8..M9: Monitor Core (Fetch & Data)"]
-        M10_12["M10..M12: DMA (GbE, PCIe, USB)"]
-        M13_14["M13..M14: Unused (Tied Low)"]
-    end
-
-    subgraph CrossbarEngine["axi4_crossbar.v Engine"]
-        AR_Arb["Read Address Queue & Arbiter<br/>Round-Robin Arbitration"]
-        AW_Arb["Write Address Queue & Arbiter<br/>wr_wq[m] Lifetime FIFO"]
-        B_Track["b_own[s] Response Tracking FIFO"]
-        R_Track["r_own[s] Data Routing FIFO"]
-    end
-
-    subgraph Slaves["9 AXI4 Slave Interfaces"]
-        S0["Slave 0: DDR4 SDRAM Controller<br/>0x8000_0000 - 0xFFFF_FFFF (2GB)"]
-        S1["Slave 1: AXI4-to-AHB / APB Bridge<br/>0x4000_0000 - 0x7FFF_FFFF (1GB)"]
-        S2["Slave 2: AXI On-Chip BootROM<br/>0x1000_0000 - 0x1FFF_FFFF (256MB)"]
-        S3_8["Slaves 3..8: Hardware DECERR Responders<br/>Returns 2'b11 / 0xDEAD..."]
-    end
-
-    Masters --> CrossbarEngine
-    CrossbarEngine --> S0
-    CrossbarEngine --> S1
-    CrossbarEngine --> S2
-    CrossbarEngine --> S3_8
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 5-1: Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology" />
+  <div class="cad-caption"><strong>Figure 5-1.</strong> Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology</div>
+</div>
+</div>
 <h3 id="1-queue-based-routing-protocol">1. Queue-Based Routing Protocol</h3>
 <p>The crossbar switch coordinates independent read and write channels using internal FIFO-based tracking queues:
 - <strong>Write Tracking (<code>wr_wq[m]</code>)</strong>: Pushed during the Address Write (<code>AW</code>) handshake. Tracks the target slave ID for each outstanding transaction. Write data (<code>W</code>) beats route to the slave at the head of the queue until popped by the <code>WLAST</code> handshake.
@@ -2131,25 +1801,11 @@ end
 | Scheduler: ddr_scheduler.v (32 Queue Entries)      | Verification: tb_ddr_ctrl_top.v (100% Pass)      |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart LR
-    subgraph DDR4_Controller["DDR4 SDRAM Subsystem (ddr_ctrl_top)"]
-        AXI_Slave["64-bit AXI4 Slave<br/>(Crossbar S0)"]
-        CmdQueue["Command & Address Queue<br/>Read / Write Buffers"]
-        Sched["Bank-Aware Scheduler<br/>ddr_scheduler.v (32 Slots)"]
-        PHY_IF["DFI 4.0 PHY Interface<br/>ddr_phy_if.v"]
-    end
-
-    subgraph External_DDR4["External 64-bit DDR4 SDRAM (2400 MT/s)"]
-        DDR_Pads["ddr_addr, ddr_ba, ddr_bg, ddr_ck_p/n, ddr_dq[63:0], ddr_dqs[7:0]"]
-    end
-
-    AXI_Slave --> CmdQueue
-    CmdQueue --> Sched
-    Sched --> PHY_IF
-    PHY_IF <--> DDR_Pads
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 5-2: 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface" />
+  <div class="cad-caption"><strong>Figure 5-2.</strong> 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</div>
+</div>
+</div>
 <h3 id="1-controller-architecture-sub-modules">1. Controller Architecture &amp; Sub-Modules</h3>
 <ul>
 <li><strong>AXI4 Slave Frontend</strong>: Accepts read and write requests from Crossbar Slave 0 at base address <code>0x8000_0000</code>.</li>
@@ -2167,23 +1823,11 @@ flowchart LR
 | Top-Level Status: Pins Floating in titan_x_top.v   | Verification: Formal Z3 SMT-BMC (20 Cyc Passed)  |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TD
-    subgraph L2_Subsystem["2MB Shared L2 Unified Cache"]
-        Ctrl["L2 Controller FSM<br/>l2_cache_ctrl.v"]
-        Tags["Tag Array & Status Bits<br/>l2_tag_array.v"]
-        DataArray["4-Bank Interleaved SRAM<br/>l2_data_array.v (2MB)"]
-        SnoopDir["MESI Snoop Filter Directory<br/>l2_snoop_filter.v"]
-    end
-
-    XBAR_S3["AXI4 Crossbar Slave 3<br/>0x0000_0000"] --> Ctrl
-    Ctrl <--> Tags
-    Ctrl <--> DataArray
-    Ctrl <--> SnoopDir
-    Ctrl -->|DDR4 Miss Refill Burst| DDR_Port["AXI4 Master to DDR4"]
-    SnoopDir -.->|Coherency Probe / Invalidate| CoreL1["L1 Caches (Cores 0..3)"]
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 5-3: 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers" />
+  <div class="cad-caption"><strong>Figure 5-3.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers</div>
+</div>
+</div>
 <div class="alert" style="border-left: 4px solid #d97706; background-color: #fffbeb; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
 <strong style="color: #92400e; font-size: 8.5pt;">[IMPORTANT]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
@@ -2286,24 +1930,11 @@ While `rv_icache.v` (32KB), `rv_dcache.v` (32KB), and `l2_cache_top.v` (2MB) exi
 | Secure Boot: Hardware Signature Verification      | Verification: tb_aes_top.v, tb_drbg.v (100% Pass) |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart LR
-    subgraph Security_Enclave["Hardware Cryptographic Subsystem"]
-        TRNG["True Random Number Gen<br/>(Ring-Oscillator Jitter)"]
-        DRBG["NIST SP 800-90A DRBG<br/>(Deterministic Bit Gen)"]
-        AES["AES-128/192/256 Engine<br/>(ECB, CBC, CTR, GCM)"]
-        SHA["SHA-256 Engine<br/>(64-Round Compression)"]
-        ECDSA["ECDSA P-256 Engine<br/>(Point Multiplier)"]
-        ENVM["eNVM / OTP Controller<br/>(Root Key Vault)"]
-    end
-
-    TRNG -->|128-bit Seed Entropy| DRBG
-    ENVM -->|Device Root Keys| AES
-    ENVM -->|Factory Public Key| ECDSA
-    SHA -->|256-bit Hash Digest| ECDSA
-    AES <-->|AXI4-Stream Data| XBAR["System AXI4 Crossbar"]
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1: Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder" />
+  <div class="cad-caption"><strong>Figure 6-1.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder</div>
+</div>
+</div>
 <h3 id="1-hardware-aes-engine-u_aes">1. Hardware AES Engine (<code>u_aes</code>)</h3>
 <ul>
 <li><strong>Mapping</strong>: APB Slave at <code>0x4008_0000</code> (<code>psel_aes</code>); PLIC IRQ 11.</li>
@@ -2328,29 +1959,11 @@ flowchart LR
 | Display TX: HDMI 1.4 TMDS Serializer (1080p60)    | Top Integration: Decoupled Video Streams          |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart LR
-    subgraph Camera["Camera Sensor Interface"]
-        DPHY["4-Lane D-PHY RX<br/>mipi_rxbyteclkhs = 100 MHz"]
-        MIPI["mipi_csi2_rx.v<br/>Packet Header Unpack & ECC Check"]
-    end
-
-    subgraph ColorProcessing["Image Signal Processor"]
-        ISP["isp_pipeline.v<br/>Bayer CFA Demosaic (3x3)<br/>Black Level & Gamma Correction"]
-    end
-
-    subgraph Display["HDMI 1.4 TMDS Output"]
-        HDMI["hdmi_ctrl.v<br/>8b/10b Serializer<br/>1080p60 Pixel Clock"]
-        TMDS_PINS["HDMI TMDS Pins<br/>tmds_clk_p/n<br/>tmds_data_p/n[2:0]"]
-    end
-
-    DPHY --> MIPI
-    MIPI -->|AXI-Stream (isp_tdata)| ISP
-    ISP -.->|m_axis_tdata UNCONNECTED in top| Floating[Floating Port]
-    TiedZero[Inputs Tied to 32'h0] -.->|s_axis_tdata| HDMI
-    HDMI --> TMDS_PINS
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2: MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer" />
+  <div class="cad-caption"><strong>Figure 6-2.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer</div>
+</div>
+</div>
 <div class="alert" style="border-left: 4px solid #0284c7; background-color: #f0f9ff; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
 <strong style="color: #0369a1; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
@@ -2369,51 +1982,11 @@ In [`top/titan_x_top/titan_x_top.v:548-568`](file:///home/anupam-sarashwat/TITAN
 | Verification: tb_rv_mmu.v, tb_rv_tlb.v, tb_rv_ptw.v | Status: [Standalone IP: Verified in Isolation]  |
 +-------------------------------------------------------------------------------------------------------+
 </code></pre>
-<pre class="mermaid">
-flowchart TB
-    subgraph MMU_Sv39["Sv39 Virtual Memory Address Translation Subsystem"]
-        direction TB
-        subgraph VA["39-bit Virtual Address (VA)"]
-            direction LR
-            VPN2["VPN[2]<br/>(Bits 38:30, 9b)"]
-            VPN1["VPN[1]<br/>(Bits 29:21, 9b)"]
-            VPN0["VPN[0]<br/>(Bits 20:12, 9b)"]
-            VPO["Page Offset<br/>(Bits 11:0, 12b)"]
-        end
-
-        subgraph TLB["64-Entry Fully-Associative TLB (rv_tlb.v)"]
-            direction TB
-            CAM["Parallel CAM Tag Match<br/>(VPN[2:0] + ASID)"]
-            TLB_HIT{"TLB Hit?"}
-            PTE_LATCH["Latched Physical Page Number (PPN)<br/>PPN[2:0] (44 bits) + Protection Flags (D,A,G,U,X,W,R,V)"]
-        end
-
-        subgraph PTW["3-Level Hardware Page Table Walker (rv_ptw.v)"]
-            direction TB
-            SATP["satp CSR<br/>Root Page Table Base PPN (PPN_root)"]
-            L2_WALK["Level-2 PTE Fetch<br/>Address = (PPN_root << 12) + (VPN[2] * 8)"]
-            L1_WALK["Level-1 PTE Fetch<br/>Address = (PTE_L2.PPN << 12) + (VPN[1] * 8)"]
-            L0_WALK["Level-0 PTE Fetch<br/>Address = (PTE_L1.PPN << 12) + (VPN[0] * 8)"]
-            FAULT_CHECK{"Page Fault Check<br/>(!V || (!R && W) || PMP Violation)"}
-            TRAP_OUT["Trigger Trap (Cause 12/13/15)<br/>Inst/Load/Store Page Fault"]
-        end
-
-        subgraph PA["56-bit Physical Address (PA)"]
-            direction LR
-            PPN_OUT["Physical Page Number (PPN)<br/>(Bits 55:12, 44b)"]
-            PPO_OUT["Physical Page Offset<br/>(Bits 11:0, 12b)"]
-        end
-    end
-
-    VA --> CAM --> TLB_HIT
-    TLB_HIT -- "Hit (1-Cycle)" --> PTE_LATCH
-    TLB_HIT -- "Miss" --> SATP --> L2_WALK --> L1_WALK --> L0_WALK --> FAULT_CHECK
-    FAULT_CHECK -- "Fault" --> TRAP_OUT
-    FAULT_CHECK -- "Valid PTE" --> PTE_LATCH
-    PTE_LATCH --> PPN_OUT
-    VPO --> PPO_OUT
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 7-1: Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification" />
+  <div class="cad-caption"><strong>Figure 7-1.</strong> Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</div>
+</div>
+</div>
 <ul>
 <li><strong>Translation Flow</strong>: Virtual Address (VA) bits <code>[38:12]</code> (VPN[2:0]) are checked against the 64-entry fully-associative TLB. On a TLB hit, the physical page number (PPN) is returned in 1 clock cycle.</li>
 <li><strong>Hardware Page Table Walker (<code>rv_ptw.v</code>)</strong>: On a TLB miss, the PTW autonomously traverses the 3-level page table starting from <code>satp.PPN</code>, fetches page table entries (PTEs) over AXI, verifies access permissions (Read, Write, Execute, User), and updates the TLB.</li>
@@ -2492,30 +2065,11 @@ flowchart TB
 <h1 id="part-viii-verification-evidence-test-traceability">Part VIII: Verification Evidence &amp; Test Traceability</h1>
 <h2 id="81-multi-tier-verification-methodology">8.1 Multi-Tier Verification Methodology</h2>
 <p>To ensure absolute silicon readiness and microarchitectural correctness, the SMVDU TITAN-X SoC undergoes rigorous multi-tier verification synthesizing the industry-standard 8-phase Design Verification (DV) workflow:</p>
-<pre class="mermaid">
-flowchart LR
-    subgraph PhaseA["Phase 1 to 4: Specification & Verification Harness"]
-        direction TB
-        P1["<b>1. Specification Analysis</b><br/>Extract 71-Module RTL Boundary,<br/>Ports & 6-Level Verification Taxonomy"]
-        P2["<b>2. Verification Plan</b><br/>Define Scenarios, Corner Cases,<br/>Bus Protocol Assertions"]
-        P3["<b>3. UVM Environment</b><br/>VIP Agents, Sequences, Scoreboards<br/>(tb_axi4_crossbar_uvm.sv)"]
-        P4["<b>4. SVA Formal Properties</b><br/>Z3 SMT-BMC Invariant Proofs<br/>(Regfile, Fetch, Snoop, Bus)"]
-        P1 --> P2 --> P3 --> P4
-    end
-
-    subgraph PhaseB["Phase 5 to 8: Execution, Coverage & Sign-Off"]
-        direction TB
-        P5["<b>5. Testbench Stimulus</b><br/>Directed Unit Vectors (109 TBs)<br/>& Random Interconnect Bursts"]
-        P6["<b>6. Simulation Engine</b><br/>Icarus Verilog & Verilator<br/>29/29 SoC Regressions Passing"]
-        P7["<b>7. Coverage Closure</b><br/>>77.4% Line Coverage (1,092 Pts),<br/>TGL, State & Branch Metrics"]
-        P8["<b>8. Sign-Off Telemetry</b><br/>Hardware Boot Benchmarks,<br/>Firmware DDR4 Commit Log"]
-        P5 --> P6 --> P7 --> P8
-    end
-
-    PhaseA ==> PhaseB
-    PhaseB -.->|Continuous Regression Closure| PhaseA
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 8-1: Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off" />
+  <div class="cad-caption"><strong>Figure 8-1.</strong> Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off</div>
+</div>
+</div>
 <hr />
 <h2 id="82-directed-simulation-suite-109-unit-tbs-soc-integration">8.2 Directed Simulation Suite (109 Unit TBs &amp; SoC Integration)</h2>
 <p>The repository integrates <strong>109 self-checking unit testbenches</strong> and a comprehensive <strong>29-test SoC regression suite</strong> executed in Icarus Verilog and Verilator:</p>
@@ -2645,41 +2199,11 @@ flowchart LR
 - <strong>Crossbar Routing Logic</strong>: <strong>&gt; 84.6%</strong> toggle and state coverage.</p>
 <hr />
 <h2 id="86-authentic-multi-core-firmware-boot-benchmark-contention-analysis">8.6 Authentic Multi-Core Firmware Boot Benchmark &amp; Contention Analysis</h2>
-<pre class="mermaid">
-sequenceDiagram
-    autonumber
-    participant H0 as Hart 0 (RV64IM)
-    participant H1_3 as Harts 1..3 (RV64IM)
-    participant H4 as Hart 4 (Monitor)
-    participant XBAR as AXI4 Crossbar (15x9)
-    participant ROM as BootROM (Slave 2: 0x1000_0000)
-    participant DDR4 as DDR4 Controller (Slave 0: 0x8000_0000)
-
-    Note over H0,H4: Reset Deassertion (core_rst_n <= 1) at posedge clk
-    par Concurrent Fetch Requests
-        H0->>XBAR: M0 AR (Addr: 0x1000_0000)
-        H1_3->>XBAR: M1..M3 AR (Addr: 0x1000_0000)
-        H4->>XBAR: M8 AR (Addr: 0x1000_0000)
-    end
-    Note over XBAR: Round-Robin Arbitration on Slave 2 (BootROM)
-    XBAR->>ROM: Grants M0 First (Single-Beat 32-bit Fetch)
-    ROM-->>XBAR: Returns Boot Instruction
-    XBAR-->>H0: R Beat (Instruction Latched)
-    Note over H1_3,H4: Harts 1..4 experience ~950 cycle fetch wait states due to ROM bus contention
-    XBAR->>ROM: Sequentially Services M1, M2, M3, M8
-    ROM-->>XBAR: Returns Instructions for Harts 1..4
-    XBAR-->>H1_3: R Beats Latched
-    XBAR-->>H4: R Beat Latched
-    Note over H0,H4: Application Cores Execute Initialization Loop
-    H0->>XBAR: M4 AW & W (Addr: 0x8000_0000, Data: 0xCAFE_0000)
-    H1_3->>XBAR: M5..M7 AW & W (Addr: 0x8000_0008..18, Data: 0xCAFE_0001..03)
-    XBAR->>DDR4: Routes Writes to Slave 0
-    DDR4-->>XBAR: B Channel OKAY
-    XBAR-->>H0: Write Response (Commit Confirmed)
-    XBAR-->>H1_3: Write Responses (Commit Confirmed)
-    Note over H0,H4: Telemetry: 231 Retired Instructions, 100% Sign-Off Pass
-</pre>
-
+<div class="cad-figure">
+  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 8-2: Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization" />
+  <div class="cad-caption"><strong>Figure 8-2.</strong> Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization</div>
+</div>
+</div>
 <h3 id="telemetry-benchmark-observations">Telemetry Benchmark Observations</h3>
 <ol>
 <li><strong>Concurrent Reset Release</strong>: At $t = 100$ ns, reset deasserts. All five cores simultaneously request instructions from <code>0x1000_0000</code>.</li>

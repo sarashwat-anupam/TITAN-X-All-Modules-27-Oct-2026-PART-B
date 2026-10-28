@@ -4,36 +4,12 @@
 
 The primary computational engine of the SMVDU TITAN-X SoC is the 64-bit application core implemented in [`backend/rv_core_top/rv_core_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v). The core implements an in-order, single-issue, five-stage classic RISC pipeline:
 
-```mermaid
-flowchart LR
-    subgraph Stage1["1. Fetch (IF)"]
-        Fetch["rv_fetch<br/>PC Generation<br/>AXI4-Lite Master"]
-    end
-    subgraph Stage2["2. Decode (ID)"]
-        Decode["rv_decode<br/>Instruction Parse<br/>rv_regfile (32x64)"]
-    end
-    subgraph Stage3["3. Execute (EX)"]
-        Execute["rv_execute<br/>64-bit ALU<br/>Radix-4 Multiplier<br/>64-cycle Divider"]
-    end
-    subgraph Stage4["4. Memory (MEM)"]
-        Memory["rv_mem<br/>Load/Store Align<br/>AXI4-Lite Master"]
-    end
-    subgraph Stage5["5. Writeback (WB)"]
-        Writeback["rv_writeback<br/>GPR Commit<br/>Forwarding Gen"]
-    end
 
-    Fetch -->|fe_pc, fe_instr| Decode
-    Decode -->|de_rs1, de_rs2, imm| Execute
-    Execute -->|ex_alures, ex_rs2| Memory
-    Memory -->|mem_result, mem_rd| Writeback
-    Writeback -->|wb_data, wb_rd, wb_we| Decode
-
-    Execute -.->|fwd_ex_data (Dist 1)| Execute
-    Memory -.->|fwd_mem_data (Dist 2)| Execute
-    Writeback -.->|fwd_wb_data (Dist 3)| Execute
-
-    Execute -->|branch_taken, branch_target| Fetch
-```
+<div class="cad-figure">
+  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 3-1: Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths" />
+  <div class="cad-caption"><strong>Figure 3-1.</strong> Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths</div>
+</div>
+</div>
 
 ### Module Header: rv_core_top.v
 ```
@@ -59,28 +35,12 @@ flowchart LR
 
 The instruction fetch unit generates sequential program counters, latches branch and exception redirections, and drives single-beat 32-bit instruction fetch requests over the AXI4 read channels:
 
-```mermaid
-flowchart LR
-    subgraph IF_Stage["rv_fetch Pipeline Stage"]
-        PCMux["PC Next Mux<br/>(PC+4 vs Target)"]
-        PCReg["PC Register<br/>(64-bit)"]
-        FSM["Fetch Control FSM<br/>F_REQ / F_WAIT"]
-        Align["Address Aligner<br/>PC[1:0] = 00"]
-    end
-    
-    branch_target --> PCMux
-    branch_taken --> PCMux
-    stall --> PCReg
-    PCMux --> PCReg
-    PCReg --> Align
-    Align --> imem_addr
-    FSM --> imem_arvalid
-    imem_arready --> FSM
-    imem_rvalid --> FSM
-    imem_rdata --> instr_out
-    PCReg --> pc_out
-    FSM --> valid_out
-```
+
+<div class="cad-figure">
+  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 3-2: Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface" />
+  <div class="cad-caption"><strong>Figure 3-2.</strong> Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface</div>
+</div>
+</div>
 
 ### 1. Interface Signal Table
 | Signal Name | Direction | Width | Clock Domain | Description |
@@ -118,45 +78,12 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2'b00\} \quad (\text{Eq. 3.2})$$
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph Regfile["rv_regfile (32 x 64-bit Architectural Registers)"]
-        direction TB
-        subgraph WritePort["Synchronous Write Port"]
-            WB_IN["wb_we, wb_rd[4:0], wb_data[63:0]<br/>(Active at posedge clk)"]
-            X0_CHECK{"wb_rd == 5'd0?"}
-            ARRAY["32 x 64-bit Register Array<br/>(regs[1] .. regs[31])"]
-            ZERO["x0 Tied Statically to 64'h0"]
-        end
 
-        subgraph ReadPorts["Dual Asynchronous Read Ports with Internal Bypass"]
-            direction LR
-            subgraph Port1["Read Port 1 (RS1)"]
-                RS1_ADDR["rs1_addr[4:0]"]
-                BYP1{"rs1_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
-                RS1_OUT["rs1_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
-            end
-            subgraph Port2["Read Port 2 (RS2)"]
-                RS2_ADDR["rs2_addr[4:0]"]
-                BYP2{"rs2_addr == wb_rd<br/>&& wb_we && wb_rd != 0?"}
-                RS2_OUT["rs2_data[63:0]<br/>(Bypasses wb_data in same cycle)"]
-            end
-        end
-    end
-
-    WB_IN --> X0_CHECK
-    X0_CHECK -- "No (rd != 0)" --> ARRAY
-    X0_CHECK -- "Yes (rd == 0)" --> ZERO
-
-    ARRAY --> BYP1
-    ARRAY --> BYP2
-    WB_IN -.->|Internal Write-Through Bypass| BYP1
-    WB_IN -.->|Internal Write-Through Bypass| BYP2
-    RS1_ADDR --> BYP1
-    RS2_ADDR --> BYP2
-    BYP1 --> RS1_OUT
-    BYP2 --> RS2_OUT
-```
+<div class="cad-figure">
+  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 3-3: Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction" />
+  <div class="cad-caption"><strong>Figure 3-3.</strong> Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction</div>
+</div>
+</div>
 
 ### 1. Architectural Register File Specifications
 - **Register Count**: 32 general-purpose registers ($x0$ to $x31$) of 64 bits each.
@@ -185,39 +112,12 @@ flowchart TB
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph ALU_Datapath["64-bit Integer Execution Datapath"]
-        OpA_Mux["Operand A Selection Mux<br/>(Reg RS1, PC, Forward MEM, Forward WB)"]
-        OpB_Mux["Operand B Selection Mux<br/>(Reg RS2, Immediate, Forward MEM, Forward WB)"]
-        
-        AdderSub["64-bit Adder / Subtractor<br/>(ADD, SUB, ADDW, SUBW)"]
-        Shifter["64-bit Barrel Shifter<br/>(SLL, SRL, SRA, SLLW, SRLW, SRAW)"]
-        Logic["Bitwise Logic Block<br/>(AND, OR, XOR)"]
-        Comparator["Set-Less-Than Comparator<br/>(SLT, SLTU)"]
-        BranchComp["Branch Resolution Logic<br/>(BEQ, BNE, BLT, BGE, BLTU, BGEU)"]
-        
-        OutMux["ALU Result Output Mux<br/>(Controls 64-bit / 32-bit Sign Ext)"]
-    end
 
-    OpA_Mux --> AdderSub
-    OpB_Mux --> AdderSub
-    OpA_Mux --> Shifter
-    OpB_Mux --> Shifter
-    OpA_Mux --> Logic
-    OpB_Mux --> Logic
-    OpA_Mux --> Comparator
-    OpB_Mux --> Comparator
-    OpA_Mux --> BranchComp
-    OpB_Mux --> BranchComp
-
-    AdderSub --> OutMux
-    Shifter --> OutMux
-    Logic --> OutMux
-    Comparator --> OutMux
-    OutMux --> alu_result
-    BranchComp --> branch_taken
-```
+<div class="cad-figure">
+  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 3-4: 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)" />
+  <div class="cad-caption"><strong>Figure 3-4.</strong> 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Fig 2-1)</div>
+</div>
+</div>
 
 ### 1. 64-bit ALU Operations & Word Semantics
 The ALU completes integer arithmetic, comparison, and shift operations in 1 combinational clock cycle. For RV64I word operations (`ADDW`, `SUBW`, `SLLW`, `SRLW`, `SRAW`), the result is sign-extended from bit 31:
@@ -245,42 +145,12 @@ $$\text{Result}_W = \{\{32\{\text{Result}[31]\}\}, \text{Result}[31:0]\} \quad (
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph M_Extension["M-Extension Multicycle Arithmetic Subsystem"]
-        direction TB
-        subgraph FSM_CTRL["Decoupled Multicycle Controller (mx_state)"]
-            direction LR
-            IDLE["MX_IDLE<br/>(Awaiting MUL / DIV Op)"]
-            MUL_RUN["MX_MUL<br/>(3 Pipelined Cycles)"]
-            DIV_RUN["MX_DIV<br/>(64 Serial Cycles)"]
-            DONE["MX_DONE<br/>(Asserts stall_req Deassertion)"]
-        end
 
-        subgraph Multiplier["Radix-4 Booth Multiplier (rv_multiplier.v)"]
-            direction TB
-            BOOTH["Radix-4 Booth Recoder<br/>(Encodes 32 Groups of {-2, -1, 0, +1, +2})"]
-            PP_TREE["Partial Product Accumulation Tree<br/>(32 64-bit Sign-Extended Sums)"]
-            MUL_RES["Product Register [127:0]<br/>(MUL: [63:0], MULH/SU/U: [127:64])"]
-        end
-
-        subgraph Divider["64-Cycle Restoring Divider (rv_divider.v)"]
-            direction TB
-            PRE_CHECK{"Divisor == 0 OR<br/>Overflow (-2^63 / -1)?"}
-            QUICK_EXIT["Early-Exit Bypass<br/>(1-Cycle Result Commit)"]
-            RESTORE_LOOP["Bit-Serial Restoring Iteration Loop<br/>(64 Cycles: Left Shift, Subtract, Restore)"]
-            DIV_RES["Quotient & Remainder Registers<br/>(DIV: Quotient, REM: Remainder)"]
-        end
-    end
-
-    IDLE -- "is_mul" --> MUL_RUN
-    IDLE -- "is_div" --> DIV_RUN
-    MUL_RUN --> BOOTH --> PP_TREE --> MUL_RES --> DONE
-    DIV_RUN --> PRE_CHECK
-    PRE_CHECK -- "Yes" --> QUICK_EXIT --> DONE
-    PRE_CHECK -- "No" --> RESTORE_LOOP --> DIV_RES --> DONE
-    DONE --> IDLE
-```
+<div class="cad-figure">
+  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 3-5: Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture" />
+  <div class="cad-caption"><strong>Figure 3-5.</strong> Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</div>
+</div>
+</div>
 
 ### Instruction Timing & Cycle Latency Table (NEORV32 Pattern)
 | Instruction Group | Specific Opcodes | Execution Cycles | IPC Impact & Pipeline Handling |
@@ -334,41 +204,12 @@ flowchart TB
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph ForwardingNetwork["Pipeline RAW Dependency Bypass & Interlock Topology"]
-        direction TB
-        subgraph Stages["Pipeline Execution Sequence"]
-            direction LR
-            ID_STAGE["Decode Stage (ID)<br/>rs1_addr, rs2_addr<br/>Load-Use Hazard Detect"]
-            EX_STAGE["Execute Stage (EX)<br/>Operand Mux A & B<br/>ALU / Multiplier / Divider"]
-            MEM_STAGE["Memory Stage (MEM)<br/>mem_rd, mem_result<br/>AXI4 Data Bus Master"]
-            WB_STAGE["Writeback Stage (WB)<br/>wb_rd, wb_data<br/>Register File Commit"]
-        end
 
-        subgraph HazardLogic["Hazard Detection & Forwarding Comparators"]
-            direction LR
-            D1["Distance 1 (EX-to-EX)<br/>ex_rd == id_rs1/rs2<br/>ex_regwrite = 1"]
-            D2["Distance 2 (MEM-to-EX)<br/>mem_rd == id_rs1/rs2<br/>mem_regwrite = 1"]
-            D3["Distance 3 (WB-to-EX)<br/>wb_rd == id_rs1/rs2<br/>wb_regwrite = 1"]
-            LU_STALL["Load-Use Hazard<br/>ex_is_load && (ex_rd == id_rs1/rs2)<br/><b>Inject 1-Cycle Stall Bubble</b>"]
-        end
-    end
-
-    ID_STAGE -->|Operands| EX_STAGE
-    EX_STAGE -->|ALU Result| MEM_STAGE
-    MEM_STAGE -->|Mem Data| WB_STAGE
-
-    EX_STAGE -.->|fwd_ex_data (Dist 1)| D1
-    MEM_STAGE -.->|fwd_mem_data (Dist 2)| D2
-    WB_STAGE -.->|fwd_wb_data (Dist 3)| D3
-
-    D1 ==>|Bypass Op A/B| EX_STAGE
-    D2 ==>|Bypass Op A/B| EX_STAGE
-    D3 ==>|Bypass Op A/B| EX_STAGE
-
-    LU_STALL ==>|Freeze PC & IF/ID, Flush ID/EX| ID_STAGE
-```
+<div class="cad-figure">
+  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 3-6: Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration" />
+  <div class="cad-caption"><strong>Figure 3-6.</strong> Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration</div>
+</div>
+</div>
 
 ### Mathematical Formulation of Forwarding Logic
 1. **Distance 1 Forwarding (EX-to-EX)**:

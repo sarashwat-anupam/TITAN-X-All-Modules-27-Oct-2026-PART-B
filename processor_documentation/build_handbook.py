@@ -14,6 +14,8 @@ import markdown
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 SECTION_DIR = os.path.join(SCRIPT_DIR, "sections")
+FIGURES_DIR = os.path.join(SCRIPT_DIR, "figures")
+TOOLS_DIR = os.path.join(SCRIPT_DIR, "tools")
 OUTPUT_MD = os.path.join(SCRIPT_DIR, "TITAN_X_Technical_Handbook.md")
 OUTPUT_HTML = os.path.join(SCRIPT_DIR, "TITAN_X_Technical_Handbook.html")
 OUTPUT_PDF = os.path.join(SCRIPT_DIR, "TITAN_X_Technical_Handbook.pdf")
@@ -31,6 +33,15 @@ SECTION_FILES = [
     "section_08_verification_evidence.md",
     "section_09_appendices.md",
 ]
+
+def build_cad_figures():
+    print("--> Generating Semiconductor CAD Vector Figures...")
+    gen_script = os.path.join(TOOLS_DIR, "generate_all_figures.py")
+    res = subprocess.run([sys.executable, gen_script], capture_output=True, text=True)
+    if res.returncode != 0:
+        print(f"Error generating CAD figures: {res.stderr}", file=sys.stderr)
+        sys.exit(res.returncode)
+    print(res.stdout.strip())
 
 def assemble_markdown():
     print("--> Assembling modular sections...")
@@ -72,24 +83,10 @@ def generate_html(md_text):
     print("--> Converting Markdown to publication-grade HTML...")
     processed_md = process_alerts(md_text)
     
-    # Process mermaid blocks to prevent markdown parser from destroying them
-    mermaid_blocks = []
-    def save_mermaid(match):
-        idx = len(mermaid_blocks)
-        mermaid_blocks.append(match.group(1))
-        return f"<!--MERMAID_BLOCK_{idx}-->"
-    
-    md_no_mermaid = re.sub(r'```mermaid\n(.*?)```', save_mermaid, processed_md, flags=re.DOTALL)
-    
     html_body = markdown.markdown(
-        md_no_mermaid,
+        processed_md,
         extensions=['tables', 'fenced_code', 'toc']
     )
-    
-    # Restore mermaid blocks as <pre class="mermaid">
-    for idx, code in enumerate(mermaid_blocks):
-        clean_code = code.strip()
-        html_body = html_body.replace(f"<!--MERMAID_BLOCK_{idx}-->", f'<pre class="mermaid">\n{clean_code}\n</pre>')
 
     css_styles = """
 @page {
@@ -201,15 +198,33 @@ code {
     border-radius: 3px;
     color: #0369a1;
 }
-.mermaid {
+.cad-figure {
     text-align: center;
-    margin: 10pt 0;
+    margin: 14pt auto;
+    padding: 0;
     page-break-inside: avoid;
     background: #ffffff;
 }
-.mermaid svg {
-    max-width: 95% !important;
+.cad-figure img {
+    max-width: 100% !important;
     height: auto !important;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+}
+.cad-caption {
+    font-size: 7.5pt;
+    font-weight: 500;
+    color: #334155;
+    margin-top: 5pt;
+    margin-bottom: 3pt;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.cad-caption strong {
+    color: #0f172a;
 }
 hr {
     border: 0;
@@ -241,17 +256,6 @@ MathJax = {{
 }};
 </script>
 <script src="tex-svg.js"></script>
-<script src="mermaid.min.js"></script>
-<script>
-    document.addEventListener("DOMContentLoaded", function() {{
-        mermaid.initialize({{
-            startOnLoad: true,
-            theme: "default",
-            flowchart: {{ useMaxWidth: true, htmlLabels: true }},
-            sequence: {{ useMaxWidth: true }}
-        }});
-    }});
-</script>
 </head>
 <body>
 {html_body}
@@ -297,6 +301,7 @@ def compile_pdf():
     print(f"--> Delivered PDF to Downloads: {DOWNLOADS_PDF}")
 
 if __name__ == "__main__":
+    build_cad_figures()
     assembled_md = assemble_markdown()
     generate_html(assembled_md)
     compile_pdf()

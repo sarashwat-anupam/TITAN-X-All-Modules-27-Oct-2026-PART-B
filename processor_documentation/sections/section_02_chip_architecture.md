@@ -6,46 +6,12 @@ The **SMVDU TITAN-X SoC** integrates a 64-bit heterogeneous multi-core processor
 
 The architecture partitions system responsibilities between the high-throughput application computing cluster, dedicated hardware protocol engines, and security coprocessors:
 
-```mermaid
-flowchart TB
-    subgraph Masters["AXI4 Bus Masters (Initiators)"]
-        direction TB
-        subgraph Cores["Heterogeneous Compute Cluster (Harts 0..4)"]
-            direction LR
-            C0["Hart 0: RV64IM<br/>M0: Fetch | M4: Data"] --- C1["Hart 1: RV64IM<br/>M1: Fetch | M5: Data"] --- C2["Hart 2: RV64IM<br/>M2: Fetch | M6: Data"] --- C3["Hart 3: RV64IM<br/>M3: Fetch | M7: Data"] --- C4["Hart 4: RV64IMAC<br/>M8: Fetch | M9: Data"]
-        end
-        subgraph DMA["High-Speed DMA Initiators"]
-            direction LR
-            DM10["GbE MAC<br/>M10 (DMA)"] --- DM11["PCIe Gen2<br/>M11 (DMA)"] --- DM12["USB 2.0 OTG<br/>M12 (DMA)"] --- DM_UN["M13 & M14<br/>(Tied Low in RTL)"]
-        end
-    end
 
-    subgraph Fabric["System Interconnect Matrix"]
-        XBAR["15-Master x 9-Slave Non-Blocking AXI4 Crossbar (axi4_crossbar.v)<br/>64-bit Data Bus | 40-bit Physical Address | Queue-Based Tracking"]
-    end
-
-    subgraph Targets["AXI4 Bus Slaves (Targets)"]
-        direction TB
-        subgraph Memory["Main Memory & Boot Slaves"]
-            direction LR
-            S0["Slave 0: DDR4 SDRAM Controller<br/>0x8000_0000 - 0xFFFF_FFFF (2GB)"] --- S2["Slave 2: On-Chip BootROM<br/>0x1000_0000 - 0x1FFF_FFFF (256MB)"]
-        end
-        subgraph APB["Slave 1: Synchronous APB Peripheral Bridge (0x4000_0000)"]
-            direction LR
-            P_UART["5x 16550 UARTs<br/>(0x4000_0000..4000)"] --- P_CAN["2x CAN 2.0B<br/>(0x400B..400C)"] --- P_RTC["32.768 kHz RTC<br/>(Drives timer_irq)"] --- P_SEC["Crypto Enclave<br/>(AES, DRBG, Boot)"] --- P_VID["Video Control<br/>(MIPI, ISP, HDMI)"]
-        end
-        subgraph Unmapped["Slaves 3..8: Unmapped Space"]
-            DEC["Hardware DECERR Responders<br/>(Slaves 3-8 return 2'b11 DECERR & 0xDEAD_DEAD_DEAD_DEAD)"]
-        end
-    end
-
-    Cores ==>|M0..M9| XBAR
-    DMA ==>|M10..M12| XBAR
-    XBAR ==>|S0| S0
-    XBAR ==>|S1| APB
-    XBAR ==>|S2| S2
-    XBAR ==>|S3..S8| DEC
-```
+<div class="cad-figure">
+  <img src="figures/fig_02_01_top_level_soc.svg" alt="Figure 2-1: SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)" />
+  <div class="cad-caption"><strong>Figure 2-1.</strong> SMVDU TITAN-X Top-Level Functional Block Diagram (Ref: Texas Instruments TMS320C6454 Architectural Standard)</div>
+</div>
+</div>
 
 ---
 
@@ -53,35 +19,12 @@ flowchart TB
 
 The processor compute cluster consists of five 64-bit RISC-V cores instantiated in [`top/titan_x_top/titan_x_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L241-L330):
 
-```mermaid
-flowchart TB
-    subgraph Cluster["Heterogeneous Multi-Core Processing Cluster (5 Cores)"]
-        direction TB
-        subgraph AppCores["Application Compute Cores (Harts 0..3: RV64IM + Zicsr)"]
-            direction LR
-            H0["<b>Hart 0</b><br/>RV64IM + Zicsr<br/>M0: IF (AXI-RO)<br/>M4: MEM (AXI-RW)<br/>IRQ: PLIC[0,1] / RTC[0]"]
-            H1["<b>Hart 1</b><br/>RV64IM + Zicsr<br/>M1: IF (AXI-RO)<br/>M5: MEM (AXI-RW)<br/>IRQ: PLIC[2,3] / RTC[1]"]
-            H2["<b>Hart 2</b><br/>RV64IM + Zicsr<br/>M2: IF (AXI-RO)<br/>M6: MEM (AXI-RW)<br/>IRQ: PLIC[4,5] / RTC[2]"]
-            H3["<b>Hart 3</b><br/>RV64IM + Zicsr<br/>M3: IF (AXI-RO)<br/>M7: MEM (AXI-RW)<br/>IRQ: PLIC[6,7] / RTC[3]"]
-        end
 
-        subgraph MonCore["Dedicated Telemetry & Security Monitor Core (Hart 4: RV64IMAC)"]
-            direction LR
-            H4["<b>Hart 4 (Monitor)</b><br/>RV64IMAC Privileged Machine Mode<br/>M8: IF (AXI-RO) | M9: MEM (AXI-RW)<br/>IRQ: PLIC[8,9] / RTC[4]<br/>Direct Cryptographic & Health Telemetry Access"]
-        end
-
-        subgraph CtrlSignals["Control & Interrupt Distribution"]
-            direction LR
-            RST["core_rst_n<br/>(Gated by Secure Boot)"]
-            RTC_IN["timer_irq[4:0]<br/>(Real-Time Clock)"]
-            PLIC_IN["irq_m_ext[4:0] & irq_s_ext[4:0]<br/>(PLIC 186-Source Fabric)"]
-            SW_IN["sw_irq[4:0] = 5'h0<br/>(Tied Statically Low in RTL)"]
-        end
-    end
-
-    CtrlSignals ==> AppCores
-    CtrlSignals ==> MonCore
-```
+<div class="cad-figure">
+  <img src="figures/fig_02_02_core_cluster.svg" alt="Figure 2-2: Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology" />
+  <div class="cad-caption"><strong>Figure 2-2.</strong> Heterogeneous Multi-Core Processing Cluster (Harts 0..4) Interconnect and Interrupt Topology</div>
+</div>
+</div>
 
 ### 1. Application Processing Cores (Harts 0..3)
 - **RTL Module**: [`backend/rv_core_top/rv_core_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v)

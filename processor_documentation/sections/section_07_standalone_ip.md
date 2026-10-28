@@ -12,50 +12,12 @@ The TITAN-X repository contains 25 standalone, unit-verified IP modules that exi
 +-------------------------------------------------------------------------------------------------------+
 ```
 
-```mermaid
-flowchart TB
-    subgraph MMU_Sv39["Sv39 Virtual Memory Address Translation Subsystem"]
-        direction TB
-        subgraph VA["39-bit Virtual Address (VA)"]
-            direction LR
-            VPN2["VPN[2]<br/>(Bits 38:30, 9b)"]
-            VPN1["VPN[1]<br/>(Bits 29:21, 9b)"]
-            VPN0["VPN[0]<br/>(Bits 20:12, 9b)"]
-            VPO["Page Offset<br/>(Bits 11:0, 12b)"]
-        end
 
-        subgraph TLB["64-Entry Fully-Associative TLB (rv_tlb.v)"]
-            direction TB
-            CAM["Parallel CAM Tag Match<br/>(VPN[2:0] + ASID)"]
-            TLB_HIT{"TLB Hit?"}
-            PTE_LATCH["Latched Physical Page Number (PPN)<br/>PPN[2:0] (44 bits) + Protection Flags (D,A,G,U,X,W,R,V)"]
-        end
-
-        subgraph PTW["3-Level Hardware Page Table Walker (rv_ptw.v)"]
-            direction TB
-            SATP["satp CSR<br/>Root Page Table Base PPN (PPN_root)"]
-            L2_WALK["Level-2 PTE Fetch<br/>Address = (PPN_root << 12) + (VPN[2] * 8)"]
-            L1_WALK["Level-1 PTE Fetch<br/>Address = (PTE_L2.PPN << 12) + (VPN[1] * 8)"]
-            L0_WALK["Level-0 PTE Fetch<br/>Address = (PTE_L1.PPN << 12) + (VPN[0] * 8)"]
-            FAULT_CHECK{"Page Fault Check<br/>(!V || (!R && W) || PMP Violation)"}
-            TRAP_OUT["Trigger Trap (Cause 12/13/15)<br/>Inst/Load/Store Page Fault"]
-        end
-
-        subgraph PA["56-bit Physical Address (PA)"]
-            direction LR
-            PPN_OUT["Physical Page Number (PPN)<br/>(Bits 55:12, 44b)"]
-            PPO_OUT["Physical Page Offset<br/>(Bits 11:0, 12b)"]
-        end
-    end
-
-    VA --> CAM --> TLB_HIT
-    TLB_HIT -- "Hit (1-Cycle)" --> PTE_LATCH
-    TLB_HIT -- "Miss" --> SATP --> L2_WALK --> L1_WALK --> L0_WALK --> FAULT_CHECK
-    FAULT_CHECK -- "Fault" --> TRAP_OUT
-    FAULT_CHECK -- "Valid PTE" --> PTE_LATCH
-    PTE_LATCH --> PPN_OUT
-    VPO --> PPO_OUT
-```
+<div class="cad-figure">
+  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 7-1: Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification" />
+  <div class="cad-caption"><strong>Figure 7-1.</strong> Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</div>
+</div>
+</div>
 
 - **Translation Flow**: Virtual Address (VA) bits `[38:12]` (VPN[2:0]) are checked against the 64-entry fully-associative TLB. On a TLB hit, the physical page number (PPN) is returned in 1 clock cycle.
 - **Hardware Page Table Walker (`rv_ptw.v`)**: On a TLB miss, the PTW autonomously traverses the 3-level page table starting from `satp.PPN`, fetches page table entries (PTEs) over AXI, verifies access permissions (Read, Write, Execute, User), and updates the TLB.

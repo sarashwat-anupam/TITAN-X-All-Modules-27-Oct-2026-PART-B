@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520" width="840" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="840" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Virtual Memory Architecture</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Sv39 MMU (`backend/rv_mmu/`)</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 7-1. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</text>
+  <rect x="30.0" y="55.0" width="780.0" height="400.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="40.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`)</text>
+  <rect x="45.0" y="70.0" width="750.0" height="56.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="55.0" y="84.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">39-Bit Virtual Address (VA) Format</text>
+  <rect x="55.0" y="92.0" width="160.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">VPN[2] (9b: 38..30) | L2 Index</text>
+  <rect x="225.0" y="92.0" width="160.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="305.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">VPN[1] (9b: 29..21) | L1 Index</text>
+  <rect x="395.0" y="92.0" width="160.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="475.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">VPN[0] (9b: 20..12) | L0 Index</text>
+  <rect x="565.0" y="92.0" width="220.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="675.0" y="105.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Page Offset (12b: 11..0) | 4KB Page Offset</text>
+  <rect x="45.0" y="140.0" width="330.0" height="200.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="55.0" y="154.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">64-Entry Fully-Associative TLB (`rv_tlb.v`)</text>
+  <rect x="60.0" y="165.0" width="300.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="210.0" y="181.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">CAM Tag Matching Array (64 Entries)</text>
+  <text x="210.0" y="192.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ASID Match (Address Space ID: 16 bits)</text>
+  <text x="210.0" y="202.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Virtual Page Number (VPN[2:0]: 27 bits)</text>
+  <text x="210.0" y="213.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Parallel Comparator Matrix (Single-Cycle Hit)</text>
+  <rect x="60.0" y="240.0" width="300.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="210.0" y="254.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RAM Data Array (64 Entries)</text>
+  <text x="210.0" y="264.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Physical Page Number (PPN[2:0]: 44 bits)</text>
+  <text x="210.0" y="275.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Permission Bits: V, R, W, X, U, G, A, D</text>
+  <text x="210.0" y="285.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- LRU Replacement Counter</text>
+  <polyline points="210.0,230.0 210.0,240.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="60.0" y="310.0" width="300.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="210.0" y="322.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">TLB Hit: Latency = 1 Cycle | Physical Address Output Directly</text>
+  <rect x="400.0" y="140.0" width="395.0" height="200.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="410.0" y="154.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Hardware Page Table Walker FSM (`rv_ptw.v`)</text>
+  <rect x="415.0" y="165.0" width="365.0" height="35.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="597.5" y="182.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Level 2: Root Table Access | Addr = SATP.PPN * 4096 + VPN[2]*8</text>
+  <rect x="415.0" y="210.0" width="365.0" height="35.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="597.5" y="227.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Level 1: Intermediate Table Access | Addr = PTE.PPN * 4096 + VPN[1]*8</text>
+  <rect x="415.0" y="255.0" width="365.0" height="35.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="597.5" y="272.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Level 0: Leaf 4KB Table Access | Addr = PTE.PPN * 4096 + VPN[0]*8</text>
+  <rect x="415.0" y="300.0" width="365.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="597.5" y="315.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">TLB Refill: Write PPN &amp; Flags into TLB | Resume Pipeline</text>
+  <polyline points="360.0,185.0 415.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="387.0" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">TLB_MISS</text>
+  <rect x="45.0" y="350.0" width="750.0" height="95.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="55.0" y="364.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">56-Bit Physical Address (PA) Generation &amp; Protection Checks</text>
+  <rect x="55.0" y="370.0" width="300.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="205.0" y="386.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Physical Address Assembly:</text>
+  <text x="205.0" y="398.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PPN [43:0] (55..12) concatenated with Page Offset [11:0]</text>
+  <rect x="370.0" y="370.0" width="210.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="475.0" y="380.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PMA / PMP Protection Unit</text>
+  <text x="475.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 16 PMP Regions</text>
+  <text x="475.0" y="404.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read / Write / Execute Checks</text>
+  <rect x="595.0" y="370.0" width="190.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="690.0" y="380.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Page Fault Trap Unit</text>
+  <text x="690.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MCAUSE = 0xC / 0xD / 0xF</text>
+  <text x="690.0" y="404.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(Fetch, Load, Store Faults)</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Supports 4KB base pages, 2MB megapages (Level 1 leaf), and 1GB gigapages (Level 2 leaf).</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Hardware automatically updates Accessed (A) and Dirty (D) bits in memory-resident PTEs without software trap.</text>
+</svg>
