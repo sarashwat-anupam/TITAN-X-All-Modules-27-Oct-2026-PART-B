@@ -20,7 +20,7 @@
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Multi-Core Cluster Execution</text>
   <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Provenance: [Simulation-derived] (`tb_titan_x_top.vcd`)</text>
   <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-12. Cycle-Accurate Multi-Hart Execution Timeline: Boot Dispatch, WFI Parking, CLINT IPI Wakeup, and Parallel Compute</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 5-5. Cycle-Accurate Multi-Hart Execution Timeline: Boot Dispatch, WFI Parking, CLINT IPI Wakeup, and Parallel Compute</text>
   <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Multi-Core Execution Trace across 5 Harts (Harts 0-3 Application + Hart 4 Monitor)</text>
   <line x1="160.0" y1="85.0" x2="800.0" y2="85.0" stroke="#000000" stroke-width="1.0" />

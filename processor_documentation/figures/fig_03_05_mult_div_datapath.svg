@@ -20,7 +20,7 @@
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Application Core</text>
   <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M-Extension Execution Subsystems</text>
   <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-5. Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 5-2. Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture (Texas Instruments Standard)</text>
   <rect x="30.0" y="55.0" width="780.0" height="380.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="40.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Multiplication &amp; Division Acceleration Complex (`rv_multiplier.v`, `rv_divider.v`)</text>
   <rect x="45.0" y="85.0" width="345.0" height="335.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />

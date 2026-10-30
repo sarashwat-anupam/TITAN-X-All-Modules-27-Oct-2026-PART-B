@@ -106,4 +106,23 @@ Every module dossier and CAD diagram must pass:
   - **[PASSED]** Zero disconnected appendices: all diagrams embedded natively in Chapters 1 through 9.
   - **[PASSED]** Master PDF compiled cleanly via Headless Chrome: 72 pages, 5.3 MB, verified with zero layout defects.
 
+### [US-13] [PASSED] Engineering Audit, Claim-to-Evidence Matrix, Discrepancy Resolution & Finalization
+- **Scope**:
+  - Phase 1: Complete 72-page visual and textual audit register, 6-class diagram taxonomy, chapter-by-chapter findings, prioritized correction plan.
+  - Phase 2: Systematic repository ground-truth trace (`titan_x_top.v`, `rv_core_top.v`, buses, peripherals, testbenches), Claim-to-Evidence Matrix, Prioritized Discrepancy Register.
+  - Phase 3: Reconstruct and correct CAD diagrams to reflect actual instantiated vs standalone IP, real signal names, directions, and widths.
+  - Phase 4: Enforce timing diagram rigor (Simulation-derived, RTL-derived, Conceptual), clock edge alignment, real signals, valid/ready rules.
+  - Phase 5: Implement 9-part pedagogical sequence across all chapters (Purpose, Position, I/O, Internal Organization, Operation, Control, Timing, Example, Evidence).
+  - Phase 6: Targeted content corrections (exact ISA, core count, active vs standalone matrix, DECERR handling, tied-off interfaces, clock gating).
+  - Phase 7: Recompile publication PDF via Headless Chrome, perform 100% full-page visual inspection across all pages, generate audit artifacts and change log.
+- **Acceptance Criteria & Verification Status**:
+  - **[PASSED]** Complete 72-page Audit Register authored in `processor_documentation/audit/audit_register.md` with all 9 mandatory fields across every single page.
+  - **[PASSED]** Complete Claim-to-Evidence Matrix in `processor_documentation/audit/claim_to_evidence_matrix.md` with exact RTL line citations for all architectural claims.
+  - **[PASSED]** Prioritized Discrepancy Register in `processor_documentation/audit/discrepancy_register.md` cataloging and resolving DEF-01 through DEF-06 (active top vs standalone IP boundary).
+  - **[PASSED]** Diagram Provenance Register in `processor_documentation/audit/diagram_register.md` classifying all figures across 6 standard classes.
+  - **[PASSED]** All 39 CAD vector diagrams pass automated linter (`lint_cad_diagrams.py`) with 0 errors and 0 warnings; 100% synchronized figure titles, captions, alt attributes, and Table 10-7 index.
+  - **[PASSED]** Final publication PDF compiled cleanly via Headless Chrome: exactly 72 pages, 5,297,839 bytes, SHA256 `b308f8b5b2859c2322a90e8bdc3292390f99e956415ddaaacb3528ccfc6ca86d`, delivered to `/home/anupam-sarashwat/Downloads/TITAN_X_Technical_Handbook.pdf`.
+  - **[PASSED]** Visual QA inspection confirmed flawless rendering across all 72 pages without orphaned headings, text overlaps, or ungrounded lines.
+
+
 

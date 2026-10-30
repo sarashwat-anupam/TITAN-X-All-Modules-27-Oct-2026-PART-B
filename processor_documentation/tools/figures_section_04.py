@@ -10,16 +10,16 @@ import os
 from cad_engine import CadCanvas
 
 def gen_fig_04_01(out_dir):
-    c = CadCanvas(860, 520, title="Figure 4-1: Platform-Level Interrupt Controller (PLIC) Architecture")
+    c = CadCanvas(860, 520, title="Figure 7-2: Platform-Level Interrupt Controller (PLIC) Architecture [Standalone Modular IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Interrupt Subsystem", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "PLIC Architecture (`backend/plic/plic.v`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "PLIC Architecture (`backend/plic/plic.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-1. 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing", 
+    c.text(25, 44, "Figure 7-2. 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="Platform-Level Interrupt Controller Architecture (`plic.v`)")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="Platform-Level Interrupt Controller Architecture (`plic.v`) [Standalone Modular IP]")
 
     # Left: 186 External Sources
     c.draw_block(35, 95, 125, 350, "186 Peripheral\nInterrupt Sources\n\n- Ethernet MAC (IRQ 1..4)\n- PCIe Root Complex (5..8)\n- USB 2.0 OTG (9..12)\n- 5x 16550 UARTs (13..17)\n- 2x CAN 2.0B (18..19)\n- Video ISP / HDMI (20..24)\n- Security Enclave (25..28)\n- GPIO [31:0] (29..60)\n- Timers & RTC (61..65)\n- Interconnect DECERR (66..70)\n- Custom Accelerators (71..186)", font_size=7.0)
@@ -53,7 +53,8 @@ def gen_fig_04_01(out_dir):
     # Footnotes
     notes = [
         ("A", "Interrupt ID 0 is reserved as non-existent / no-interrupt to indicate idle status during claim reads."),
-        ("B", "Claim and completion registers are mapped into the memory-mapped APB configuration space at 0x0C00_0000.")
+        ("B", "Claim and completion registers are mapped into the memory-mapped APB configuration space at 0x0C00_0000."),
+        ("C", "In monolithic top-level integration, timer IRQs route directly from RTC to cores; PLIC is verified as standalone IP.")
     ]
     c.draw_footnotes(35, 475, notes)
 
@@ -62,12 +63,12 @@ def gen_fig_04_01(out_dir):
     return out_path
 
 def gen_fig_04_02(out_dir):
-    c = CadCanvas(840, 490, title="Figure 4-2: 32.768 kHz RTC Clock Domain Crossing & Prescaler")
+    c = CadCanvas(840, 490, title="Figure 7-3: 32.768 kHz RTC Clock Domain Crossing & Prescaler")
 
     c.text(25, 22, "SMVDU TITAN-X Real-Time Clock Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "RTC CDC & Prescaler (`peripherals/rtc/rtc.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-2. 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit `mtime` Comparator", 
+    c.text(25, 44, "Figure 7-3. 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit `mtime` Comparator", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
@@ -116,12 +117,12 @@ def gen_fig_04_02(out_dir):
     return out_path
 
 def gen_fig_04_03(out_dir):
-    c = CadCanvas(840, 510, title="Figure 4-3: Cold Boot Sequence & Hardware Reset Synchronization Tree")
+    c = CadCanvas(840, 510, title="Figure 7-1: Cold Boot Sequence & Hardware Reset Synchronization Tree")
 
     c.text(25, 22, "SMVDU TITAN-X System Boot Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "Reset & Boot Sequencing (`top/titan_x_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-3. Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow", 
+    c.text(25, 44, "Figure 7-1. Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance

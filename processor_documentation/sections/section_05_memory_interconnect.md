@@ -10,7 +10,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the multi-channel crossbar fabric, slave address decode logic, transaction tracking FIFO queues, and arbitration logic across 15 masters and 9 slaves.</div>
-  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 5-1 AXI4 Crossbar Architecture" />
+  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 6-1 AXI4 Crossbar Architecture" />
   <div class="cad-caption"><strong>Figure 6-1.</strong> Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Master Allocations (M0..M14):</strong> Harts 0..4 instruction and data ports occupy M0..M9; Ethernet (M10), PCIe (M11), and USB (M12) occupy DMA master slots; M13 and M14 are quiet tie-offs.
@@ -183,7 +183,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 512KB 4-way set-associative cache array organization, tag comparison datapath, line fill buffers, and MESI snooping coherence logic.</div>
-  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 5-3 Shared L2 Cache Architecture" />
+  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 6-2 Shared L2 Cache Architecture" />
   <div class="cad-caption"><strong>Figure 6-2.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Tag Matching:</strong> Address bits <code>[39:18]</code> are matched simultaneously across 4 ways using parallel equality comparators.
@@ -242,7 +242,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the 32-entry request scheduling queue, bank conflict prediction logic, DDR4 command state machine, and DFI 4.0 PHY signal generator.</div>
-  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 5-2 DDR4 Controller Architecture" />
+  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 6-3 DDR4 Controller Architecture" />
   <div class="cad-caption"><strong>Figure 6-3.</strong> 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Request Reordering:</strong> Command queue inspects bank addresses to reorder requests, eliminating unnecessary bank precharge operations.
@@ -297,7 +297,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 3-level Sv39 page table walk hierarchy, virtual-to-physical address mapping formulas, and TLB translation bypass datapath.</div>
-  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 7-1 Sv39 MMU and TLB Architecture" />
+  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 6-4 Sv39 MMU and TLB Architecture" />
   <div class="cad-caption"><strong>Figure 6-4.</strong> Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Address Partitioning:</strong> 39-bit VA splits into VPN[2] (bits 38:30), VPN[1] (bits 29:21), VPN[0] (bits 20:12), and offset (bits 11:0).

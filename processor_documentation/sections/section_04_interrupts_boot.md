@@ -10,7 +10,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the power-on reset synchronization mechanism, reset deassertion timing, reset tree buffering, and multi-hart execution branch points.</div>
-  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 4-3 Cold Boot Reset Sequence" />
+  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 7-1 Cold Boot Reset Sequence" />
   <div class="cad-caption"><strong>Figure 7-1.</strong> Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Asynchronous Assertion:</strong> External <code>rst_n</code> drives clear inputs of internal flip-flops directly without waiting for a clock edge.
@@ -95,7 +95,7 @@ _park_secondary:
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 186-source interrupt gateway, the priority evaluation and threshold comparison tree, and the 10-context routing matrix to Harts 0..4.</div>
-  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 4-1 PLIC Multi-Core Routing" />
+  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 7-2 PLIC Multi-Core Routing" />
   <div class="cad-caption"><strong>Figure 7-2.</strong> 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Interrupt Gateway:</strong> Latches rising edges on peripheral interrupt lines 1 to 185 into the <code>pending</code> bitmap.
@@ -121,7 +121,7 @@ If a valid interrupt candidate is identified, `irq_targets[j]` asserts high, rou
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 32.768 kHz asynchronous clock domain, the 3-stage flip-flop toggle synchronizer, and the 5-way monotonic `mtimecmp` comparator network.</div>
-  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 4-2 RTC CDC and Timer Delivery" />
+  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 7-3 RTC CDC and Timer Delivery" />
   <div class="cad-caption"><strong>Figure 7-3.</strong> 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator (TI Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Asynchronous Domain:</strong> Shows 32.768 kHz crystal input driving <code>rtc_tick_toggle</code>.

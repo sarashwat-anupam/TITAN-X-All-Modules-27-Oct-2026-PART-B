@@ -127,20 +127,20 @@ The monolithic SoC baseline integrates:
   - 3.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG 2-2]
   - 3.3 Active vs. Standalone Subsystem Matrix & RTL Instantiation Tree [FIG 2-3]
   - 3.4 Clock Tree & Multi-Domain Clock Generation
-  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 4-3]
+  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 7-1]
 - **Chapter 4: RTL Design & Submodule Breakdown**
   - 4.0 CPU Core Functional Block Diagram [FIG 4-0]
-  - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 3-2]
-  - 4.2 Instruction Decode Unit (`rv_decode`), Immediate Extractor & Instruction Flow [FIG 3-3, FIG 4-2b]
+  - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 4-1]
+  - 4.2 Instruction Decode Unit (`rv_decode`), Immediate Extractor & Instruction Flow [FIG 4-2, FIG 4-2b]
   - 4.3 Integer Register File (`rv_regfile`) Dual-Bank Organization
-  - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 3-4]
+  - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 4-3]
   - 4.5 Data Memory Unit (`rv_mem`) & Load/Store Execution FSM [FIG 4-4]
   - 4.6 Write-Back Stage (`rv_writeback`) & Retirement Commit
   - 4.7 Privileged CSR Control Unit (`rv_csr`)
 - **Chapter 5: Datapath and Instruction Execution**
-  - 5.1 5-Stage In-Order Core Pipeline Walkthrough & Cycle Timing [FIG 3-1, FIG 5-1b]
-  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider FSM [FIG 3-5, FIG 5-2b]
-  - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 3-6]
+  - 5.1 5-Stage In-Order Core Pipeline Walkthrough & Cycle Timing [FIG 5-1, FIG 5-1b]
+  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider FSM [FIG 5-2, FIG 5-2b]
+  - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 5-3]
   - 5.4 Control-Flow Hazards, Branch Evaluation & Pipeline Flushes
   - 5.5 Cycle-Accurate Multi-Hart Instruction Execution Profiles & Workload Timeline [FIG 5-5]
 - **Chapter 6: Memory and Interconnect Subsystems**
@@ -180,7 +180,7 @@ The monolithic SoC baseline integrates:
   - 10.4 Reproduction Instructions & Simulation Execution Guide
   - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
   - 10.6 Standalone Subsystem Dossiers
-  - 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
+  - 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)
 
 <div style="page-break-after: always;"></div>
 
@@ -387,8 +387,8 @@ This technical handbook is designed to support readers across multiple engineeri
         </tr>
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
-            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter, Multi-Core Coherence Directory (Slave Port S1)</td>
-            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter (Synthesizable leaf IP; bypassed in monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
+            <td><span class="tag tag-standalone">[Standalone IP]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>
         <tr>
@@ -657,14 +657,14 @@ This technical handbook is designed to support readers across multiple engineeri
 > **Evidence:** Verified in multi-core parallel execution benchmark (<code>verification_waves/titan_x_performance_gtkwave.png</code>) capturing all 5 harts concurrently running workloads.
 
 <div class="cad-figure">
-  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 5-core processing cluster, showing exact RTL master assignments (M0..M9), interrupt distribution from the PLIC/RTC bus, and aggregation into the Shared L2 Cache.</div>
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 5-core processing cluster, showing exact RTL master assignments (M0..M9), interrupt distribution from the PLIC/RTC bus, and aggregation into the central AXI4 Crossbar fabric.</div>
   <img src="figures/fig_02_02_core_cluster.svg" alt="Figure 2-2 Multi-Core Cluster Interconnect" />
   <div class="cad-caption"><strong>Figure 2-2.</strong> Multi-Core Cluster Interconnect, Interrupt Distribution, and Cache Topology</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Top Bus Backbone:</strong> The horizontal double-line bar distributes 10 PLIC external interrupt contexts and 5 RTC timer interrupts to Harts 0 through 4.
-  2. <strong>Core Containers:</strong> Each hart displays its 5 internal stages: Pipeline, L1 Caches, CSR Unit, MMU, and AXI4-M Initiators.
-  3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports into the Shared L2 Cache.
-  4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, L1 write buffers, and aggregate 19.2 GB/s cluster fabric bandwidth.
+  2. <strong>Core Containers:</strong> Each hart displays its operational blocks: active 5-stage pipeline spine, dual AXI4-M master ports, CSR unit, alongside standalone L1 caches, MMU, and FPU.
+  3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports directly into the Primary Switched Central Resource (15M &times; 9S AXI4 Crossbar).
+  4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, direct crossbar routing, and aggregate 19.2 GB/s cluster fabric bandwidth.
   </div>
 </div>
 
@@ -775,7 +775,7 @@ This technical handbook is designed to support readers across multiple engineeri
 > **Why it matters:** Asynchronous reset deassertion timing violations cause flip-flops to enter metastable states, resulting in unpredictable execution, corrupted boot vectors, and catastrophic hardware lockup.
 > **How it works:** Master reset `rst_n` asynchronously forces all sequential state registers to known default values. Upon power stabilization, reset deassertion is synchronized via dual flip-flop synchronizers (`reset_sync.v`). The Root-of-Trust engine (`secure_boot.v`) checks the cryptographic image hash; upon successful validation, it asserts `boot_pass = 1`, releasing the internal `core_rst_n` signal and permitting Harts 0 through 4 to fetch from BootROM (`0x1000_0000`).
 > **Inside the hardware:** <code>common/reset_sync/reset_sync.v</code>, <code>security/secure_boot/secure_boot.v</code>, and <code>top/titan_x_top/titan_x_top.v:150-175</code>.
-> **Evidence:** Timing diagram in Figure 4-3, verified in `tb_reset_sync.v` and authentic boot waveform `verification_waves/titan_x_performance_gtkwave.png`.
+> **Evidence:** Timing diagram in Figure 7-1, verified in `tb_reset_sync.v` and authentic boot waveform `verification_waves/titan_x_performance_gtkwave.png`.
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the master reset distribution tree, two-stage flip-flop synchronizers (2-FF), clock domain boundaries (100 MHz SYS, 1200 MHz DDR, 125 MHz GbE, 32.768 kHz RTC, pixel clocks), and the secure boot gating logic.</div>
@@ -825,7 +825,7 @@ This technical handbook is designed to support readers across multiple engineeri
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the Program Counter (PC) generation datapath, branch redirection priority multiplexer, and the cycle-by-cycle AXI4 read address (AR) channel handshake protocol.</div>
-  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 3-2 Instruction Fetch Pipeline" />
+  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 4-1 Instruction Fetch Pipeline" />
   <div class="cad-caption"><strong>Figure 4-1.</strong> Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>PC Redirection Multiplexer:</strong> High-priority branch/trap redirection targets override the sequential PC+4 adder.
@@ -872,7 +872,7 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2\text{b}00\} \quad (\text{Eq. 4.2})$
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the parallel extraction of register addresses, immediate constants across all six RISC-V instruction formats, and control signal generation.</div>
-  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 3-3 Instruction Decode and Register File" />
+  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 4-2 Instruction Decode and Register File" />
   <div class="cad-caption"><strong>Figure 4-2.</strong> Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction Architecture</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Bitfield Splitting:</strong> Shows how the 32-bit instruction word is unpacked into register specifiers and opcode fields.
@@ -935,7 +935,7 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2\text{b}00\} \quad (\text{Eq. 4.2})$
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 64-bit ALU datapath, operand selection multiplexers, sub-execution units, and branch comparison logic.</div>
-  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 3-4 64-Bit Integer ALU Datapath" />
+  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 4-3 64-Bit Integer ALU Datapath" />
   <div class="cad-caption"><strong>Figure 4-3.</strong> 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Operand Selectors:</strong> Multiplexers choose between register operands, immediate values, Program Counter, and forwarded bypass data.
@@ -1085,7 +1085,7 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the five synchronous pipeline stages, inter-stage latch boundaries (IF/ID, ID/EX, EX/MEM, MEM/WB), and the bypass data feedback paths.</div>
-  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 3-1 Five-Stage Pipeline Organization" />
+  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 5-1 Five-Stage Pipeline Organization" />
   <div class="cad-caption"><strong>Figure 5-1.</strong> Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Synchronous Stage Latches:</strong> Gray vertical rectangular blocks represent clocked registers isolating each stage.
@@ -1142,7 +1142,7 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Compare the high-throughput 3-cycle pipelined Radix-4 Booth multiplication datapath against the area-efficient 64-cycle bit-serial restoring divider.</div>
-  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 3-5 Radix-4 Multiplier and Restoring Divider" />
+  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 5-2 Radix-4 Multiplier and Restoring Divider" />
   <div class="cad-caption"><strong>Figure 5-2.</strong> Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Top Datapath:</strong> 64-bit Booth encoder, 32 partial-product generation tree, and 3-stage pipeline registers yielding low-order (`MUL`) or high-order (`MULH/SU/U`) 64-bit words.
@@ -1202,7 +1202,7 @@ RISC-V defines specific non-trapping results for exceptional arithmetic conditio
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the three forwarding multiplexer stages (EX, MEM, WB), identify load-use hazard stall bubble injection, and observe pipeline flush generation.</div>
-  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 3-6 Forwarding and Hazard Interlocks" />
+  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 5-3 Forwarding and Hazard Interlocks" />
   <div class="cad-caption"><strong>Figure 5-3.</strong> Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration (TI TMS320C6454 Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Distance 1 (EX-to-EX):</strong> Bypasses ALU results computed in the immediately preceding cycle.
@@ -1324,7 +1324,7 @@ When `Load_Use_Hazard` evaluates true:
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the multi-channel crossbar fabric, slave address decode logic, transaction tracking FIFO queues, and arbitration logic across 15 masters and 9 slaves.</div>
-  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 5-1 AXI4 Crossbar Architecture" />
+  <img src="figures/fig_05_01_axi4_crossbar.svg" alt="Figure 6-1 AXI4 Crossbar Architecture" />
   <div class="cad-caption"><strong>Figure 6-1.</strong> Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Master Allocations (M0..M14):</strong> Harts 0..4 instruction and data ports occupy M0..M9; Ethernet (M10), PCIe (M11), and USB (M12) occupy DMA master slots; M13 and M14 are quiet tie-offs.
@@ -1497,7 +1497,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 512KB 4-way set-associative cache array organization, tag comparison datapath, line fill buffers, and MESI snooping coherence logic.</div>
-  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 5-3 Shared L2 Cache Architecture" />
+  <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 6-2 Shared L2 Cache Architecture" />
   <div class="cad-caption"><strong>Figure 6-2.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Tag Matching:</strong> Address bits <code>[39:18]</code> are matched simultaneously across 4 ways using parallel equality comparators.
@@ -1556,7 +1556,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the 32-entry request scheduling queue, bank conflict prediction logic, DDR4 command state machine, and DFI 4.0 PHY signal generator.</div>
-  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 5-2 DDR4 Controller Architecture" />
+  <img src="figures/fig_05_02_ddr4_controller.svg" alt="Figure 6-3 DDR4 Controller Architecture" />
   <div class="cad-caption"><strong>Figure 6-3.</strong> 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Request Reordering:</strong> Command queue inspects bank addresses to reorder requests, eliminating unnecessary bank precharge operations.
@@ -1611,7 +1611,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 3-level Sv39 page table walk hierarchy, virtual-to-physical address mapping formulas, and TLB translation bypass datapath.</div>
-  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 7-1 Sv39 MMU and TLB Architecture" />
+  <img src="figures/fig_07_01_mmu_sv39.svg" alt="Figure 6-4 Sv39 MMU and TLB Architecture" />
   <div class="cad-caption"><strong>Figure 6-4.</strong> Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Address Partitioning:</strong> 39-bit VA splits into VPN[2] (bits 38:30), VPN[1] (bits 29:21), VPN[0] (bits 20:12), and offset (bits 11:0).
@@ -1639,7 +1639,7 @@ Any transaction directed to an unassigned physical address window terminates det
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the power-on reset synchronization mechanism, reset deassertion timing, reset tree buffering, and multi-hart execution branch points.</div>
-  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 4-3 Cold Boot Reset Sequence" />
+  <img src="figures/fig_04_03_cold_boot_reset.svg" alt="Figure 7-1 Cold Boot Reset Sequence" />
   <div class="cad-caption"><strong>Figure 7-1.</strong> Power-On Reset Deassertion Synchronization, Reset Tree Distribution, and Multi-Hart Boot Flow (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Asynchronous Assertion:</strong> External <code>rst_n</code> drives clear inputs of internal flip-flops directly without waiting for a clock edge.
@@ -1724,7 +1724,7 @@ _park_secondary:
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 186-source interrupt gateway, the priority evaluation and threshold comparison tree, and the 10-context routing matrix to Harts 0..4.</div>
-  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 4-1 PLIC Multi-Core Routing" />
+  <img src="figures/fig_04_01_plic_architecture.svg" alt="Figure 7-2 PLIC Multi-Core Routing" />
   <div class="cad-caption"><strong>Figure 7-2.</strong> 186-Source Interrupt Gateway, Priority Arbitration Tree, and 10-Context Target Routing (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Interrupt Gateway:</strong> Latches rising edges on peripheral interrupt lines 1 to 185 into the <code>pending</code> bitmap.
@@ -1750,7 +1750,7 @@ If a valid interrupt candidate is identified, `irq_targets[j]` asserts high, rou
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 32.768 kHz asynchronous clock domain, the 3-stage flip-flop toggle synchronizer, and the 5-way monotonic `mtimecmp` comparator network.</div>
-  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 4-2 RTC CDC and Timer Delivery" />
+  <img src="figures/fig_04_02_rtc_cdc.svg" alt="Figure 7-3 RTC CDC and Timer Delivery" />
   <div class="cad-caption"><strong>Figure 7-3.</strong> 32.768 kHz Asynchronous Oscillator, Dual-FF CDC Synchronizer, and 64-bit mtime Comparator (TI Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Asynchronous Domain:</strong> Shows 32.768 kHz crystal input driving <code>rtc_tick_toggle</code>.
@@ -1943,7 +1943,7 @@ This guarantees that clock transitions are only transmitted when the enable cond
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the end-to-end video pipeline from camera sensor ingestion, through the Bayer ISP image enhancement pipeline, to HDMI display serialization.</div>
-  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2 Video Pipeline Architecture" />
+  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 8-1 Video Pipeline Architecture" />
   <div class="cad-caption"><strong>Figure 8-1.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>MIPI D-PHY RX:</strong> Receives differential clock and data lanes, outputting raw Bayer pixel bytes.
@@ -1969,7 +1969,7 @@ This guarantees that clock transitions are only transmitted when the enable cond
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the cryptographic security enclave architecture, hardware cipher engines, random entropy sources, and secure key ladder.</div>
-  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1 Security Enclave Architecture" />
+  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 8-2 Security Enclave Architecture" />
   <div class="cad-caption"><strong>Figure 8-2.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Symmetric Cipher Core:</strong> Hardware AES engine supporting 128, 192, and 256-bit key lengths.
@@ -2074,7 +2074,7 @@ To integrate these standalone IP modules into future top-level SoC tape-outs:
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the multi-tiered verification hierarchy, progression from unit simulation to formal model checking, and the seven sign-off criteria for silicon readiness.</div>
-  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 8-1 Design Verification Methodology" />
+  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 9-1 Design Verification Methodology" />
   <div class="cad-caption"><strong>Figure 9-1.</strong> Multi-Tiered Design Verification Lifecycle, Formal SMT-BMC Flow, and Coverage Sign-Off Gates (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Tier 1 (Unit TBs):</strong> 109 self-checking testbenches validating individual modules in isolation.
@@ -2184,7 +2184,7 @@ To integrate these standalone IP modules into future top-level SoC tape-outs:
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the cycle-accurate timeline of concurrent 5-hart boot, BootROM single-port arbitration wait states, and DDR4 memory signature writes.</div>
-  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 8-2 Multi-Core Boot Benchmark" />
+  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 9-2 Multi-Core Boot Benchmark" />
   <div class="cad-caption"><strong>Figure 9-2.</strong> Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Concurrent Reset Release:</strong> At $t = 100\text{ ns}$, `rst_n` deasserts and all 5 cores issue concurrent fetch requests to `0x1000_0000`.
@@ -2499,9 +2499,9 @@ Every individual module and submodule in the repository has been analyzed, simul
 
 ---
 
-## 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
+## 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)
 
-This Technical Reference Manual integrates 40 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
+This Technical Reference Manual integrates 39 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
 
 | Fig # | Schematic Title & Microarchitectural Scope | Primary Chapter | CAD Vector File | Evidence & Provenance |
 | :---: | :--- | :---: | :--- | :---: |
@@ -2510,17 +2510,17 @@ This Technical Reference Manual integrates 40 publication-grade Texas Instrument
 | **2-2** | Multi-Core Cluster Interconnect, Interrupt Distribution & Cache | Chapter 3 | `figures/fig_02_02_core_cluster.svg` | `[RTL-confirmed]` |
 | **2-3** | Monolithic SoC RTL Structural Module Instantiation Tree | Chapter 3 | `figures/fig_02_03_rtl_hierarchy.svg` | `[RTL-confirmed]` |
 | **2-4** | Reset Trees, Clock Domains & Secure Boot Release Gating | Chapter 3 | `figures/fig_02_04_reset_domains.svg` | `[RTL-confirmed]` |
-| **3-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
-| **3-2** | Instruction Fetch Pipeline, PC Redirection & AXI4-AR Interface | Chapter 4 | `figures/fig_03_02_fetch_pipeline.svg` | `[RTL-confirmed]` |
-| **3-3** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
-| **3-4** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
-| **3-5** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
-| **3-6** | 3-Level Bypass Multiplexing, Load-Use Stall & Flush Network | Chapter 5 | `figures/fig_03_06_forwarding_hazard.svg` | `[RTL-confirmed]` |
 | **4-0** | SMVDU TITAN-X CPU Core Functional Block Diagram | Chapter 4 | `figures/fig_03_07_cpu_functional_block.svg`| `[RTL-confirmed]` |
+| **4-1** | Instruction Fetch Pipeline, PC Redirection & AXI4-AR Interface | Chapter 4 | `figures/fig_03_02_fetch_pipeline.svg` | `[RTL-confirmed]` |
+| **4-2** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
 | **4-2b**| Instruction Flow & Subsystem Routing Decision Tree | Chapter 4 | `figures/fig_03_08_instruction_flow.svg` | `[RTL-confirmed]` |
+| **4-3** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
 | **4-4** | Load/Store Unit Execution State Machine & AXI4 Handshake | Chapter 4 | `figures/fig_03_09_load_store_fsm.svg` | `[RTL-confirmed]` |
+| **5-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
 | **5-1b**| Clock-Accurate 5-Stage Pipeline Timing Waveform Trace | Chapter 5 | `figures/fig_03_10_pipeline_timing.svg` | `[RTL-derived]` |
+| **5-2** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
 | **5-2b**| 64-Cycle Bit-Serial Restoring Divider State Machine & Flow | Chapter 5 | `figures/fig_03_11_divider_fsm.svg` | `[RTL-confirmed]` |
+| **5-3** | 3-Level Bypass Multiplexing, Load-Use Stall & Flush Network | Chapter 5 | `figures/fig_03_06_forwarding_hazard.svg` | `[RTL-confirmed]` |
 | **5-5** | Multi-Hart Concurrent Instruction Timeline & Workloads | Chapter 5 | `figures/fig_03_12_instruction_timeline.svg`| `[Simulation-derived]`|
 | **6-1** | Crossbar Matrix Architecture, 5-Channel Routing & Arbiters | Chapter 6 | `figures/fig_05_01_axi4_crossbar.svg` | `[RTL-confirmed]` |
 | **6-1b**| AXI4 5-Channel Interleaved Read/Write Burst Timing Trace | Chapter 6 | `figures/fig_05_04_axi_handshake_timing.svg`| `[RTL-derived]` |

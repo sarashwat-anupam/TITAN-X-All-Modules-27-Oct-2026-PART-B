@@ -296,80 +296,80 @@ def gen_fig_02_04(out_dir):
 
 def gen_fig_03_07(out_dir):
     """Panel 4: CPU Core Functional Block Diagram (Data & Control Flow)"""
-    c = CadCanvas(860, 520, title="Figure 3-7: CPU Core Functional Block Diagram (Data & Control Flow)")
+    c = CadCanvas(860, 520, title="Figure 4-0: CPU Core Functional Block Diagram [Active Spine vs Standalone IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Microprocessor Core Subsystem", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "64-Bit RISC-V RV64IMAFD Core Top (`rv_core_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "64-Bit RISC-V RV64IM Core Top (`rv_core_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-7. Primary Execution Units, Register Files, CSR Suite, Caches, and Internal Control/Data Interconnect",
+    c.text(25, 44, "Figure 4-0. Primary Execution Units, Register Files, CSR Suite, and Active Retirement Spine vs Standalone IP", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="CPU Core Top-Level Architecture (`rv_core_top.v`)")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="CPU Core Top-Level Architecture (`rv_core_top.v`) [Active 5-Stage Spine vs Standalone IP]")
 
     # Instruction Fetch & BPU Column (Left: x=35)
     c.draw_subsystem_boundary(35, 85, 145, 310, label="Fetch & Branch Predict")
-    c.draw_block(45, 115, 125, 50, "Instruction Fetch\n(`rv_fetch.v`)\nPC Gen, MUX, ARADDR", font_size=7.0)
-    c.draw_block(45, 185, 125, 50, "Branch Predictor\n(`rv_bpu.v`)\n2-Bit GShare / BTB", font_size=7.0)
+    c.draw_block(45, 115, 125, 50, "Instruction Fetch\n(`rv_fetch.v`)\n[Active Spine Stage 1]", font_size=6.8)
+    c.draw_block(45, 185, 125, 50, "Branch Predictor\n(`rv_bpu.v`)\n[Standalone IP]", font_size=6.8)
     c.draw_manhattan_bus([(107, 165), (107, 185)], arrow="both")
-    c.draw_block(45, 255, 125, 50, "L1 ICache (32 KB)\n(`rv_icache.v`)\n4-Way Set Associative", font_size=7.0)
+    c.draw_block(45, 255, 125, 50, "L1 ICache (32 KB)\n(`rv_icache.v`)\n[Standalone IP]", font_size=6.8)
     c.draw_manhattan_bus([(107, 235), (107, 255)], arrow="both")
-    c.draw_block(45, 325, 125, 50, "Instruction Register\n& Fetch FIFO\n64-Bit Prefetch Buffer", font_size=7.0)
+    c.draw_block(45, 325, 125, 50, "Instruction Register\n& Fetch FIFO\n64-Bit Prefetch Buffer", font_size=6.8)
     c.draw_manhattan_bus([(107, 305), (107, 325)], arrow="end")
 
     # Decode & RegFile Column (x=210)
     c.draw_subsystem_boundary(205, 85, 145, 310, label="Decode & Operand Select")
-    c.draw_block(215, 115, 125, 55, "Instruction Decoder\n(`rv_decode.v`)\nOpcode, Func3/7 Dec,\nImm Sign-Extend", font_size=7.0)
+    c.draw_block(215, 115, 125, 55, "Instruction Decoder\n(`rv_decode.v`)\n[Active Spine Stage 2]", font_size=6.8)
     c.draw_manhattan_bus([(170, 140), (215, 140)], arrow="end", slash=True, bus_width="32", label="INSTR")
 
-    c.draw_block(215, 190, 125, 60, "Integer RegFile\n(`rv_regfile.v`)\n32 x 64-bit GPRs\n2 Read, 1 Write Port", font_size=7.0)
+    c.draw_block(215, 190, 125, 60, "Integer RegFile\n(`rv_regfile.v`)\n32 x 64-bit GPRs (x0=0)\n[Active Datapath]", font_size=6.8)
     c.draw_manhattan_bus([(277, 170), (277, 190)], arrow="end")
 
-    c.draw_block(215, 270, 125, 55, "Control Word Gen\n& Hazard Bypass MUX\nForwarding Unit", font_size=7.0)
+    c.draw_block(215, 270, 125, 55, "Control Word Gen\n& Hazard Bypass MUX\n[Active Datapath]", font_size=6.8)
     c.draw_manhattan_bus([(277, 250), (277, 270)], arrow="end")
 
-    c.draw_block(215, 345, 125, 40, "PMP Check Unit\n(`rv_pmp.v`)", font_size=7.0)
+    c.draw_block(215, 345, 125, 40, "PMP Check Unit\n(`rv_pmp.v`)\n[Standalone IP]", font_size=6.8)
 
     # Execution Units Column (Center: x=380)
     c.draw_subsystem_boundary(375, 85, 155, 310, label="Execution Datapaths")
-    c.draw_block(385, 115, 135, 50, "64-Bit Integer ALU\n(`rv_execute.v`)\nADD, SUB, Shift, Logic", font_size=7.0)
+    c.draw_block(385, 115, 135, 50, "64-Bit Integer ALU\n(`rv_execute.v`)\n[Active Spine Stage 3]", font_size=6.8)
     c.draw_manhattan_bus([(340, 140), (385, 140)], arrow="end", slash=True, bus_width="64", label="RS1/RS2")
 
-    c.draw_block(385, 185, 135, 50, "Radix-4 Multiplier\n3-Stage Pipelined\n64x64 -> 128-bit Mul", font_size=7.0)
+    c.draw_block(385, 185, 135, 50, "Radix-4 Multiplier\n3-Stage Pipelined\n[Active in rv_execute]", font_size=6.8)
     c.draw_manhattan_bus([(340, 210), (385, 210)], arrow="end")
 
-    c.draw_block(385, 255, 135, 50, "Restoring Divider\n64-Cycle Shift-Subtract\nDIV, DIVU, REM, REMU", font_size=7.0)
+    c.draw_block(385, 255, 135, 50, "Restoring Divider\n64-Cycle Shift-Subtract\n[Active in rv_execute]", font_size=6.8)
     c.draw_manhattan_bus([(340, 280), (385, 280)], arrow="end")
 
-    c.draw_block(385, 325, 135, 50, "Floating-Point Unit\n(`rv_fpu.v`)\nIEEE 754-2008 SP/DP", font_size=7.0)
+    c.draw_block(385, 325, 135, 50, "Floating-Point Unit\n(`rv_fpu.v`)\n[Standalone IP]", font_size=6.8)
 
     # Memory Access & CSR Column (x=555)
     c.draw_subsystem_boundary(550, 85, 140, 310, label="Memory Access & CSRs")
-    c.draw_block(560, 115, 120, 50, "Load/Store Unit\n(`rv_mem.v`)\nByte Alignment, Signs", font_size=7.0)
+    c.draw_block(560, 115, 120, 50, "Load/Store Unit\n(`rv_mem.v`)\n[Active Spine Stage 4]", font_size=6.8)
     c.draw_manhattan_bus([(520, 140), (560, 140)], arrow="end", slash=True, bus_width="64", label="EX_RES")
 
-    c.draw_block(560, 185, 120, 50, "L1 DCache (32 KB)\n(`rv_dcache.v`)\n4-Way Set Associative", font_size=7.0)
+    c.draw_block(560, 185, 120, 50, "L1 DCache (32 KB)\n(`rv_dcache.v`)\n[Standalone IP]", font_size=6.8)
     c.draw_manhattan_bus([(620, 165), (620, 185)], arrow="both")
 
-    c.draw_block(560, 255, 120, 55, "Control & Status Regs\n(`rv_csr.v`)\nMachine/Supervisor\nmstatus, mepc, mcause", font_size=7.0)
+    c.draw_block(560, 255, 120, 55, "Control & Status Regs\n(`rv_csr.v`)\nMachine/Supervisor\n[Active in rv_execute]", font_size=6.8)
 
-    c.draw_block(560, 330, 120, 50, "Sv39 MMU / TLB\n(`rv_mmu.v`)\nVirtual-to-Physical", font_size=7.0)
+    c.draw_block(560, 330, 120, 50, "Sv39 MMU / TLB\n(`rv_mmu.v`)\n[Standalone IP]", font_size=6.8)
 
     # Writeback & External Buses Column (Right: x=715)
-    c.draw_subsystem_boundary(710, 85, 115, 310, label="Writeback & AXI")
-    c.draw_block(720, 115, 95, 50, "Writeback Unit\n(`rv_writeback.v`)\nResult Selection MUX", font_size=7.0)
+    c.draw_subsystem_boundary(710, 85, 115, 310, label="Writeback & AXI4")
+    c.draw_block(720, 115, 95, 50, "Writeback Unit\n(`rv_writeback.v`)\n[Active Spine Stage 5]", font_size=6.8)
     c.draw_manhattan_bus([(680, 140), (720, 140)], arrow="end")
 
     # Feedback WB bus back to Regfile
     c.draw_manhattan_bus([(767, 165), (767, 410), (277, 410), (277, 250)], arrow="end", slash=True, bus_width="64", label="WB_DATA", custom_label_pos=(520, 400))
 
-    c.draw_terminal_block(720, 205, 95, 80, "AXI4 Master\nBus Ports\n\n- Inst Master M0\n- Data Master M4\n64-Bit Data Bus", direction="out", font_size=6.5)
+    c.draw_terminal_block(720, 205, 95, 80, "AXI4 Master\nBus Ports\n\n- Inst Master M0\n- Data Master M4\nSingle-Beat AXI4", direction="out", font_size=6.5)
     c.draw_manhattan_bus([(680, 210), (720, 210)], arrow="end")
 
-    c.draw_terminal_block(720, 310, 95, 70, "Interrupt Ports\n\n- CLINT Timer IRQ\n- PLIC Ext IRQ\n- Debug Halt Req", direction="in", font_size=6.5)
+    c.draw_terminal_block(720, 310, 95, 70, "Interrupt Ports\n\n- RTC Timer IRQ\n- PLIC Ext IRQ (Opt)\n- Software IRQ", direction="in", font_size=6.5)
 
     notes = [
-        ("A", "Core implements in-order 5-stage pipeline with full data forwarding across EX/MEM and MEM/WB registers."),
-        ("B", "Load/Store Unit interfaces directly to L1 DCache, falling back to AXI4 Master port on cache misses."),
+        ("A", "Active retirement spine consists of rv_fetch -> rv_decode -> rv_execute -> rv_mem -> rv_writeback."),
+        ("B", "In rv_core_top.v, fetch and mem connect directly to single-beat AXI4 master ports M0/M4; L1 caches, MMU, PMP, FPU, and BPU are verified standalone IP modules."),
     ]
     c.draw_footnotes(35, 470, notes)
 
@@ -379,12 +379,12 @@ def gen_fig_03_07(out_dir):
 
 def gen_fig_03_08(out_dir):
     """Panel 6: Instruction Execution Control Flow & Decision Tree"""
-    c = CadCanvas(860, 520, title="Figure 3-8: Instruction Execution Control Flow & Decision Tree")
+    c = CadCanvas(860, 520, title="Figure 4-2b: Instruction Execution Control Flow & Decision Tree")
 
     c.text(25, 22, "SMVDU TITAN-X Instruction Execution Engine", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "RISC-V Opcode Decode & Execution Branching (`rv_decode.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-8. Instruction Fetch, Opcode Classification Decision Tree, Hazard Evaluation, and Datapath Dispatch",
+    c.text(25, 44, "Figure 4-2b. Instruction Fetch, Opcode Classification Decision Tree, Hazard Evaluation, and Datapath Dispatch",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Instruction Decode Decision Tree & Pipeline Control Matrix")
@@ -440,12 +440,12 @@ def gen_fig_03_08(out_dir):
 
 def gen_fig_03_09(out_dir):
     """Panel 7: Load/Store Unit Multi-Cycle Memory Access FSM"""
-    c = CadCanvas(860, 520, title="Figure 3-9: Load/Store Unit Multi-Cycle Memory Access FSM")
+    c = CadCanvas(860, 520, title="Figure 4-4: Load/Store Unit Multi-Cycle Memory Access FSM")
 
     c.text(25, 22, "SMVDU TITAN-X Memory Management Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Load/Store Unit FSM (`backend/rv_mem/rv_mem.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-9. Finite State Machine for Cache Access, AXI Burst Fallback, Write Strobe Assembly, and Read Alignment",
+    c.text(25, 44, "Figure 4-4. Finite State Machine for Cache Access, AXI Burst Fallback, Write Strobe Assembly, and Read Alignment",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Load/Store Unit Multi-Cycle Memory Access State Machine")
@@ -520,12 +520,12 @@ def gen_fig_03_09(out_dir):
 
 def gen_fig_03_10(out_dir):
     """Panel 8: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]"""
-    c = CadCanvas(860, 520, title="Figure 3-10: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]")
+    c = CadCanvas(860, 520, title="Figure 5-1b: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Pipeline Execution & Hazard Timing", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Provenance: [RTL-derived] (`rv_core_top.v:295-310`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-10. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush",
+    c.text(25, 44, "Figure 5-1b. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 50, 810, 408, label="")
@@ -622,12 +622,12 @@ def gen_fig_03_10(out_dir):
 
 def gen_fig_03_11(out_dir):
     """Panel 18: Restoring Divider 64-Cycle Shift-Subtract FSM & Timing"""
-    c = CadCanvas(860, 520, title="Figure 3-11: Restoring Divider 64-Cycle Shift-Subtract FSM & Timing")
+    c = CadCanvas(860, 520, title="Figure 5-2b: Restoring Divider 64-Cycle Shift-Subtract FSM & Timing")
 
     c.text(25, 22, "SMVDU TITAN-X Arithmetic Acceleration Engine", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "64-Bit Restoring Divider Core (`div_restoring.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-11. 64-Cycle Iterative Shift-Subtract Algorithm, State Machine, Remainder Restoration, and Sign Adjustment",
+    c.text(25, 44, "Figure 5-2b. 64-Cycle Iterative Shift-Subtract Algorithm, State Machine, Remainder Restoration, and Sign Adjustment",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Restoring Divider 64-Cycle Shift-Subtract Architecture & State Machine")
@@ -689,12 +689,12 @@ def gen_fig_03_11(out_dir):
 
 def gen_fig_03_12(out_dir):
     """Panel 20: Multi-Hart Instruction Execution Timeline [Simulation-derived]"""
-    c = CadCanvas(860, 520, title="Figure 3-12: Multi-Hart Instruction Execution Timeline [Simulation-derived]")
+    c = CadCanvas(860, 520, title="Figure 5-5: Multi-Hart Instruction Execution Timeline [Simulation-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Multi-Core Cluster Execution", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Provenance: [Simulation-derived] (`tb_titan_x_top.vcd`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-12. Cycle-Accurate Multi-Hart Execution Timeline: Boot Dispatch, WFI Parking, CLINT IPI Wakeup, and Parallel Compute",
+    c.text(25, 44, "Figure 5-5. Cycle-Accurate Multi-Hart Execution Timeline: Boot Dispatch, WFI Parking, CLINT IPI Wakeup, and Parallel Compute",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Multi-Core Execution Trace across 5 Harts (Harts 0-3 Application + Hart 4 Monitor)")
@@ -761,12 +761,12 @@ def gen_fig_03_12(out_dir):
 
 def gen_fig_04_04(out_dir):
     """Panel 12: Autonomous Hardware Boot Sequence FSM & Multi-Hart Parking Flow"""
-    c = CadCanvas(860, 520, title="Figure 4-4: Autonomous Hardware Boot Sequence FSM & Multi-Hart Parking Flow")
+    c = CadCanvas(860, 520, title="Figure 7-1b: Autonomous Hardware Boot Sequence FSM & Multi-Hart Parking Flow")
 
     c.text(25, 22, "SMVDU TITAN-X System Initialization Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Hardware Boot State Machine (`secure_boot.v`, `titan_x_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-4. Power-On Reset, Hardware Root-of-Trust Signature Verification, BootROM Dispatch, and Hart Staging",
+    c.text(25, 44, "Figure 7-1b. Power-On Reset, Hardware Root-of-Trust Signature Verification, BootROM Dispatch, and Hart Staging",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Autonomous Hardware Boot Sequence & Multi-Core Initialization Flow")
@@ -824,12 +824,12 @@ def gen_fig_04_04(out_dir):
 
 def gen_fig_04_05(out_dir):
     """RTC 32.768 kHz to 100 MHz CDC 1-Bit Toggle Timing Diagram [Simulation-derived]"""
-    c = CadCanvas(860, 520, title="Figure 4-5: RTC 32.768 kHz to 100 MHz CDC 1-Bit Toggle Timing Diagram [Simulation-derived]")
+    c = CadCanvas(860, 520, title="Figure 7-3b: RTC 32.768 kHz to 100 MHz CDC 1-Bit Toggle Timing Diagram [Simulation-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Clock Domain Crossing Verification", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Provenance: [Simulation-derived] (`tb_rtc.vcd`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-5. Cycle-Accurate CDC Waveforms: 32.768 kHz Toggle Generation, Dual-FF Metastability Filter, and 100 MHz Pulse Recovery",
+    c.text(25, 44, "Figure 7-3b. Cycle-Accurate CDC Waveforms: 32.768 kHz Toggle Generation, Dual-FF Metastability Filter, and 100 MHz Pulse Recovery",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Dual-Flip-Flop Clock Domain Crossing Waveform Trace (Asynchronous Oscillator to Fast Core Clock)")
@@ -895,12 +895,12 @@ def gen_fig_04_05(out_dir):
 
 def gen_fig_05_04(out_dir):
     """Panel 10: AXI4 5-Channel Independent Handshake Timing [RTL-derived]"""
-    c = CadCanvas(860, 520, title="Figure 5-4: AXI4 5-Channel Independent Handshake Timing Diagram [RTL-derived]")
+    c = CadCanvas(860, 520, title="Figure 6-1b: AXI4 5-Channel Independent Handshake Timing Diagram [RTL-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Interconnect Bus Protocol Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Provenance: [RTL-derived] (`axi4_crossbar.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-4. Independent AW, W, B, AR, R Channel Handshakes, Overlapping Bursts, Backpressure Wait States, and Out-of-Order Responses",
+    c.text(25, 44, "Figure 6-1b. Independent AW, W, B, AR, R Channel Handshakes, Overlapping Bursts, Backpressure Wait States, and Out-of-Order Responses",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 52, 810, 408, label="")
@@ -965,12 +965,12 @@ def gen_fig_05_04(out_dir):
 
 def gen_fig_05_05(out_dir):
     """Panel 11: DDR4 Memory Controller Initialization & Calibration Sequence FSM"""
-    c = CadCanvas(860, 520, title="Figure 5-5: DDR4 Memory Controller Initialization & Calibration Flow")
+    c = CadCanvas(860, 520, title="Figure 6-3b: DDR4 Memory Controller Initialization & Calibration Flow")
 
     c.text(25, 22, "SMVDU TITAN-X DRAM Subsystem Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "DDR4 Initialization Flow (`ddr_ctrl_top.v`, `ddr_phy_if.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-5. JEDEC JESD79-4B Power-Up, Clock Stabilization, Mode Register Programming (MR0-MR6), and ZQ Calibration FSM",
+    c.text(25, 44, "Figure 6-3b. JEDEC JESD79-4B Power-Up, Clock Stabilization, Mode Register Programming (MR0-MR6), and ZQ Calibration FSM",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="JEDEC DDR4 Initialization & Self-Calibration Sequence State Machine")
@@ -1034,12 +1034,12 @@ def gen_fig_05_05(out_dir):
 
 def gen_fig_05_06(out_dir):
     """Panel 19: Interconnect Master-Slave Dependency Graph & Deadlock-Free Proof"""
-    c = CadCanvas(860, 520, title="Figure 5-6: Interconnect Master-Slave Dependency Graph & Deadlock-Free Proof")
+    c = CadCanvas(860, 520, title="Figure 6-1c: Interconnect Master-Slave Dependency Graph & Deadlock-Free Proof")
 
     c.text(25, 22, "SMVDU TITAN-X System Interconnect Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Acyclic Dependency Graph (`axi4_crossbar.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-6. 15-Master to 9-Slave Directed Dependency Graph, Acyclic Channel Ordering, and Formal Deadlock-Free Proof",
+    c.text(25, 44, "Figure 6-1c. 15-Master to 9-Slave Directed Dependency Graph, Acyclic Channel Ordering, and Formal Deadlock-Free Proof",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Interconnect Master-Slave Dependency & Channel Independence Topology")
@@ -1108,12 +1108,12 @@ def gen_fig_05_06(out_dir):
 
 def gen_fig_05_07(out_dir):
     """Shared L2 Cache Directory MESI Coherence Protocol FSM"""
-    c = CadCanvas(860, 520, title="Figure 5-7: Shared L2 Cache Directory MESI Coherence Protocol FSM")
+    c = CadCanvas(860, 520, title="Figure 6-2b: Shared L2 Cache Directory MESI Coherence Protocol FSM [Standalone Modular IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Cache Hierarchy Architecture", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "MESI Protocol (`l2_cache_ctrl.v`, `l2_snoop_filter.v`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "MESI Protocol (`l2_cache_ctrl.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-7. Modified, Exclusive, Shared, Invalid (MESI) State Transitions, Snoop Bus Filtering, and Multi-Core Coherence",
+    c.text(25, 44, "Figure 6-2b. Modified, Exclusive, Shared, Invalid (MESI) State Transitions, Snoop Bus Filtering, and Multi-Core Coherence [Standalone IP]",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="")
@@ -1187,12 +1187,12 @@ def gen_fig_05_07(out_dir):
 
 def gen_fig_06_03(out_dir):
     """Panel 14: 16550 UART Controller Functional Block Diagram with FIFO Watermarks"""
-    c = CadCanvas(860, 520, title="Figure 6-3: 16550 UART Controller Functional Block Diagram")
+    c = CadCanvas(860, 520, title="Figure 8-1b: 16550 UART Controller Functional Block Diagram")
 
     c.text(25, 22, "SMVDU TITAN-X Peripheral Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "16550-Compatible UART Architecture (`uart_16550.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-3. 16-Byte TX/RX FIFOs, Programmable Baud Rate Generator, Line Control, and Interrupt Identification Logic",
+    c.text(25, 44, "Figure 8-1b. 16-Byte TX/RX FIFOs, Programmable Baud Rate Generator, Line Control, and Interrupt Identification Logic",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="16550 UART Controller Microarchitecture")
@@ -1251,12 +1251,12 @@ def gen_fig_06_03(out_dir):
 
 def gen_fig_06_04(out_dir):
     """Panel 15: Scatter-Gather DMA Controller Architecture & FSM"""
-    c = CadCanvas(860, 520, title="Figure 6-4: Scatter-Gather DMA Controller Architecture & FSM")
+    c = CadCanvas(860, 520, title="Figure 8-1c: Scatter-Gather DMA Controller Architecture & FSM")
 
     c.text(25, 22, "SMVDU TITAN-X High-Throughput Direct Memory Access Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Scatter-Gather DMA Architecture (`vdma.v`, `peripherals/`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-4. Descriptor Chain Processing, AXI Burst Channels, Internal FIFO Buffering, and Transfer State Machine",
+    c.text(25, 44, "Figure 8-1c. Descriptor Chain Processing, AXI Burst Channels, Internal FIFO Buffering, and Transfer State Machine",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="Scatter-Gather DMA Controller Microarchitecture & State Machine")
@@ -1313,12 +1313,12 @@ def gen_fig_06_04(out_dir):
 
 def gen_fig_06_05(out_dir):
     """Hardware AES-256 Symmetric Encryption 14-Round Datapath & FSM"""
-    c = CadCanvas(860, 520, title="Figure 6-5: Hardware AES-256 Symmetric Encryption 14-Round Datapath & FSM")
+    c = CadCanvas(860, 520, title="Figure 8-2b: Hardware AES-256 Symmetric Encryption 14-Round Datapath & FSM")
 
     c.text(25, 22, "SMVDU TITAN-X Hardware Cryptographic Acceleration", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "AES-256 Core Architecture (`security/aes_engine.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-5. 14-Round Iterative Datapath, SubBytes S-Box, ShiftRows, MixColumns, AddRoundKey, and Key Expansion FSM",
+    c.text(25, 44, "Figure 8-2b. 14-Round Iterative Datapath, SubBytes S-Box, ShiftRows, MixColumns, AddRoundKey, and Key Expansion FSM",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="AES-256 Symmetric Encryption Engine (NIST FIPS 197 Standard)")
@@ -1376,12 +1376,12 @@ def gen_fig_06_05(out_dir):
 
 def gen_fig_08_03(out_dir):
     """Panel 16: Comprehensive UVM Verification Architecture"""
-    c = CadCanvas(860, 520, title="Figure 8-3: Verification Environment Architecture (UVM Testbench Top)")
+    c = CadCanvas(860, 520, title="Figure 9-1b: Verification Environment Architecture (UVM Testbench Top)")
 
     c.text(25, 22, "SMVDU TITAN-X Design Verification Methodology", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Universal Verification Methodology (UVM 1.2 Suite)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 8-3. UVM Testbench Hierarchy: Environment, Master/Slave UVCs, Virtual Sequencer, Scoreboards, and Coverage",
+    c.text(25, 44, "Figure 9-1b. UVM Testbench Hierarchy: Environment, Master/Slave UVCs, Virtual Sequencer, Scoreboards, and Coverage",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="UVM Testbench Architecture (`tb_titan_x_top.v`, UVM 1.2 Class Hierarchy)")
@@ -1434,12 +1434,12 @@ def gen_fig_08_03(out_dir):
 
 def gen_fig_08_04(out_dir):
     """Panel 17: Multi-Core Boot Waveform Telemetry Diagram [Simulation-derived]"""
-    c = CadCanvas(860, 520, title="Figure 8-4: Multi-Core Boot Waveform Telemetry Diagram [Simulation-derived]")
+    c = CadCanvas(860, 520, title="Figure 9-2b: Multi-Core Boot Waveform Telemetry Diagram [Simulation-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Simulation Waveform Telemetry", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Provenance: [Simulation-derived] (`tb_titan_x_top.vcd`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 8-4. Authentic GTKWave Digital Waveforms: Reset De-assertion, BootROM Instruction Fetch, and Secondary Core IPI Release",
+    c.text(25, 44, "Figure 9-2b. Authentic GTKWave Digital Waveforms: Reset De-assertion, BootROM Instruction Fetch, and Secondary Core IPI Release",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="")

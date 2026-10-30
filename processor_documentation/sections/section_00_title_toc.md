@@ -127,20 +127,20 @@ The monolithic SoC baseline integrates:
   - 3.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG 2-2]
   - 3.3 Active vs. Standalone Subsystem Matrix & RTL Instantiation Tree [FIG 2-3]
   - 3.4 Clock Tree & Multi-Domain Clock Generation
-  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 4-3]
+  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 7-1]
 - **Chapter 4: RTL Design & Submodule Breakdown**
   - 4.0 CPU Core Functional Block Diagram [FIG 4-0]
-  - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 3-2]
-  - 4.2 Instruction Decode Unit (`rv_decode`), Immediate Extractor & Instruction Flow [FIG 3-3, FIG 4-2b]
+  - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 4-1]
+  - 4.2 Instruction Decode Unit (`rv_decode`), Immediate Extractor & Instruction Flow [FIG 4-2, FIG 4-2b]
   - 4.3 Integer Register File (`rv_regfile`) Dual-Bank Organization
-  - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 3-4]
+  - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 4-3]
   - 4.5 Data Memory Unit (`rv_mem`) & Load/Store Execution FSM [FIG 4-4]
   - 4.6 Write-Back Stage (`rv_writeback`) & Retirement Commit
   - 4.7 Privileged CSR Control Unit (`rv_csr`)
 - **Chapter 5: Datapath and Instruction Execution**
-  - 5.1 5-Stage In-Order Core Pipeline Walkthrough & Cycle Timing [FIG 3-1, FIG 5-1b]
-  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider FSM [FIG 3-5, FIG 5-2b]
-  - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 3-6]
+  - 5.1 5-Stage In-Order Core Pipeline Walkthrough & Cycle Timing [FIG 5-1, FIG 5-1b]
+  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider FSM [FIG 5-2, FIG 5-2b]
+  - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 5-3]
   - 5.4 Control-Flow Hazards, Branch Evaluation & Pipeline Flushes
   - 5.5 Cycle-Accurate Multi-Hart Instruction Execution Profiles & Workload Timeline [FIG 5-5]
 - **Chapter 6: Memory and Interconnect Subsystems**
@@ -180,4 +180,4 @@ The monolithic SoC baseline integrates:
   - 10.4 Reproduction Instructions & Simulation Execution Guide
   - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
   - 10.6 Standalone Subsystem Dossiers
-  - 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
+  - 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)

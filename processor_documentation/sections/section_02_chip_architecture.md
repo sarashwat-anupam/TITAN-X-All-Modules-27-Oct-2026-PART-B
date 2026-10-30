@@ -31,14 +31,14 @@
 > **Evidence:** Verified in multi-core parallel execution benchmark (<code>verification_waves/titan_x_performance_gtkwave.png</code>) capturing all 5 harts concurrently running workloads.
 
 <div class="cad-figure">
-  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 5-core processing cluster, showing exact RTL master assignments (M0..M9), interrupt distribution from the PLIC/RTC bus, and aggregation into the Shared L2 Cache.</div>
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 5-core processing cluster, showing exact RTL master assignments (M0..M9), interrupt distribution from the PLIC/RTC bus, and aggregation into the central AXI4 Crossbar fabric.</div>
   <img src="figures/fig_02_02_core_cluster.svg" alt="Figure 2-2 Multi-Core Cluster Interconnect" />
   <div class="cad-caption"><strong>Figure 2-2.</strong> Multi-Core Cluster Interconnect, Interrupt Distribution, and Cache Topology</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Top Bus Backbone:</strong> The horizontal double-line bar distributes 10 PLIC external interrupt contexts and 5 RTC timer interrupts to Harts 0 through 4.
-  2. <strong>Core Containers:</strong> Each hart displays its 5 internal stages: Pipeline, L1 Caches, CSR Unit, MMU, and AXI4-M Initiators.
-  3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports into the Shared L2 Cache.
-  4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, L1 write buffers, and aggregate 19.2 GB/s cluster fabric bandwidth.
+  2. <strong>Core Containers:</strong> Each hart displays its operational blocks: active 5-stage pipeline spine, dual AXI4-M master ports, CSR unit, alongside standalone L1 caches, MMU, and FPU.
+  3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports directly into the Primary Switched Central Resource (15M &times; 9S AXI4 Crossbar).
+  4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, direct crossbar routing, and aggregate 19.2 GB/s cluster fabric bandwidth.
   </div>
 </div>
 
@@ -149,7 +149,7 @@
 > **Why it matters:** Asynchronous reset deassertion timing violations cause flip-flops to enter metastable states, resulting in unpredictable execution, corrupted boot vectors, and catastrophic hardware lockup.
 > **How it works:** Master reset `rst_n` asynchronously forces all sequential state registers to known default values. Upon power stabilization, reset deassertion is synchronized via dual flip-flop synchronizers (`reset_sync.v`). The Root-of-Trust engine (`secure_boot.v`) checks the cryptographic image hash; upon successful validation, it asserts `boot_pass = 1`, releasing the internal `core_rst_n` signal and permitting Harts 0 through 4 to fetch from BootROM (`0x1000_0000`).
 > **Inside the hardware:** <code>common/reset_sync/reset_sync.v</code>, <code>security/secure_boot/secure_boot.v</code>, and <code>top/titan_x_top/titan_x_top.v:150-175</code>.
-> **Evidence:** Timing diagram in Figure 4-3, verified in `tb_reset_sync.v` and authentic boot waveform `verification_waves/titan_x_performance_gtkwave.png`.
+> **Evidence:** Timing diagram in Figure 7-1, verified in `tb_reset_sync.v` and authentic boot waveform `verification_waves/titan_x_performance_gtkwave.png`.
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the master reset distribution tree, two-stage flip-flop synchronizers (2-FF), clock domain boundaries (100 MHz SYS, 1200 MHz DDR, 125 MHz GbE, 32.768 kHz RTC, pixel clocks), and the secure boot gating logic.</div>

@@ -18,11 +18,11 @@
   
   <!-- CAD Diagram Content -->
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Cache Hierarchy</text>
-  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">L2 Cache Architecture (`memory/l2_cache/l2_cache.v`)</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">L2 Cache Architecture (`memory/l2_cache/l2_cache.v`) [Standalone IP]</text>
   <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 5-3. 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-2. 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers [Standalone IP]</text>
   <rect x="25.0" y="55.0" width="790.0" height="385.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">512KB Shared L2 Cache Subsystem (`l2_cache.v`, `l2_cache_top.v`)</text>
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">512KB Shared L2 Cache Subsystem (`l2_cache.v`, `l2_cache_top.v`) [Standalone Modular IP]</text>
   <rect x="35.0" y="95.0" width="140.0" height="115.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
   <polyline points="175.0,123.8 171.0,152.5 175.0,181.2" fill="none" stroke="#000000" stroke-width="1.0" />
   <text x="105.0" y="138.7" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Core Ingest Station</text>
@@ -81,4 +81,5 @@
   <polyline points="387.0,310.0 387.0,340.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="35.0" y="450.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. L2 cache hit latency is 4 cycles for read operations; misses incur an additional 14-cycle DDR4 burst access penalty.</text>
   <text x="35.0" y="462.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Inclusive directory ensures all lines resident in L1 instruction or data caches are tracked in L2 for hardware snooping.</text>
+  <text x="35.0" y="475.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. In monolithic top-level integration (`titan_x_top.v`), cores connect directly to DDR4; L2 cache is instantiated with clk/rst only and bypassed.</text>
 </svg>

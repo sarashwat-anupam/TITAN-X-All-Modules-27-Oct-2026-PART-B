@@ -10,7 +10,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the multi-tiered verification hierarchy, progression from unit simulation to formal model checking, and the seven sign-off criteria for silicon readiness.</div>
-  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 8-1 Design Verification Methodology" />
+  <img src="figures/fig_08_01_dv_methodology.svg" alt="Figure 9-1 Design Verification Methodology" />
   <div class="cad-caption"><strong>Figure 9-1.</strong> Multi-Tiered Design Verification Lifecycle, Formal SMT-BMC Flow, and Coverage Sign-Off Gates (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Tier 1 (Unit TBs):</strong> 109 self-checking testbenches validating individual modules in isolation.
@@ -120,7 +120,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the cycle-accurate timeline of concurrent 5-hart boot, BootROM single-port arbitration wait states, and DDR4 memory signature writes.</div>
-  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 8-2 Multi-Core Boot Benchmark" />
+  <img src="figures/fig_08_02_boot_benchmark.svg" alt="Figure 9-2 Multi-Core Boot Benchmark" />
   <div class="cad-caption"><strong>Figure 9-2.</strong> Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Concurrent Reset Release:</strong> At $t = 100\text{ ns}$, `rst_n` deasserts and all 5 cores issue concurrent fetch requests to `0x1000_0000`.

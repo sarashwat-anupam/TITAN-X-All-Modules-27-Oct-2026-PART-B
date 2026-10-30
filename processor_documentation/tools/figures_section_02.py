@@ -78,15 +78,15 @@ def gen_fig_02_01(out_dir):
     c.draw_manhattan_bus([(320, 255), (385, 255)], arrow="both", slash=True, bus_width="64", label="L2 Snoop")
 
     # Shared L2 Cache & Security Enclave inside Megamodule
-    c.draw_block(400, 115, 220, 30, "Shared L2 Cache Subsystem", subtitle="512KB, 4-Way Set-Assoc, MESI Coherent", font_size=7.2)
+    c.draw_block(400, 115, 220, 30, "Shared L2 Cache Subsystem", subtitle="512KB Standalone IP [Bypassed in Top]", font_size=7.2)
     c.draw_block(630, 115, 155, 30, "Security Enclave", subtitle="AES-256 / DRBG / TRNG / ROM", font_size=7.2)
 
-    # L1 Caches
-    c.draw_block(400, 150, 185, 26, "L1 Instruction Cache (32KB)", subtitle="Direct-Mapped / Bandwidth Mgmt", font_size=7.2)
-    c.draw_block(400, 182, 185, 26, "L1 Data Cache (32KB)", subtitle="2-Way Set-Assoc / Write-Back", font_size=7.2)
+    # L1 Caches & MMU (Standalone IP demarcation)
+    c.draw_block(400, 150, 185, 26, "L1 I/D Caches (32KB)", subtitle="[Standalone IP Library]", font_size=7.0)
+    c.draw_block(400, 182, 185, 26, "Sv39 MMU & FPU", subtitle="[Standalone IP Library]", font_size=7.0)
 
     # PLIC & CLINT Interrupt Controllers
-    c.draw_block(595, 150, 190, 58, "PLIC & Interrupt Gateway", subtitle="186 Sources | 10 Execution Contexts\nCLINT Timer & Software IRQ", font_size=7.2)
+    c.draw_block(595, 150, 190, 58, "PLIC & Interrupt Gateway", subtitle="186 Sources | 10 Execution Contexts\nRTC 5-Hart Timer & CLINT IP", font_size=7.2)
 
     # CPU Core Sub-Complex (Inner dashed box)
     c.draw_subsystem_boundary(400, 218, 385, 262, label="64-Bit RISC-V Core Execution Complex (`rv_core_top`)")
@@ -124,7 +124,7 @@ def gen_fig_02_01(out_dir):
         ("B", "AXI4 Crossbar implements non-blocking 5-channel matrix (AW, W, B, AR, R) routing 15 masters to 9 slaves with DECERR decoding."),
         ("C", "Hart 0 boots immediately from 0x1000_0000 BootROM; Harts 1..4 are hardware parked in low-power WFI state awaiting software IPI."),
         ("D", "APB Bridge decouples low-speed industrial peripherals (UART, CAN, RTC, GPIO) onto a synchronous 50 MHz APB domain."),
-        ("E", "Reset tree ensures asynchronous assertion and clean glitch-free synchronous deassertion across all clock domains.")
+        ("E", "L2 cache module is validated standalone; monolithic top couples cores directly to crossbar and DDR4 controller.")
     ]
     c.draw_footnotes(35, 600, notes)
 
@@ -177,11 +177,11 @@ def gen_fig_02_02(out_dir):
         c.draw_container_box(cx, core_y, core_w, core_h, title, subtitle=details, header_h=56, font_size=7.5)
         
         # Internal core details boxes
-        c.draw_block(cx + 8, core_y + 58, core_w - 16, 22, "5-Stage Pipeline\nIF-ID-EX-MEM-WB", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 84, core_w - 16, 22, "L1I: 32KB | L1D: 32KB\nAXI4 Fetch/Load-Store", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 110, core_w - 16, 22, "Privilege & CSR Unit\nMSTATUS / MEPC / MCAUSE", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 136, core_w - 16, 22, "MMU Sv39 / 64-TLB\n3-Level Page Table Walk", font_size=6.8)
-        c.draw_block(cx + 8, core_y + 162, core_w - 16, 22, "AXI4-M Initiators\nDual 64-bit Master Ports", font_size=6.8)
+        c.draw_block(cx + 8, core_y + 58, core_w - 16, 22, "5-Stage Pipeline Spine\nIF-ID-EX-MEM-WB [Active]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 84, core_w - 16, 22, "Dual AXI4 Master Ports\nimem / dmem [Active]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 110, core_w - 16, 22, "Privilege & CSR Unit\nMSTATUS/MEPC [Active]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 136, core_w - 16, 22, "L1I/D 32KB Caches\n[Standalone IP Library]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 162, core_w - 16, 22, "MMU Sv39 & FPU\n[Standalone IP Library]", font_size=6.6)
 
         # AXI4 Master buses leaving bottom of each core with exact RTL Master IDs
         im_id, dm_id = core_masters[idx]
@@ -191,9 +191,9 @@ def gen_fig_02_02(out_dir):
         c.draw_manhattan_bus([(cx + 100, core_y + core_h), (cx + 100, 355)], arrow="end", slash=False)
         c.text(cx + 104, 342, f"M{dm_id}", font_size=6.5, font_weight="bold", text_anchor="start")
 
-    # Shared L2 Cache Bar
-    c.draw_block(45, 355, 740, 36, "Shared L2 Cache Subsystem (512KB, 4-Way Set-Associative, MESI Snooping Protocol)", 
-                 subtitle="Aggregates Core Master Traffic (M0..M9) | Connects to AXI4 Crossbar Slave Port S0", font_size=7.5)
+    # Primary Switched Central Resource (AXI4 Crossbar) Bar
+    c.draw_block(45, 355, 740, 36, "Primary Switched Central Resource: 15M x 9S AXI4 Crossbar Fabric (64-Bit Data, 40-Bit Address)", 
+                 subtitle="Directly Aggregates Core Master Traffic (M0..M9) | Routes to DDR4 Controller (S0) & BootROM (S2)", font_size=7.5)
 
     # PLIC & RTC Interrupt distribution bus on top (clears subsystem boundary title at y=69)
     c.draw_bus_backbone(45, 80, 740, 18, "PLIC External Interrupt Bus (10 Contexts: M/S Mode) & RTC Timer IRQ Bus (5 Harts)", orientation="horizontal")
@@ -206,8 +206,8 @@ def gen_fig_02_02(out_dir):
     # Footnotes
     notes = [
         ("A", "Hart 0 is the primary bootloader master releasing secondary cores (Harts 1..4) from WFI sleep via inter-processor interrupts."),
-        ("B", "Each core instantiates independent 32KB L1 instruction and 32KB L1 data caches with non-blocking write buffers."),
-        ("C", "Total cluster bandwidth into AXI4 fabric exceeds 19.2 GB/s at 100 MHz clock frequency under parallel cache line fills.")
+        ("B", "Core masters M0..M9 directly drive AXI4 crossbar. L1 caches, L2 cache, MMU, and FPU exist as verified standalone IP."),
+        ("C", "Total cluster bandwidth into AXI4 fabric exceeds 19.2 GB/s at 100 MHz clock frequency under direct crossbar routing.")
     ]
     c.draw_footnotes(35, 470, notes)
 

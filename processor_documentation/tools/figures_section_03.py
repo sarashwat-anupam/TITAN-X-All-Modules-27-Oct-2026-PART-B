@@ -13,12 +13,12 @@ import os
 from cad_engine import CadCanvas
 
 def gen_fig_03_01(out_dir):
-    c = CadCanvas(860, 530, title="Figure 3-1: 5-Stage In-Order Pipeline Organization")
+    c = CadCanvas(860, 530, title="Figure 5-1: 5-Stage In-Order Pipeline Organization")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Classic RISC 5-Stage In-Order Microarchitecture", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-1. Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths", 
+    c.text(25, 44, "Figure 5-1. Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # 5 Stages Boundaries
@@ -121,12 +121,12 @@ def gen_fig_03_01(out_dir):
     return out_path
 
 def gen_fig_03_02(out_dir):
-    c = CadCanvas(840, 500, title="Figure 3-2: Instruction Fetch Pipeline & Branch Prediction")
+    c = CadCanvas(840, 500, title="Figure 4-1: Instruction Fetch Pipeline & Branch Prediction")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "Instruction Fetch Unit (`rv_fetch.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-2. Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface", 
+    c.text(25, 44, "Figure 4-1. Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface (Texas Instruments Standard)", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample 40px clearance below title
@@ -202,12 +202,12 @@ def gen_fig_03_02(out_dir):
     return out_path
 
 def gen_fig_03_03(out_dir):
-    c = CadCanvas(840, 510, title="Figure 3-3: Instruction Decode & Dual-Bank Register File")
+    c = CadCanvas(840, 510, title="Figure 4-2: Instruction Decode & Dual-Bank Register File")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "Instruction Decode & RegFile (`rv_decode.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-3. Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction", 
+    c.text(25, 44, "Figure 4-2. Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction (Texas Instruments Standard)", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Subsystem Boundary
@@ -284,12 +284,12 @@ def gen_fig_03_03(out_dir):
     return out_path
 
 def gen_fig_03_04(out_dir):
-    c = CadCanvas(860, 560, title="Figure 3-4: 64-bit Integer ALU & Execution Datapath")
+    c = CadCanvas(860, 560, title="Figure 4-3: 64-bit Integer ALU & Execution Datapath")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Execution Datapath (TI TMS320C6454 Fig 2-1 Standard)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-4. 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units", 
+    c.text(25, 44, "Figure 4-3. 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Texas Instruments Standard)", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Outer Execution Stage Boundary
@@ -361,12 +361,12 @@ def gen_fig_03_04(out_dir):
     return out_path
 
 def gen_fig_03_05(out_dir):
-    c = CadCanvas(840, 500, title="Figure 3-5: Radix-4 Multiplier & Restoring Divider Datapath")
+    c = CadCanvas(840, 500, title="Figure 5-2: Radix-4 Multiplier & Restoring Divider Datapath")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "M-Extension Execution Subsystems", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-5. Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture", 
+    c.text(25, 44, "Figure 5-2. Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture (Texas Instruments Standard)", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(30, 55, 780, 380, label="Multiplication & Division Acceleration Complex (`rv_multiplier.v`, `rv_divider.v`)")
@@ -418,12 +418,12 @@ def gen_fig_03_05(out_dir):
     return out_path
 
 def gen_fig_03_06(out_dir):
-    c = CadCanvas(840, 500, title="Figure 3-6: 3-Level Operand Forwarding & Hazard Resolution Network")
+    c = CadCanvas(840, 500, title="Figure 5-3: 3-Level Operand Forwarding & Hazard Resolution Network")
 
     c.text(25, 22, "SMVDU TITAN-X Application Core", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "Hazard Unit Microarchitecture (`rv_core_top.v:295-310`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 3-6. Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration", 
+    c.text(25, 44, "Figure 5-3. Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration (Texas Instruments Standard)", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(30, 55, 780, 380, label="Hazard Resolution & Forwarding Network (`rv_core_top.v:295-310`, `rv_decode.v`)")

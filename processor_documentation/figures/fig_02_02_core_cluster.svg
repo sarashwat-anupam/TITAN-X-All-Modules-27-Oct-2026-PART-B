@@ -31,20 +31,20 @@
   <text x="112.5" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M0: Fetch | M4: Data</text>
   <text x="112.5" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PLIC[0,1] / RTC[0]</text>
   <rect x="53.0" y="164.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="112.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline</text>
-  <text x="112.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB</text>
+  <text x="112.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline Spine</text>
+  <text x="112.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB [Active]</text>
   <rect x="53.0" y="190.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="112.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I: 32KB | L1D: 32KB</text>
-  <text x="112.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI4 Fetch/Load-Store</text>
+  <text x="112.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Ports</text>
+  <text x="112.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">imem / dmem [Active]</text>
   <rect x="53.0" y="216.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="112.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
-  <text x="112.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS / MEPC / MCAUSE</text>
+  <text x="112.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
+  <text x="112.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS/MEPC [Active]</text>
   <rect x="53.0" y="242.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="112.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 / 64-TLB</text>
-  <text x="112.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">3-Level Page Table Walk</text>
+  <text x="112.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I/D 32KB Caches</text>
+  <text x="112.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="53.0" y="268.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="112.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-M Initiators</text>
-  <text x="112.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual 64-bit Master Ports</text>
+  <text x="112.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 &amp; FPU</text>
+  <text x="112.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <polyline points="80.0,326.0 80.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="76.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M0</text>
   <polyline points="145.0,326.0 145.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -57,20 +57,20 @@
   <text x="262.5" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M1: Fetch | M5: Data</text>
   <text x="262.5" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PLIC[2,3] / RTC[1]</text>
   <rect x="203.0" y="164.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="262.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline</text>
-  <text x="262.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB</text>
+  <text x="262.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline Spine</text>
+  <text x="262.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB [Active]</text>
   <rect x="203.0" y="190.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="262.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I: 32KB | L1D: 32KB</text>
-  <text x="262.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI4 Fetch/Load-Store</text>
+  <text x="262.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Ports</text>
+  <text x="262.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">imem / dmem [Active]</text>
   <rect x="203.0" y="216.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="262.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
-  <text x="262.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS / MEPC / MCAUSE</text>
+  <text x="262.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
+  <text x="262.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS/MEPC [Active]</text>
   <rect x="203.0" y="242.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="262.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 / 64-TLB</text>
-  <text x="262.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">3-Level Page Table Walk</text>
+  <text x="262.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I/D 32KB Caches</text>
+  <text x="262.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="203.0" y="268.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="262.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-M Initiators</text>
-  <text x="262.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual 64-bit Master Ports</text>
+  <text x="262.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 &amp; FPU</text>
+  <text x="262.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <polyline points="230.0,326.0 230.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="226.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M1</text>
   <polyline points="295.0,326.0 295.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -83,20 +83,20 @@
   <text x="412.5" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M2: Fetch | M6: Data</text>
   <text x="412.5" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PLIC[4,5] / RTC[2]</text>
   <rect x="353.0" y="164.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="412.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline</text>
-  <text x="412.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB</text>
+  <text x="412.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline Spine</text>
+  <text x="412.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB [Active]</text>
   <rect x="353.0" y="190.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="412.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I: 32KB | L1D: 32KB</text>
-  <text x="412.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI4 Fetch/Load-Store</text>
+  <text x="412.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Ports</text>
+  <text x="412.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">imem / dmem [Active]</text>
   <rect x="353.0" y="216.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="412.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
-  <text x="412.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS / MEPC / MCAUSE</text>
+  <text x="412.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
+  <text x="412.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS/MEPC [Active]</text>
   <rect x="353.0" y="242.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="412.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 / 64-TLB</text>
-  <text x="412.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">3-Level Page Table Walk</text>
+  <text x="412.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I/D 32KB Caches</text>
+  <text x="412.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="353.0" y="268.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="412.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-M Initiators</text>
-  <text x="412.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual 64-bit Master Ports</text>
+  <text x="412.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 &amp; FPU</text>
+  <text x="412.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <polyline points="380.0,326.0 380.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="376.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M2</text>
   <polyline points="445.0,326.0 445.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -109,20 +109,20 @@
   <text x="562.5" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M3: Fetch | M7: Data</text>
   <text x="562.5" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PLIC[6,7] / RTC[3]</text>
   <rect x="503.0" y="164.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="562.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline</text>
-  <text x="562.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB</text>
+  <text x="562.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline Spine</text>
+  <text x="562.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB [Active]</text>
   <rect x="503.0" y="190.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="562.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I: 32KB | L1D: 32KB</text>
-  <text x="562.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI4 Fetch/Load-Store</text>
+  <text x="562.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Ports</text>
+  <text x="562.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">imem / dmem [Active]</text>
   <rect x="503.0" y="216.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="562.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
-  <text x="562.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS / MEPC / MCAUSE</text>
+  <text x="562.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
+  <text x="562.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS/MEPC [Active]</text>
   <rect x="503.0" y="242.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="562.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 / 64-TLB</text>
-  <text x="562.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">3-Level Page Table Walk</text>
+  <text x="562.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I/D 32KB Caches</text>
+  <text x="562.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="503.0" y="268.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="562.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-M Initiators</text>
-  <text x="562.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual 64-bit Master Ports</text>
+  <text x="562.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 &amp; FPU</text>
+  <text x="562.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <polyline points="530.0,326.0 530.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="526.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M3</text>
   <polyline points="595.0,326.0 595.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
@@ -135,27 +135,27 @@
   <text x="712.5" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M8: Fetch | M9: Data</text>
   <text x="712.5" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PLIC[8,9] / RTC[4]</text>
   <rect x="653.0" y="164.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="712.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline</text>
-  <text x="712.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB</text>
+  <text x="712.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5-Stage Pipeline Spine</text>
+  <text x="712.5" y="181.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">IF-ID-EX-MEM-WB [Active]</text>
   <rect x="653.0" y="190.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="712.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I: 32KB | L1D: 32KB</text>
-  <text x="712.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI4 Fetch/Load-Store</text>
+  <text x="712.5" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Ports</text>
+  <text x="712.5" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">imem / dmem [Active]</text>
   <rect x="653.0" y="216.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="712.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
-  <text x="712.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS / MEPC / MCAUSE</text>
+  <text x="712.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Privilege &amp; CSR Unit</text>
+  <text x="712.5" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MSTATUS/MEPC [Active]</text>
   <rect x="653.0" y="242.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="712.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 / 64-TLB</text>
-  <text x="712.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">3-Level Page Table Walk</text>
+  <text x="712.5" y="247.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1I/D 32KB Caches</text>
+  <text x="712.5" y="259.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="653.0" y="268.0" width="119.0" height="22.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="712.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-M Initiators</text>
-  <text x="712.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dual 64-bit Master Ports</text>
+  <text x="712.5" y="273.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MMU Sv39 &amp; FPU</text>
+  <text x="712.5" y="285.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <polyline points="680.0,326.0 680.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="676.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M8</text>
   <polyline points="745.0,326.0 745.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="749.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M9</text>
   <rect x="45.0" y="355.0" width="740.0" height="36.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="415.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Shared L2 Cache Subsystem (512KB, 4-Way Set-Associative, MESI Snooping Protocol)</text>
-  <text x="415.0" y="379.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Aggregates Core Master Traffic (M0..M9) | Connects to AXI4 Crossbar Slave Port S0</text>
+  <text x="415.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Primary Switched Central Resource: 15M x 9S AXI4 Crossbar Fabric (64-Bit Data, 40-Bit Address)</text>
+  <text x="415.0" y="379.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Directly Aggregates Core Master Traffic (M0..M9) | Routes to DDR4 Controller (S0) &amp; BootROM (S2)</text>
   <rect x="45.0" y="80.0" width="740.0" height="18.0" fill="#f8fafc" stroke="#000000" stroke-width="1.6" />
   <rect x="47.0" y="82.0" width="736.0" height="14.0" fill="none" stroke="#000000" stroke-width="0.8" />
   <text x="415.0" y="89.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PLIC External Interrupt Bus (10 Contexts: M/S Mode) &amp; RTC Timer IRQ Bus (5 Harts)</text>
@@ -165,6 +165,6 @@
   <polyline points="562.5,98.0 562.5,106.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <polyline points="712.5,98.0 712.5,106.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Hart 0 is the primary bootloader master releasing secondary cores (Harts 1..4) from WFI sleep via inter-processor interrupts.</text>
-  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Each core instantiates independent 32KB L1 instruction and 32KB L1 data caches with non-blocking write buffers.</text>
-  <text x="35.0" y="495.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Total cluster bandwidth into AXI4 fabric exceeds 19.2 GB/s at 100 MHz clock frequency under parallel cache line fills.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Core masters M0..M9 directly drive AXI4 crossbar. L1 caches, L2 cache, MMU, and FPU exist as verified standalone IP.</text>
+  <text x="35.0" y="495.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Total cluster bandwidth into AXI4 fabric exceeds 19.2 GB/s at 100 MHz clock frequency under direct crossbar routing.</text>
 </svg>

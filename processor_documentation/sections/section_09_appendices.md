@@ -276,9 +276,9 @@ Every individual module and submodule in the repository has been analyzed, simul
 
 ---
 
-## 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
+## 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)
 
-This Technical Reference Manual integrates 40 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
+This Technical Reference Manual integrates 39 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
 
 | Fig # | Schematic Title & Microarchitectural Scope | Primary Chapter | CAD Vector File | Evidence & Provenance |
 | :---: | :--- | :---: | :--- | :---: |
@@ -287,17 +287,17 @@ This Technical Reference Manual integrates 40 publication-grade Texas Instrument
 | **2-2** | Multi-Core Cluster Interconnect, Interrupt Distribution & Cache | Chapter 3 | `figures/fig_02_02_core_cluster.svg` | `[RTL-confirmed]` |
 | **2-3** | Monolithic SoC RTL Structural Module Instantiation Tree | Chapter 3 | `figures/fig_02_03_rtl_hierarchy.svg` | `[RTL-confirmed]` |
 | **2-4** | Reset Trees, Clock Domains & Secure Boot Release Gating | Chapter 3 | `figures/fig_02_04_reset_domains.svg` | `[RTL-confirmed]` |
-| **3-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
-| **3-2** | Instruction Fetch Pipeline, PC Redirection & AXI4-AR Interface | Chapter 4 | `figures/fig_03_02_fetch_pipeline.svg` | `[RTL-confirmed]` |
-| **3-3** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
-| **3-4** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
-| **3-5** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
-| **3-6** | 3-Level Bypass Multiplexing, Load-Use Stall & Flush Network | Chapter 5 | `figures/fig_03_06_forwarding_hazard.svg` | `[RTL-confirmed]` |
 | **4-0** | SMVDU TITAN-X CPU Core Functional Block Diagram | Chapter 4 | `figures/fig_03_07_cpu_functional_block.svg`| `[RTL-confirmed]` |
+| **4-1** | Instruction Fetch Pipeline, PC Redirection & AXI4-AR Interface | Chapter 4 | `figures/fig_03_02_fetch_pipeline.svg` | `[RTL-confirmed]` |
+| **4-2** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
 | **4-2b**| Instruction Flow & Subsystem Routing Decision Tree | Chapter 4 | `figures/fig_03_08_instruction_flow.svg` | `[RTL-confirmed]` |
+| **4-3** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
 | **4-4** | Load/Store Unit Execution State Machine & AXI4 Handshake | Chapter 4 | `figures/fig_03_09_load_store_fsm.svg` | `[RTL-confirmed]` |
+| **5-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
 | **5-1b**| Clock-Accurate 5-Stage Pipeline Timing Waveform Trace | Chapter 5 | `figures/fig_03_10_pipeline_timing.svg` | `[RTL-derived]` |
+| **5-2** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
 | **5-2b**| 64-Cycle Bit-Serial Restoring Divider State Machine & Flow | Chapter 5 | `figures/fig_03_11_divider_fsm.svg` | `[RTL-confirmed]` |
+| **5-3** | 3-Level Bypass Multiplexing, Load-Use Stall & Flush Network | Chapter 5 | `figures/fig_03_06_forwarding_hazard.svg` | `[RTL-confirmed]` |
 | **5-5** | Multi-Hart Concurrent Instruction Timeline & Workloads | Chapter 5 | `figures/fig_03_12_instruction_timeline.svg`| `[Simulation-derived]`|
 | **6-1** | Crossbar Matrix Architecture, 5-Channel Routing & Arbiters | Chapter 6 | `figures/fig_05_01_axi4_crossbar.svg` | `[RTL-confirmed]` |
 | **6-1b**| AXI4 5-Channel Interleaved Read/Write Burst Timing Trace | Chapter 6 | `figures/fig_05_04_axi_handshake_timing.svg`| `[RTL-derived]` |

@@ -203,20 +203,20 @@
   <text x="362.2" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L2 Snoop</text>
   <rect x="400.0" y="115.0" width="220.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="510.0" y="124.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Shared L2 Cache Subsystem</text>
-  <text x="510.0" y="136.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">512KB, 4-Way Set-Assoc, MESI Coherent</text>
+  <text x="510.0" y="136.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">512KB Standalone IP [Bypassed in Top]</text>
   <rect x="630.0" y="115.0" width="155.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="707.5" y="124.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Security Enclave</text>
   <text x="707.5" y="136.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AES-256 / DRBG / TRNG / ROM</text>
   <rect x="400.0" y="150.0" width="185.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="492.5" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 Instruction Cache (32KB)</text>
-  <text x="492.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Direct-Mapped / Bandwidth Mgmt</text>
+  <text x="492.5" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 I/D Caches (32KB)</text>
+  <text x="492.5" y="169.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="400.0" y="182.0" width="185.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="492.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 Data Cache (32KB)</text>
-  <text x="492.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2-Way Set-Assoc / Write-Back</text>
+  <text x="492.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Sv39 MMU &amp; FPU</text>
+  <text x="492.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP Library]</text>
   <rect x="595.0" y="150.0" width="190.0" height="58.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="690.0" y="167.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PLIC &amp; Interrupt Gateway</text>
   <text x="690.0" y="179.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">186 Sources | 10 Execution Contexts</text>
-  <text x="690.0" y="191.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">CLINT Timer &amp; Software IRQ</text>
+  <text x="690.0" y="191.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RTC 5-Hart Timer &amp; CLINT IP</text>
   <rect x="400.0" y="218.0" width="385.0" height="262.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="410.0" y="232.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">64-Bit RISC-V Core Execution Complex (`rv_core_top`)</text>
   <rect x="415.0" y="242.0" width="165.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -270,5 +270,5 @@
   <text x="35.0" y="612.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. AXI4 Crossbar implements non-blocking 5-channel matrix (AW, W, B, AR, R) routing 15 masters to 9 slaves with DECERR decoding.</text>
   <text x="35.0" y="625.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Hart 0 boots immediately from 0x1000_0000 BootROM; Harts 1..4 are hardware parked in low-power WFI state awaiting software IPI.</text>
   <text x="35.0" y="637.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">D. APB Bridge decouples low-speed industrial peripherals (UART, CAN, RTC, GPIO) onto a synchronous 50 MHz APB domain.</text>
-  <text x="35.0" y="650.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">E. Reset tree ensures asynchronous assertion and clean glitch-free synchronous deassertion across all clock domains.</text>
+  <text x="35.0" y="650.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">E. L2 cache module is validated standalone; monolithic top couples cores directly to crossbar and DDR4 controller.</text>
 </svg>

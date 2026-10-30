@@ -201,8 +201,8 @@ This technical handbook is designed to support readers across multiple engineeri
         </tr>
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
-            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter, Multi-Core Coherence Directory (Slave Port S1)</td>
-            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter (Synthesizable leaf IP; bypassed in monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
+            <td><span class="tag tag-standalone">[Standalone IP]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>
         <tr>

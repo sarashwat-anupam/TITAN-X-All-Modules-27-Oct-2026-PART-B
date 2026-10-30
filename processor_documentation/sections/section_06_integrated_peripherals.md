@@ -107,7 +107,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the end-to-end video pipeline from camera sensor ingestion, through the Bayer ISP image enhancement pipeline, to HDMI display serialization.</div>
-  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2 Video Pipeline Architecture" />
+  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 8-1 Video Pipeline Architecture" />
   <div class="cad-caption"><strong>Figure 8-1.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>MIPI D-PHY RX:</strong> Receives differential clock and data lanes, outputting raw Bayer pixel bytes.
@@ -133,7 +133,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the cryptographic security enclave architecture, hardware cipher engines, random entropy sources, and secure key ladder.</div>
-  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1 Security Enclave Architecture" />
+  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 8-2 Security Enclave Architecture" />
   <div class="cad-caption"><strong>Figure 8-2.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Symmetric Cipher Core:</strong> Hardware AES engine supporting 128, 192, and 256-bit key lengths.

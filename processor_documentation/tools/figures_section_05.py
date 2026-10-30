@@ -10,12 +10,12 @@ import os
 from cad_engine import CadCanvas
 
 def gen_fig_05_01(out_dir):
-    c = CadCanvas(860, 560, title="Figure 5-1: 15-Master x 9-Slave AXI4 Crossbar Architecture")
+    c = CadCanvas(860, 560, title="Figure 6-1: 15-Master x 9-Slave AXI4 Crossbar Architecture")
 
     c.text(25, 22, "SMVDU TITAN-X Interconnect Fabric", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "15x9 Non-Blocking AXI4 Crossbar (`interconnect/axi4_crossbar.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-1. Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology", 
+    c.text(25, 44, "Figure 6-1. Crossbar Matrix Architecture, 5-Channel Routing Matrix, and Slave Arbitration Topology", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Outer Boundary with ample clearance
@@ -86,12 +86,12 @@ def gen_fig_05_01(out_dir):
     return out_path
 
 def gen_fig_05_02(out_dir):
-    c = CadCanvas(840, 510, title="Figure 5-2: DDR4 Memory Controller & Command Scheduler Subsystem")
+    c = CadCanvas(840, 510, title="Figure 6-3: DDR4 Memory Controller & Command Scheduler Subsystem")
 
     c.text(25, 22, "SMVDU TITAN-X Memory Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "DDR4 Subsystem Architecture (`memory/ddr4/ddr_ctrl_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-2. 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface", 
+    c.text(25, 44, "Figure 6-3. 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with 35px clearance below title
@@ -137,16 +137,16 @@ def gen_fig_05_02(out_dir):
     return out_path
 
 def gen_fig_05_03(out_dir):
-    c = CadCanvas(840, 500, title="Figure 5-3: 512KB 4-Way Shared L2 Cache Subsystem")
+    c = CadCanvas(840, 500, title="Figure 6-2: 512KB 4-Way Shared L2 Cache Subsystem [Standalone Modular IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Cache Hierarchy", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache/l2_cache.v`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache/l2_cache.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-3. 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers", 
+    c.text(25, 44, "Figure 6-2. 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers [Standalone IP]", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 790, 385, label="512KB Shared L2 Cache Subsystem (`l2_cache.v`, `l2_cache_top.v`)")
+    c.draw_subsystem_boundary(25, 55, 790, 385, label="512KB Shared L2 Cache Subsystem (`l2_cache.v`, `l2_cache_top.v`) [Standalone Modular IP]")
 
     # Core Cluster Request Ingest Station (Left edge terminal block)
     c.draw_terminal_block(35, 95, 140, 115, "Core Ingest Station", 
@@ -182,7 +182,8 @@ def gen_fig_05_03(out_dir):
 
     notes = [
         ("A", "L2 cache hit latency is 4 cycles for read operations; misses incur an additional 14-cycle DDR4 burst access penalty."),
-        ("B", "Inclusive directory ensures all lines resident in L1 instruction or data caches are tracked in L2 for hardware snooping.")
+        ("B", "Inclusive directory ensures all lines resident in L1 instruction or data caches are tracked in L2 for hardware snooping."),
+        ("C", "In monolithic top-level integration (`titan_x_top.v`), cores connect directly to DDR4; L2 cache is instantiated with clk/rst only and bypassed.")
     ]
     c.draw_footnotes(35, 450, notes)
 

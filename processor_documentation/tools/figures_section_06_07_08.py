@@ -12,12 +12,12 @@ import os
 from cad_engine import CadCanvas
 
 def gen_fig_06_01(out_dir):
-    c = CadCanvas(840, 510, title="Figure 6-1: Cryptographic Security Enclave")
+    c = CadCanvas(840, 510, title="Figure 8-2: Hardware Cryptographic Security Enclave")
 
     c.text(25, 22, "SMVDU TITAN-X Security Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(815, 22, "Hardware Cryptographic Enclave (`peripherals/crypto/`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-1. Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder", 
+    c.text(25, 44, "Figure 8-2. Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
@@ -66,12 +66,12 @@ def gen_fig_06_01(out_dir):
     return out_path
 
 def gen_fig_06_02(out_dir):
-    c = CadCanvas(860, 520, title="Figure 6-2: Video Processing & Display Pipeline")
+    c = CadCanvas(860, 520, title="Figure 8-1: Video Processing & Display Pipeline")
 
     c.text(25, 22, "SMVDU TITAN-X Vision & Display Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "ISP & HDMI 1.4 Pipeline (`video/`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-2. MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), and HDMI 1.4 Serializer Architecture", 
+    c.text(25, 44, "Figure 8-1. MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), and HDMI 1.4 Serializer Architecture", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Outer Boundary with ample clearance
@@ -131,16 +131,16 @@ def gen_fig_06_02(out_dir):
     return out_path
 
 def gen_fig_07_01(out_dir):
-    c = CadCanvas(860, 520, title="Figure 7-1: Sv39 Virtual Memory MMU / TLB / Page Table Walker Architecture")
+    c = CadCanvas(860, 520, title="Figure 6-4: Sv39 Virtual Memory MMU / TLB / Page Table Walker Architecture [Standalone Modular IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Virtual Memory Architecture", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "Sv39 MMU (`backend/rv_mmu/`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "Sv39 MMU (`backend/rv_mmu/`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 7-1. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification", 
+    c.text(25, 44, "Figure 6-4. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification [Standalone IP]", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`)")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`) [Standalone Modular IP]")
 
     # Virtual Address Format on top
     c.draw_subsystem_boundary(35, 75, 790, 56, label="39-Bit Virtual Address (VA) Format")
@@ -176,7 +176,8 @@ def gen_fig_07_01(out_dir):
 
     notes = [
         ("A", "Supports 4KB base pages, 2MB megapages (Level 1 leaf), and 1GB gigapages (Level 2 leaf)."),
-        ("B", "Hardware automatically updates Accessed (A) and Dirty (D) bits in memory-resident PTEs without software trap.")
+        ("B", "Hardware automatically updates Accessed (A) and Dirty (D) bits in memory-resident PTEs without software trap."),
+        ("C", "In monolithic top-level integration (`rv_core_top.v`), cores operate in direct physical address mode; MMU is verified as standalone IP.")
     ]
     c.draw_footnotes(35, 475, notes)
 
@@ -185,12 +186,12 @@ def gen_fig_07_01(out_dir):
     return out_path
 
 def gen_fig_08_01(out_dir):
-    c = CadCanvas(860, 520, title="Figure 8-1: 8-Phase Industrial Design Verification Workflow")
+    c = CadCanvas(860, 520, title="Figure 9-1: 8-Phase Industrial Design Verification Workflow")
 
     c.text(25, 22, "SMVDU TITAN-X Verification & Quality Assurance", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "8-Phase Industrial DV Flow", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 8-1. Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off", 
+    c.text(25, 44, "Figure 9-1. Eight-Phase Industrial Design Verification Lifecycle, Formal BMC, and Coverage Sign-Off", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
@@ -243,12 +244,12 @@ def gen_fig_08_01(out_dir):
     return out_path
 
 def gen_fig_08_02(out_dir):
-    c = CadCanvas(860, 520, title="Figure 8-2: Multi-Core Boot Contention & Timing Waveform")
+    c = CadCanvas(860, 520, title="Figure 9-2: Cycle-Accurate Multi-Core Boot Benchmark Timeline")
 
     c.text(25, 22, "SMVDU TITAN-X Simulation & Timing Benchmarks", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Multi-Core Boot Contention Analysis", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 8-2. Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization", 
+    c.text(25, 44, "Figure 9-2. Cycle-Accurate Boot Timeline, Interconnect Arbitration, and DDR4 Memory Channel Utilization", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
@@ -319,7 +320,7 @@ def gen_fig_08_02(out_dir):
     ]
     c.draw_footnotes(35, 475, notes)
 
-    out_path = os.path.join(out_dir, "fig_08_02_boot_waveform.svg")
+    out_path = os.path.join(out_dir, "fig_08_02_boot_benchmark.svg")
     c.save(out_path)
     return out_path
 

@@ -32,7 +32,7 @@
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the Program Counter (PC) generation datapath, branch redirection priority multiplexer, and the cycle-by-cycle AXI4 read address (AR) channel handshake protocol.</div>
-  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 3-2 Instruction Fetch Pipeline" />
+  <img src="figures/fig_03_02_fetch_pipeline.svg" alt="Figure 4-1 Instruction Fetch Pipeline" />
   <div class="cad-caption"><strong>Figure 4-1.</strong> Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>PC Redirection Multiplexer:</strong> High-priority branch/trap redirection targets override the sequential PC+4 adder.
@@ -79,7 +79,7 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2\text{b}00\} \quad (\text{Eq. 4.2})$
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the parallel extraction of register addresses, immediate constants across all six RISC-V instruction formats, and control signal generation.</div>
-  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 3-3 Instruction Decode and Register File" />
+  <img src="figures/fig_03_03_decode_regfile.svg" alt="Figure 4-2 Instruction Decode and Register File" />
   <div class="cad-caption"><strong>Figure 4-2.</strong> Instruction Decode, Dual-Bank Integer Register File, and Immediate Extraction Architecture</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Bitfield Splitting:</strong> Shows how the 32-bit instruction word is unpacked into register specifiers and opcode fields.
@@ -142,7 +142,7 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2\text{b}00\} \quad (\text{Eq. 4.2})$
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 64-bit ALU datapath, operand selection multiplexers, sub-execution units, and branch comparison logic.</div>
-  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 3-4 64-Bit Integer ALU Datapath" />
+  <img src="figures/fig_03_04_alu_datapath.svg" alt="Figure 4-3 64-Bit Integer ALU Datapath" />
   <div class="cad-caption"><strong>Figure 4-3.</strong> 64-Bit Integer ALU Datapath, Trapezoidal Operand Selectors, and Sub-Execution Units (Ref: TI TMS320C6454 Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Operand Selectors:</strong> Multiplexers choose between register operands, immediate values, Program Counter, and forwarded bypass data.
@@ -292,7 +292,7 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the five synchronous pipeline stages, inter-stage latch boundaries (IF/ID, ID/EX, EX/MEM, MEM/WB), and the bypass data feedback paths.</div>
-  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 3-1 Five-Stage Pipeline Organization" />
+  <img src="figures/fig_03_01_pipeline_5stage.svg" alt="Figure 5-1 Five-Stage Pipeline Organization" />
   <div class="cad-caption"><strong>Figure 5-1.</strong> Five-Stage Pipeline Organization with Synchronous Inter-Stage Registers and Bypass Paths (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Synchronous Stage Latches:</strong> Gray vertical rectangular blocks represent clocked registers isolating each stage.
@@ -349,7 +349,7 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Compare the high-throughput 3-cycle pipelined Radix-4 Booth multiplication datapath against the area-efficient 64-cycle bit-serial restoring divider.</div>
-  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 3-5 Radix-4 Multiplier and Restoring Divider" />
+  <img src="figures/fig_03_05_mult_div_datapath.svg" alt="Figure 5-2 Radix-4 Multiplier and Restoring Divider" />
   <div class="cad-caption"><strong>Figure 5-2.</strong> Radix-4 Booth Multiplier Tree and 64-Cycle Restoring Divider Architecture</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Top Datapath:</strong> 64-bit Booth encoder, 32 partial-product generation tree, and 3-stage pipeline registers yielding low-order (`MUL`) or high-order (`MULH/SU/U`) 64-bit words.
@@ -409,7 +409,7 @@ RISC-V defines specific non-trapping results for exceptional arithmetic conditio
 
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the three forwarding multiplexer stages (EX, MEM, WB), identify load-use hazard stall bubble injection, and observe pipeline flush generation.</div>
-  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 3-6 Forwarding and Hazard Interlocks" />
+  <img src="figures/fig_03_06_forwarding_hazard.svg" alt="Figure 5-3 Forwarding and Hazard Interlocks" />
   <div class="cad-caption"><strong>Figure 5-3.</strong> Three-Level Bypass Multiplexing Topology, Load-Use Stall, and Flush Arbitration (TI TMS320C6454 Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Distance 1 (EX-to-EX):</strong> Bypasses ALU results computed in the immediately preceding cycle.
