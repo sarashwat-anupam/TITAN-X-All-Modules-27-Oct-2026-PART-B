@@ -9,11 +9,15 @@ import os
 import sys
 import glob
 import re
+import base64
+import hashlib
+import shutil
+import subprocess
 import lxml.html
 import docx
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.enum.section import WD_SECTION, WD_ORIENT
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml import parse_xml, OxmlElement
@@ -81,162 +85,299 @@ def set_cell_shading(cell, color_hex):
     shd = parse_xml(f'<w:shd {nsdecls("w")} w:fill="{color_hex}"/>')
     tcPr.append(shd)
 
+def ensure_header_banners():
+    """Ensure high-resolution header banner PNGs are generated for portrait and landscape."""
+    p_out = os.path.join(ASSETS_DIR, "header_banner_portrait.png")
+    l_out = os.path.join(ASSETS_DIR, "header_banner_landscape.png")
+    if os.path.exists(p_out) and os.path.exists(l_out):
+        return
+
+    emblem_path = os.path.join(ASSETS_DIR, "smvdu_emblem.png")
+    badge_path = os.path.join(ASSETS_DIR, "titan_x_ic_badge.png")
+
+    with open(emblem_path, "rb") as ef:
+        emblem_b64 = base64.b64encode(ef.read()).decode()
+    with open(badge_path, "rb") as bf:
+        badge_b64 = base64.b64encode(bf.read()).decode()
+
+    def create_header_html(width_px):
+        return f'''<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+* {{ margin: 0; padding: 0; box-sizing: border-box; }}
+body {{
+    width: {width_px}px;
+    height: 180px;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}}
+.header-row {{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 168px;
+    padding: 0 4px;
+}}
+.left-block {{
+    display: flex;
+    align-items: center;
+}}
+.left-block img {{
+    height: 132px;
+    width: auto;
+    object-fit: contain;
+    margin-right: 28px;
+}}
+.sep-bar {{
+    width: 6px;
+    height: 120px;
+    background-color: #fd720d;
+    margin-right: 28px;
+    border-radius: 3px;
+}}
+.title-block {{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}}
+.title-main {{
+    font-size: 38px;
+    font-weight: 800;
+    color: #04562e;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+}}
+.title-sub {{
+    font-size: 24px;
+    font-weight: 600;
+    color: #04562e;
+    line-height: 1.25;
+}}
+.title-desc {{
+    font-size: 24px;
+    font-weight: 500;
+    color: #04562e;
+    line-height: 1.25;
+}}
+.center-block {{
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 36px;
+}}
+.team-block {{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}}
+.dept-title {{
+    font-size: 22px;
+    font-weight: 700;
+    color: #04562e;
+    line-height: 1.25;
+}}
+.univ-title {{
+    font-size: 20px;
+    font-weight: 600;
+    color: #04562e;
+    line-height: 1.25;
+}}
+.team-sep {{
+    height: 4.5px;
+    background-color: #fd720d;
+    margin: 6px 0;
+    width: 100%;
+    border-radius: 2px;
+}}
+.team-text {{
+    font-size: 19.5px;
+    color: #04562e;
+    line-height: 1.25;
+}}
+.badge-block {{
+    display: flex;
+    align-items: center;
+}}
+.badge-block img {{
+    height: 138px;
+    width: auto;
+    object-fit: contain;
+}}
+.accent-bar {{
+    display: flex;
+    height: 11px;
+    width: 100%;
+}}
+.bar-orange {{
+    width: 14%;
+    background-color: #fd720d;
+}}
+.bar-grad {{
+    width: 22px;
+    background: linear-gradient(135deg, #fd720d 50%, #04562e 50%);
+}}
+.bar-green {{
+    flex: 1;
+    background-color: #04562e;
+}}
+</style>
+</head>
+<body>
+  <div class="header-row">
+    <div class="left-block">
+      <img src="data:image/png;base64,{emblem_b64}" />
+      <div class="sep-bar"></div>
+      <div class="title-block">
+        <div class="title-main">SMVDU TITAN X</div>
+        <div class="title-sub">5-Core &bull; 64-bit Microprocessor</div>
+        <div class="title-desc">Technical Handbook</div>
+      </div>
+    </div>
+    <div class="center-block">
+      <div class="sep-bar"></div>
+      <div class="team-block">
+        <div class="dept-title">School of Electronics & Communication</div>
+        <div class="univ-title">Shri Mata Vaishno Devi University, Katra</div>
+        <div class="team-sep"></div>
+        <div class="team-text"><strong>Team:</strong> Anupam Sarashwat (23BEC014) |</div>
+        <div class="team-text">Harsh Mishra (23BEC027) | Om Kumar (23BEC038)</div>
+      </div>
+    </div>
+    <div class="badge-block">
+      <img src="data:image/png;base64,{badge_b64}" />
+    </div>
+  </div>
+  <div class="accent-bar">
+    <div class="bar-orange"></div>
+    <div class="bar-grad"></div>
+    <div class="bar-green"></div>
+  </div>
+</body>
+</html>'''
+
+    if not os.path.exists(p_out):
+        p_html = os.path.join(ASSETS_DIR, 'header_portrait.html')
+        with open(p_html, 'w', encoding='utf-8') as f:
+            f.write(create_header_html(2121))
+        subprocess.run(['/usr/bin/google-chrome', '--headless=new', f'--screenshot={p_out}', '--window-size=2121,180', '--default-background-color=00000000', p_html], check=True)
+        if os.path.exists(p_html):
+            os.remove(p_html)
+
+    if not os.path.exists(l_out):
+        l_html = os.path.join(ASSETS_DIR, 'header_landscape.html')
+        with open(l_html, 'w', encoding='utf-8') as f:
+            f.write(create_header_html(3207))
+        subprocess.run(['/usr/bin/google-chrome', '--headless=new', f'--screenshot={l_out}', '--window-size=3207,180', '--default-background-color=00000000', l_html], check=True)
+        if os.path.exists(l_html):
+            os.remove(l_html)
+
 def setup_header_footer(section, is_landscape=False):
-    """Build the official institutional header and footer with dynamic pagination."""
+    """Build the official institutional header and footer seamlessly without disjointed boxes or tables."""
     width_in = Inches(10.69) if is_landscape else Inches(7.07)
     
     # ---------------- HEADER ----------------
     header = section.header
     header.is_linked_to_previous = False
     
-    # Clear default paragraph
-    for p in header.paragraphs:
-        p.text = ""
-        p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
-    
-    # 3-Column Header Table
-    tbl = header.add_table(1, 3, width_in)
-    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    tbl.autofit = False
-    
-    tblPr = tbl._tbl.tblPr
-    tblBorders = parse_xml(f'''
-        <w:tblBorders {nsdecls("w")}>
-            <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
-        </w:tblBorders>
-    ''')
-    tblPr.append(tblBorders)
-    
-    if is_landscape:
-        tbl.columns[0].width = Inches(4.5)
-        tbl.columns[1].width = Inches(5.1)
-        tbl.columns[2].width = Inches(1.09)
+    # Use existing first paragraph or create
+    if len(header.paragraphs) > 0:
+        p_hdr = header.paragraphs[0]
     else:
-        tbl.columns[0].width = Inches(3.3)
-        tbl.columns[1].width = Inches(2.9)
-        tbl.columns[2].width = Inches(0.87)
-        
-    emblem_png = os.path.join(ASSETS_DIR, "smvdu_emblem.png")
-    badge_png = os.path.join(ASSETS_DIR, "titan_x_ic_badge.png")
-    header_bar_png = os.path.join(ASSETS_DIR, "accent_bar_header.png")
-    footer_bar_png = os.path.join(ASSETS_DIR, "accent_bar_footer.png")
+        p_hdr = header.add_paragraph()
+    p_hdr.text = ""
+    p_hdr.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_hdr.paragraph_format.space_before = Pt(0)
+    p_hdr.paragraph_format.space_after = Pt(0)
+    p_hdr.paragraph_format.line_spacing = 1.0
     
-    # Cell 0: Emblem & Titles
-    c0 = tbl.cell(0, 0)
-    p0 = c0.paragraphs[0]
-    p0.paragraph_format.space_before = Pt(0)
-    p0.paragraph_format.space_after = Pt(0)
-    p0.paragraph_format.line_spacing = 1.05
-    if os.path.exists(emblem_png):
-        r_img = p0.add_run()
-        r_img.add_picture(emblem_png, height=Inches(0.40))
-        r_sep = p0.add_run("   |   ")
-        r_sep.font.color.rgb = COLOR_SAFFRON
-        r_sep.bold = True
-    r_t1 = p0.add_run("SMVDU TITAN X\n")
-    r_t1.bold = True
-    r_t1.font.size = Pt(10.5)
-    r_t1.font.color.rgb = COLOR_GREEN
-    r_t2 = p0.add_run("      5-Core • 64-bit Microprocessor\n")
-    r_t2.font.size = Pt(7.2)
-    r_t2.font.color.rgb = COLOR_GREEN
-    r_t3 = p0.add_run("      Technical Handbook")
-    r_t3.font.size = Pt(7.2)
-    r_t3.font.color.rgb = COLOR_GREEN
-
-    # Cell 1: University & Team
-    c1 = tbl.cell(0, 1)
-    p1 = c1.paragraphs[0]
-    p1.paragraph_format.space_before = Pt(0)
-    p1.paragraph_format.space_after = Pt(0)
-    p1.paragraph_format.line_spacing = 1.05
-    r_u1 = p1.add_run("School of Electronics & Communication\n")
-    r_u1.bold = True
-    r_u1.font.size = Pt(7.2)
-    r_u1.font.color.rgb = COLOR_GREEN
-    r_u2 = p1.add_run("Shri Mata Vaishno Devi University, Katra\n")
-    r_u2.font.size = Pt(6.8)
-    r_u2.font.color.rgb = COLOR_GREEN
-    r_team = p1.add_run("Team: Anupam Sarashwat | Harsh Mishra | Om Kumar")
-    r_team.font.size = Pt(6.2)
-    r_team.font.color.rgb = COLOR_GREEN
-
-    # Cell 2: Badge
-    c2 = tbl.cell(0, 2)
-    p2 = c2.paragraphs[0]
-    p2.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p2.paragraph_format.space_before = Pt(0)
-    p2.paragraph_format.space_after = Pt(0)
-    if os.path.exists(badge_png):
-        r_b = p2.add_run()
-        r_b.add_picture(badge_png, height=Inches(0.40))
+    header_banner_png = os.path.join(ASSETS_DIR, "header_banner_landscape.png" if is_landscape else "header_banner_portrait.png")
+    if os.path.exists(header_banner_png):
+        r_hdr = p_hdr.add_run()
+        r_hdr.add_picture(header_banner_png, width=width_in)
         
-    # Header Accent Divider Bar
-    p_bar = header.add_paragraph()
-    p_bar.paragraph_format.space_before = Pt(3)
-    p_bar.paragraph_format.space_after = Pt(0)
-    if os.path.exists(header_bar_png):
-        r_bar = p_bar.add_run()
-        r_bar.add_picture(header_bar_png, width=width_in, height=Pt(2.8))
+    # Remove any extra paragraphs or tables from header._element
+    for child in list(header._element):
+        if child != p_hdr._p:
+            header._element.remove(child)
 
     # ---------------- FOOTER ----------------
     footer = section.footer
     footer.is_linked_to_previous = False
-    for p in footer.paragraphs:
-        p.text = ""
-        p.paragraph_format.space_before = Pt(0)
-        p.paragraph_format.space_after = Pt(0)
-
-    # Footer Accent Divider Bar
-    p_fbar = footer.add_paragraph()
+    
+    # Paragraph 0: Edge-to-edge dual-tone accent divider line
+    if len(footer.paragraphs) > 0:
+        p_fbar = footer.paragraphs[0]
+    else:
+        p_fbar = footer.add_paragraph()
+    p_fbar.text = ""
+    p_fbar.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_fbar.paragraph_format.space_before = Pt(0)
     p_fbar.paragraph_format.space_after = Pt(3)
+    p_fbar.paragraph_format.line_spacing = 1.0
+    
+    footer_bar_png = os.path.join(ASSETS_DIR, "accent_bar_footer.png")
     if os.path.exists(footer_bar_png):
         r_fbar = p_fbar.add_run()
         r_fbar.add_picture(footer_bar_png, width=width_in, height=Pt(2.8))
 
-    # 2-Column Footer Table
-    ftbl = footer.add_table(1, 2, width_in)
-    ftbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    ftblBorders = parse_xml(f'''
-        <w:tblBorders {nsdecls("w")}>
-            <w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/>
-        </w:tblBorders>
-    ''')
-    ftbl._tbl.tblPr.append(ftblBorders)
-    
-    if is_landscape:
-        ftbl.columns[0].width = Inches(7.5)
-        ftbl.columns[1].width = Inches(3.19)
-    else:
-        ftbl.columns[0].width = Inches(4.5)
-        ftbl.columns[1].width = Inches(2.57)
+    # Paragraph 1: Unified typography with right-aligned tab and dynamic page number
+    p_txt = footer.add_paragraph()
+    p_txt.paragraph_format.space_before = Pt(0)
+    p_txt.paragraph_format.space_after = Pt(0)
+    p_txt.paragraph_format.line_spacing = 1.0
+    p_txt.paragraph_format.tab_stops.add_tab_stop(width_in, WD_TAB_ALIGNMENT.RIGHT)
 
-    fc0 = ftbl.cell(0, 0)
-    fp0 = fc0.paragraphs[0]
-    fp0.paragraph_format.space_before = Pt(0)
-    fp0.paragraph_format.space_after = Pt(0)
-    fr0 = fp0.add_run("SMVDU TITAN X  |  Technical Handbook  |")
-    fr0.font.size = Pt(7.8)
-    fr0.font.color.rgb = COLOR_GREEN
-    fr0.bold = True
+    # Left: Book title and institution branding
+    r_l1 = p_txt.add_run("SMVDU TITAN X")
+    r_l1.font.name = "Segoe UI"
+    r_l1.font.size = Pt(7.8)
+    r_l1.font.color.rgb = COLOR_GREEN
+    r_l1.bold = True
 
-    fc1 = ftbl.cell(0, 1)
-    fp1 = fc1.paragraphs[0]
-    fp1.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    fp1.paragraph_format.space_before = Pt(0)
-    fp1.paragraph_format.space_after = Pt(0)
-    fr_slash = fp1.add_run("/ ")
-    fr_slash.bold = True
-    fr_slash.font.size = Pt(9.5)
-    fr_slash.font.color.rgb = COLOR_SAFFRON
-    fr1 = fp1.add_run("Page ")
-    fr1.font.size = Pt(7.8)
-    fr1.font.color.rgb = COLOR_GREEN
-    fr1.bold = True
+    r_l2 = p_txt.add_run("  |  ")
+    r_l2.font.name = "Segoe UI"
+    r_l2.font.size = Pt(7.8)
+    r_l2.font.color.rgb = COLOR_MUTED
+
+    r_l3 = p_txt.add_run("Technical Handbook")
+    r_l3.font.name = "Segoe UI"
+    r_l3.font.size = Pt(7.8)
+    r_l3.font.color.rgb = COLOR_GREEN
+
+    r_l4 = p_txt.add_run("  |")
+    r_l4.font.name = "Segoe UI"
+    r_l4.font.size = Pt(7.8)
+    r_l4.font.color.rgb = COLOR_SAFFRON
+    r_l4.bold = True
+
+    # Tab across to right margin
+    p_txt.add_run("\t")
+
+    # Right: Saffron slash and dynamic page number
+    r_slash = p_txt.add_run("/ ")
+    r_slash.font.name = "Segoe UI"
+    r_slash.bold = True
+    r_slash.font.size = Pt(9.5)
+    r_slash.font.color.rgb = COLOR_SAFFRON
+
+    r_pg = p_txt.add_run("Page ")
+    r_pg.font.name = "Segoe UI"
+    r_pg.font.size = Pt(7.8)
+    r_pg.font.color.rgb = COLOR_GREEN
+    r_pg.bold = True
+
     fld = parse_xml(r'<w:fldSimple %s w:instr="PAGE"/>' % nsdecls('w'))
-    fr1._r.append(fld)
+    r_pg._r.append(fld)
+
+    # Remove any extra paragraphs or tables from footer._element
+    for child in list(footer._element):
+        if child != p_fbar._p and child != p_txt._p:
+            footer._element.remove(child)
 
 def add_formatted_runs(p, node, bold=False, italic=False, code=False):
     """Recursively append formatted runs from HTML elements."""
@@ -432,6 +573,7 @@ def add_table(doc, table_el, is_landscape=False):
 def build_word_document():
     print("--> Starting SMVDU TITAN-X Technical Handbook (.docx) compilation...")
     ensure_png_figures()
+    ensure_header_banners()
     
     if not os.path.exists(HTML_PATH):
         print(f"Error: Missing compiled HTML: {HTML_PATH}", file=sys.stderr)
@@ -447,10 +589,12 @@ def build_word_document():
     sec1.orientation = WD_ORIENT.PORTRAIT
     sec1.page_width = Inches(8.27)
     sec1.page_height = Inches(11.69)
-    sec1.top_margin = Inches(1.0)
-    sec1.bottom_margin = Inches(0.8)
-    sec1.left_margin = Inches(0.6)
-    sec1.right_margin = Inches(0.6)
+    sec1.top_margin = Inches(1.10)
+    sec1.bottom_margin = Inches(0.85)
+    sec1.left_margin = Inches(0.60)
+    sec1.right_margin = Inches(0.60)
+    sec1.header_distance = Inches(0.35)
+    sec1.footer_distance = Inches(0.35)
     setup_header_footer(sec1, is_landscape=False)
     
     current_landscape = False
@@ -468,10 +612,12 @@ def build_word_document():
             sec_l.orientation = WD_ORIENT.LANDSCAPE
             sec_l.page_width = Inches(11.69)
             sec_l.page_height = Inches(8.27)
-            sec_l.top_margin = Inches(0.75)
-            sec_l.bottom_margin = Inches(0.65)
-            sec_l.left_margin = Inches(0.5)
-            sec_l.right_margin = Inches(0.5)
+            sec_l.top_margin = Inches(1.05)
+            sec_l.bottom_margin = Inches(0.75)
+            sec_l.left_margin = Inches(0.50)
+            sec_l.right_margin = Inches(0.50)
+            sec_l.header_distance = Inches(0.35)
+            sec_l.footer_distance = Inches(0.35)
             setup_header_footer(sec_l, is_landscape=True)
             current_landscape = True
             
@@ -489,10 +635,12 @@ def build_word_document():
             sec_p.orientation = WD_ORIENT.PORTRAIT
             sec_p.page_width = Inches(8.27)
             sec_p.page_height = Inches(11.69)
-            sec_p.top_margin = Inches(1.0)
-            sec_p.bottom_margin = Inches(0.8)
-            sec_p.left_margin = Inches(0.6)
-            sec_p.right_margin = Inches(0.6)
+            sec_p.top_margin = Inches(1.10)
+            sec_p.bottom_margin = Inches(0.85)
+            sec_p.left_margin = Inches(0.60)
+            sec_p.right_margin = Inches(0.60)
+            sec_p.header_distance = Inches(0.35)
+            sec_p.footer_distance = Inches(0.35)
             setup_header_footer(sec_p, is_landscape=False)
             current_landscape = False
             continue
@@ -662,11 +810,23 @@ def build_word_document():
     doc.save(OUTPUT_DOCX)
     
     # Copy to Downloads directory
-    import shutil
     shutil.copyfile(OUTPUT_DOCX, DOWNLOADS_DOCX)
     file_size = os.path.getsize(DOWNLOADS_DOCX)
+    
+    # Copy to Release directory
+    release_dir = os.path.join(SCRIPT_DIR, "release")
+    if os.path.exists(release_dir):
+        release_docx = os.path.join(release_dir, "TITAN_X_Technical_Handbook.docx")
+        shutil.copyfile(OUTPUT_DOCX, release_docx)
+        print(f"--> Copied Word document to release: {release_docx}")
+
+    # Compute SHA-256
+    with open(OUTPUT_DOCX, "rb") as f:
+        docx_hash = hashlib.sha256(f.read()).hexdigest()
+
     print(f"--> Successfully delivered Word document to: {DOWNLOADS_DOCX}")
     print(f"    Size: {file_size:,} bytes ({file_size / (1024*1024):.2f} MB)")
+    print(f"    SHA-256: {docx_hash}")
     print(f"    Sections: {len(doc.sections)} (Portrait + Dedicated Landscape)")
     print(f"    Paragraphs: {len(doc.paragraphs)}")
     print(f"    Tables: {len(doc.tables)}")

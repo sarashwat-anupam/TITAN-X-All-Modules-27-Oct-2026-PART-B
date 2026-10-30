@@ -4,7 +4,7 @@
 | Deliverable File | File Size (Bytes) | SHA-256 Checksum |
 | :--- | :---: | :--- |
 | `TITAN_X_Technical_Handbook.pdf` | 7,884,034 | `ae286bb0b99991fbebcf15f205f678e255d313d661a641c568888409c7406909` |
-| `TITAN_X_Technical_Handbook.docx` | 9,970,981 | `381485b979d9e6ffa001edea07c90c9a6e63cbbb188d11a80b5828c9ab758dc8` |
+| `TITAN_X_Technical_Handbook.docx` | 10,171,244 | `71fb017c632780f0807e8782d7a0b613cc0aca473dbed8accb35f4e31da338af` |
 | `TITAN_X_Master_Architecture_Poster_A1.pdf` | 205,757 | `afe539117de31ff760096b0be7920fe2b331b7a5d88cdcef7a3ab70eaa455026` |
 | `TITAN_X_Master_Architecture_Poster_A1.png` | 3,727,638 | `96013400410b404a736573e3656738ae5ada43bd2489e25e303a20cc99d4be1b` |
 | `inventories/module_instance_inventory.json` | 18,725 | `6b772ad19aa062d725c00e2f3b7d726a4d6376934a185ac8e0a53e13d05b8e2d` |
