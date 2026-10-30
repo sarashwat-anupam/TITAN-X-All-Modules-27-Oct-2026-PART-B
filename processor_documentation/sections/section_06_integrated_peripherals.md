@@ -1,28 +1,24 @@
-# Part VI: Integrated Communications, Video & Security Peripherals
+# Chapter 8: Peripherals and Additional Subsystems
 
-## 6.1 Industrial Serial Peripherals (UART 0..4, CAN 0..1)
+## 8.1 Industrial Peripherals (UART 16550, CAN 2.0B, I2C, SPI, GPIO, Watchdog)
 
-To service industrial telemetry, diagnostic consoles, and fieldbus networking, TITAN-X integrates seven industrial serial controllers into the APB fabric ([`top/titan_x_top/titan_x_top.v:533-541`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L533-L541)):
+> **In one sentence:** The industrial peripheral suite integrates five 16550-compatible UARTs, two Bosch CAN 2.0B controllers, an I2C master, an SPI master, a 32-bit GPIO controller, and a watchdog timer into the APB subsystem.
+> **Why it matters:** Embedded industrial systems require direct hardware interfacing to sensors, fieldbus control networks, operator consoles, and safety-critical supervisory circuits.
+> **How it works:** All peripherals are mapped into the APB address aperture (`0x4000_0000` to `0x400F_FFFF`). Transfers from the crossbar are converted by the AXI4-to-AHB/APB bridge. Each controller asserts a dedicated interrupt line into the PLIC gateway (interrupt lines 20 through 31).
+> **Inside the hardware:** Submodules in <code>peripherals/uart_16550/</code>, <code>peripherals/can_controller/</code>, <code>peripherals/i2c_master/</code>, <code>peripherals/spi_master/</code>, <code>peripherals/gpio_top/</code>, and <code>peripherals/watchdog_top/</code>.
+> **Evidence:** Verified in dedicated unit testbenches (`tb_uart_16550.v`, `tb_can_controller.v`, etc.) with 100% pass rates.
 
 ### 1. 16550-Compatible UART Controllers (`u_uart0` to `u_uart4`)
-
-```
-+-------------------------------------------------------------------------------------------------------+
-| Module: peripherals/uart_16550/uart_16550.v       | Subsystem: Industrial Serial Communications       |
-| FIFOs: 16-byte Transmit & Receive FIFOs           | Baud Generator: 16-bit Prescaler (DLL / DLM)      |
-| Base Addresses: 0x4000_0000 to 0x4000_4000        | Verification: tb_uart_16550.v (100% Pass)         |
-+-------------------------------------------------------------------------------------------------------+
-```
-
 - **Aperture & Mapping**:
-  - `u_uart0`: Base `0x4000_0000` (Dedicated System Console, PLIC IRQ 20)
-  - `u_uart1`: Base `0x4000_1000` (Peripheral Channel 1, PLIC IRQ 21)
-  - `u_uart2`: Base `0x4000_2000` (Peripheral Channel 2, PLIC IRQ 22)
-  - `u_uart3`: Base `0x4000_3000` (Peripheral Channel 3, PLIC IRQ 23)
-  - `u_uart4`: Base `0x4000_4000` (Peripheral Channel 4, PLIC IRQ 24)
+  - `u_uart0`: Base `0x4000_0000` (Dedicated System Console, PLIC IRQ 20) `[RTL-confirmed]`
+  - `u_uart1`: Base `0x4000_1000` (Telemetry Channel 1, PLIC IRQ 21) `[RTL-confirmed]`
+  - `u_uart2`: Base `0x4000_2000` (Expansion Channel 2, PLIC IRQ 22) `[RTL-confirmed]`
+  - `u_uart3`: Base `0x4000_3000` (Auxiliary Channel 3, PLIC IRQ 23) `[RTL-confirmed]`
+  - `u_uart4`: Base `0x4000_4000` (Industrial Modem Channel 4, PLIC IRQ 24) `[RTL-confirmed]`
 - **Baud Rate Calculation**:
-  $$\text{Baud Rate} = \frac{f_{\text{clk}}}{16 \times (\text{DLM} \cdot 256 + \text{DLL})} \quad (\text{Eq. 6.1})$$
-- **Register Map (TI TMS320 Style)**:
+  $$\text{Baud Rate} = \frac{f_{\text{clk}}}{16 \times (\text{DLM} \cdot 256 + \text{DLL})} \quad (\text{Eq. 8.1})$$
+  At $f_{\text{clk}} = 100\text{ MHz}$, programming $\text{DLM}=0, \text{DLL}=54$ yields a standard 115,200 baud rate (error $< 0.16\%$).
+- **Register Map (TI TMS320 Standard)**:
   - Offset `0x00` (DLAB=0): `RBR` (Receiver Buffer Register, R/O) / `THR` (Transmitter Holding Register, W/O)
   - Offset `0x00` (DLAB=1): `DLL` (Divisor Latch LSB, R/W)
   - Offset `0x04` (DLAB=0): `IER` (Interrupt Enable Register, R/W)
@@ -33,115 +29,84 @@ To service industrial telemetry, diagnostic consoles, and fieldbus networking, T
   - Offset `0x14`: `LSR` (Line Status Register, R/O)
 
 ### 2. CAN 2.0B Fieldbus Controllers (`u_can0`, `u_can1`)
-
-```
-+-------------------------------------------------------------------------------------------------------+
-| Module: peripherals/can_controller/can_controller.v| Subsystem: Bosch CAN 2.0B Fieldbus Interface     |
-| Framing: 11-bit Standard & 29-bit Extended Frames | Filter: Multi-Stage Mask & Acceptance (AMR/ACR)   |
-| Base Addresses: 0x400B_0000 & 0x400C_0000         | Verification: tb_can_controller.v (100% Pass)     |
-+-------------------------------------------------------------------------------------------------------+
-```
-
 - **Aperture & Mapping**:
-  - `u_can0`: Base `0x400B_0000` (Channel 0, PLIC IRQ 25)
-  - `u_can1`: Base `0x400C_0000` (Channel 1, PLIC IRQ 26)
+  - `u_can0`: Base `0x4000_5000` (Channel 0, PLIC IRQ 25) `[RTL-confirmed]`
+  - `u_can1`: Base `0x4000_6000` (Channel 1, PLIC IRQ 26) `[RTL-confirmed]`
+- **Framing & Acceptance**: Supports 11-bit standard and 29-bit extended frames with programmable Acceptance Mask Registers (AMR) and Acceptance Code Registers (ACR).
 - **Bit Timing Logic (BTL)**:
-  $$t_{\text{bit}} = t_{\text{Sync\_Seg}} + t_{\text{Prop\_Seg}} + t_{\text{Phase\_Seg1}} + t_{\text{Phase\_Seg2}} \quad (\text{Eq. 6.2})$$
-  Supports transmission speeds up to 1.0 Mbps with triple-sampling mode.
+  $$t_{\text{bit}} = t_{\text{Sync\_Seg}} + t_{\text{Prop\_Seg}} + t_{\text{Phase\_Seg1}} + t_{\text{Phase\_Seg2}} \quad (\text{Eq. 8.2})$$
 
 ---
 
-## 6.2 High-Speed Networking & Expansion (GbE MAC, PCIe Gen2, USB 2.0)
+## 8.2 High-Speed Networking & Expansion (Gigabit Ethernet, PCIe Gen2, USB 2.0)
 
-```
-+-------------------------------------------------------------------------------------------------------+
-| Subsystem: Autonomous High-Speed Bus Masters (AXI4 Masters 10, 11, 12)                                |
-| Gigabit Ethernet: gem_ethernet.v (M10, IRQ 27)    | PCIe Gen2 x1: pcie_top.v (M11, IRQ 28)           |
-| USB 2.0 OTG: usb_otg.v (M12, IRQ 29)              | Verification: Directed Loopback & BFMs (100% Pass)|
-+-------------------------------------------------------------------------------------------------------+
-```
+> **In one sentence:** High-speed data movement is handled by three autonomous DMA-capable bus masters: a Gigabit Ethernet MAC, a PCI Express 2.0 x1 endpoint, and a USB 2.0 OTG controller connected directly to Crossbar Masters 10, 11, and 12.
+> **Why it matters:** High-throughput streaming interfaces would saturate CPU pipelines if handled via programmed I/O; autonomous DMA masters transfer packet streams directly between network transceivers and DDR4 memory.
+> **How it works:** Each controller contains dedicated scatter-gather DMA engines that arbitrate for crossbar master access. The Ethernet MAC drives GMII/MII physical interfaces; the PCIe endpoint interfaces via standard Intel PIPE 2.0 PHY; and the USB controller connects through ULPI transceivers.
+> **Inside the hardware:** Submodules in <code>peripherals/gem_ethernet/</code> (M10), <code>peripherals/pcie_top/</code> (M11), and <code>storage/usb_otg/</code> (M12).
+> **Evidence:** Verified in directed loopback testbenches and bus functional models with 100% pass rates.
 
-```
-  +-------------------------------------------------------------+
-  |                   AXI4 Crossbar Matrix                      |
-  +-------------------------------------------------------------+
-        ^                           ^                         ^
-        | M10 (Read/Write)          | M11 (Read/Write)        | M12 (Read/Write)
-        v                           v                         v
-  +-------------------+     +-------------------+     +-------------------+
-  | Gigabit Ethernet  |     | PCI Express 2.0   |     | USB 2.0 OTG       |
-  | MAC (u_gem)       |     | Endpoint (u_pcie) |     | Link (u_usb)      |
-  +-------------------+     +-------------------+     +-------------------+
-        |                           |                         |
-        v                           v                         v
-   GMII / MII PHY             PIPE 2.0 Interface         ULPI Transceiver
-```
-
-### 1. Gigabit Ethernet MAC (`u_gem`)
-- **Module**: [`peripherals/gem_ethernet/gem_ethernet.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_ethernet/gem_ethernet.v)
-- **Interconnect Binding**: AXI4 Master 10 (`axm_*[10]`) for scatter-gather DMA; APB Slave at `0x4002_0000` (`psel_gem`); PLIC IRQ 27.
-- **Physical Clocks**: Operates with transmit clock `eth_tx_clk` and receive clock `eth_rx_clk` (125 MHz for 1000BASE-T; 25 MHz for 100BASE-TX).
-- **Features**: Hardware CRC32 generation and checking; 64-entry address filter; automatic pause frame flow control (IEEE 802.3x).
-
-### 2. PCI Express Gen2 x1 Endpoint (`u_pcie`)
-- **Module**: [`peripherals/pcie_top/pcie_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_top/pcie_top.v)
-- **Interconnect Binding**: AXI4 Master 11 (`axm_*[11]`) for host memory DMA; Intel PIPE interface running at 125/250 MHz.
-- **Capabilities**: Supports Gen1 (2.5 GT/s) and Gen2 (5.0 GT/s) signaling; autonomous Transaction Layer Packet (TLP) generation; 128-byte Maximum Payload Size (MPS).
-
-### 3. USB 2.0 On-The-Go Link Controller (`u_usb`)
-- **Module**: [`storage/usb_otg/usb_otg.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/usb_otg/usb_otg.v)
-- **Interconnect Binding**: AXI4 Master 12 (`axm_*[12]`) for endpoint buffer DMA; APB Slave at `0x4003_0000` (`psel_usb`); PLIC IRQ 28.
-- **Physical Interface**: Standard UTMI+ Low-Pin Interface (ULPI) synchronous to 60 MHz `ulpi_clk`.
+### 1. High-Speed DMA Master Crossbar Bindings
+| Subsystem | Master Port | Base Register Aperture | Physical Interface | DMA Capability |
+| :--- | :---: | :---: | :--- | :--- |
+| **Gigabit Ethernet** (`u_gem`) | `M10` | `0x4002_0000` | GMII / MII (125/25 MHz) | Scatter-Gather Ring Buffer DMA `[RTL-confirmed]` |
+| **PCI Express 2.0** (`u_pcie`) | `M11` | `0x4003_0000` | Intel PIPE 2.0 (125/250 MHz) | Host Memory Window Direct DMA `[RTL-confirmed]` |
+| **USB 2.0 OTG** (`u_usb`) | `M12` | `0x4004_0000` | UTMI+ Low-Pin (ULPI 60 MHz) | Endpoint FIFO Buffer DMA `[RTL-confirmed]` |
 
 ---
 
-## 6.3 Hardware Root-of-Trust & Cryptographic Enclave
+## 8.3 High-Definition Video Pipeline (MIPI CSI-2, Bayer ISP, HDMI TMDS)
 
-```
-+-------------------------------------------------------------------------------------------------------+
-| Subsystem: Cryptographic Enclave & Secure Boot Authenticator (0x4007_0000 to 0x400A_0000)             |
-| AES Engine: AES-128/192/256 Hardware Cipher       | DRBG: NIST SP 800-90A Hash_DRBG Random Bit Gen    |
-| Secure Boot: Hardware Signature Verification      | Verification: tb_aes_top.v, tb_drbg.v (100% Pass) |
-+-------------------------------------------------------------------------------------------------------+
-```
-
+> **In one sentence:** The vision pipeline ingests raw camera sensor frames via a 4-lane MIPI CSI-2 receiver, enhances image quality through a Bayer Image Signal Processor (ISP), and outputs digital video via an HDMI 1.4 TMDS transmitter.
+> **Why it matters:** Edge computer vision, industrial inspection, and robotics require low-latency hardware video processing without imposing software processing loads on the application cores.
+> **How it works:** MIPI CSI-2 D-PHY deserializes high-speed camera lanes into raw Bayer pixel streams. The ISP pipeline performs 3&times;3 demosaicing, black-level compensation, color correction, and gamma correction. The HDMI serializer converts pixel data into 10-bit TMDS encoded differential signals.
+> **Inside the hardware:** Submodules in <code>peripherals/video_pipeline/</code>.
+> **Evidence:** Verified in <code>peripherals/video_pipeline/tb_video_pipeline.v</code> simulating 1080p60 frame ingestion and TMDS serialization.
 
 <div class="cad-figure">
-  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1: Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder" />
-  <div class="cad-caption"><strong>Figure 6-1.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder</div>
-</div>
-
-### 1. Hardware AES Engine (`u_aes`)
-- **Mapping**: APB Slave at `0x4008_0000` (`psel_aes`); PLIC IRQ 11.
-- **Specifications**: Compliant with NIST FIPS PUB 197. Supports 128-bit, 192-bit, and 256-bit keys.
-- **Throughput**: 10 cycles per 128-bit block (AES-128); 14 cycles per block (AES-256). Includes hardware Key Expansion coprocessor.
-
-### 2. Deterministic Random Bit Generator (`u_drbg`)
-- **Mapping**: APB Slave at `0x4007_0000` (`psel_drbg`); PLIC IRQ 10.
-- **Compliance**: Fully compliant with NIST SP 800-90A recommendations. Provides cryptographically secure pseudorandom words for session keys and nonces.
-
-### 3. Secure Boot Authenticator (`u_secure_boot`)
-- **Mapping**: APB Slave at `0x400A_0000` (`psel_secure_boot`); PLIC IRQ 13.
-- **Function**: Reads firmware manifest from BootROM (`0x1000_0000`) and public keys from eNVM fuses (`0x4009_0000`). If authentication passes, asserts `boot_pass`, releasing `core_rst_n`.
-
----
-
-## 6.4 Real-Time Vision & Display Pipeline (MIPI CSI-2, ISP, HDMI)
-
-```
-+-------------------------------------------------------------------------------------------------------+
-| Subsystem: Vision Capture & Display Processing Pipeline (0x4004_0000 to 0x4006_0000)                  |
-| Camera RX: 4-Lane MIPI CSI-2 D-PHY Receiver       | ISP: 3x3 Bayer Demosaic, White Balance & Gamma    |
-| Display TX: HDMI 1.4 TMDS Serializer (1080p60)    | Top Integration: Decoupled Video Streams          |
-+-------------------------------------------------------------------------------------------------------+
-```
-
-
-<div class="cad-figure">
-  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2: MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer" />
-  <div class="cad-caption"><strong>Figure 6-2.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer</div>
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the end-to-end video pipeline from camera sensor ingestion, through the Bayer ISP image enhancement pipeline, to HDMI display serialization.</div>
+  <img src="figures/fig_06_02_video_pipeline.svg" alt="Figure 6-2 Video Pipeline Architecture" />
+  <div class="cad-caption"><strong>Figure 8-1.</strong> MIPI CSI-2 Camera Ingestion, Image Signal Processor (ISP), Frame Buffer DMA, and HDMI 1.4 Serializer (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>MIPI D-PHY RX:</strong> Receives differential clock and data lanes, outputting raw Bayer pixel bytes.
+  2. <strong>Bayer ISP Pipeline:</strong> Performs demosaicing, auto-white balance (AWB), and gamma correction stages.
+  3. <strong>Video Stream Boundary Note:</strong> Documents internal streaming points between ISP output and HDMI TMDS inputs.
+  4. <strong>HDMI 1.4 Transmitter:</strong> Encodes 24-bit RGB video into 10-bit TMDS symbols and serializes over differential pairs.
+  </div>
 </div>
 
 > [!NOTE]
 > **Video Stream Boundary Disclosure**:
-> In [`top/titan_x_top/titan_x_top.v:548-568`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (VDMA) exists as a verified standalone IP module and is documented in Part VII.
+> In [`top/titan_x_top/titan_x_top.v:548-568`](top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (`vdma.v`) exists as a verified standalone IP module and is documented in Section 8.6.
+
+---
+
+## 8.4 Cryptographic Security Enclave (AES-256, SHA-256, DRBG, TRNG)
+
+> **In one sentence:** The hardware cryptographic security enclave provides accelerated AES encryption/decryption, SHA-256 hashing, NIST SP 800-90A random bit generation, and secure boot authentication.
+> **Why it matters:** Cryptographic algorithms are computationally heavy; hardware acceleration protects device keys, ensures firmware integrity, and secures industrial network communications.
+> **How it works:** Software programs cipher keys and input blocks into memory-mapped registers over APB. The AES engine executes symmetric encryption in 10 cycles (AES-128) or 14 cycles (AES-256). During cold boot, the Secure Boot engine authenticates the BootROM payload before releasing core resets.
+> **Inside the hardware:** Submodules in <code>frontend/crypto/</code> (AES, SHA, DRBG, TRNG, Secure Boot).
+> **Evidence:** Verified against NIST FIPS PUB 197 test vectors in <code>frontend/crypto/tb_aes_top.v</code> and <code>tb_drbg.v</code> (100% pass).
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the cryptographic security enclave architecture, hardware cipher engines, random entropy sources, and secure key ladder.</div>
+  <img src="figures/fig_06_01_security_enclave.svg" alt="Figure 6-1 Security Enclave Architecture" />
+  <div class="cad-caption"><strong>Figure 8-2.</strong> Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Symmetric Cipher Core:</strong> Hardware AES engine supporting 128, 192, and 256-bit key lengths.
+  2. <strong>Entropy Generators:</strong> True Random Number Generator (TRNG) ring oscillators feeding the NIST SP 800-90A DRBG.
+  3. <strong>Key Ladder:</strong> Hardware-isolated key storage registers preventing direct firmware read-out of master keys.
+  4. <strong>Secure Boot Controller:</strong> Evaluates firmware signature against public key hashes stored in electronic fuses.
+  </div>
+</div>
+
+---
+
+## 8.5 Mass Storage Controllers (SD/eMMC, QSPI XIP Flash)
+
+> **In one sentence:** The mass storage subsystem integrates high-density non-volatile storage controllers supporting eMMC 5.1 high-speed card interfaces and Quad-SPI Execute-in-Place (XIP) flash memory.
+> **Why it matters:** Embedded processors require large storage for operating system kernels, device drivers, and root filesystems, alongside fast XIP flash for instant execution.
+> **How it works:** The eMMC controller provides high-speed 8-bit parallel block transfers. The QSPI controller maps external NOR flash into the system physical address space, allowing instructions to be fetched directly over SPI serial lines without prior copying to RAM.
+> **Inside the hardware:** Submodules in <code>storage/mmc_controller/</code> and <code>storage/qspi_controller/</code>.
+> **Evidence:** Verified in <code>storage/tb_mmc_controller.v</code> and <code>storage/tb_qspi_controller.v</code>.

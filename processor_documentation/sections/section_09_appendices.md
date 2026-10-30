@@ -1,6 +1,6 @@
-# Part IX: Appendices & Engineering Reference
+# Chapter 10: Traceability and Engineering Status
 
-## 9.1 Complete 71-Module RTL Directory & Source Glossary
+## 10.1 Complete 71-Module RTL Directory & Source Glossary
 
 The SMVDU TITAN-X SoC codebase comprises 71 synthesizable Verilog modules. Every module is categorized by its integration status:
 - **[SoC Integrated]**: Active module instantiated in [`top/titan_x_top/titan_x_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v).
@@ -84,7 +84,7 @@ The SMVDU TITAN-X SoC codebase comprises 71 synthesizable Verilog modules. Every
 
 ---
 
-## 9.2 Full Top-Level Pinout & Electrical Signal Reference (34 Pins)
+## 10.2 Full Top-Level Pinout & Electrical Signal Reference (34 Pins)
 
 The monolithic package pinout defined in [`top/titan_x_top/titan_x_top.v`](file:///home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/titan_x_top/titan_x_top.v) contains exactly 34 primary interface ports:
 
@@ -127,7 +127,7 @@ The monolithic package pinout defined in [`top/titan_x_top/titan_x_top.v`](file:
 
 ---
 
-## 9.3 Quality Assurance & Verification Traceability Matrix
+## 10.3 Quality Assurance & Verification Traceability Matrix
 
 The matrix below links every system feature directly to its verification artifacts, confirming absolute test traceability:
 
@@ -145,7 +145,59 @@ The matrix below links every system feature directly to its verification artifac
 
 ---
 
-## 9.4 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
+## 10.4 Known Architectural Limitations & Physical Sign-Off Gaps
+
+To maintain strict scientific integrity, the following physical and architectural limitations are formally recorded:
+1. **L1 and L2 Caches Standalone in Baseline**: `rv_icache` (32KB), `rv_dcache` (32KB), and `l2_cache_top` (2MB) are verified standalone IP modules. In `top/titan_x_top/titan_x_top.v`, core masters connect directly to crossbar ports uncached, and L2 cache pins are floating `[RTL-confirmed]`.
+2. **Virtual Memory Bypassed in Core Baseline**: While `rv_mmu.v`, `rv_tlb.v`, and `rv_ptw.v` are verified in isolation, physical addresses pass directly through the core datapath `[RTL-confirmed]`.
+3. **FPU Stubs Grounded in Core**: In `rv_core_top.v:220`, `.fpu_valid` is tied to `1'b0` and `.fpu_result` is tied to `64'h0` `[RTL-confirmed]`.
+4. **Physical Implementation Status**: Standard-cell gate synthesis was executed in Yosys for `rv_core_top` targeting SCL 180nm (79,755 standard cells). Full-chip Place & Route (P&R), Clock Tree Synthesis (CTS), pad ring DRC/LVS, and sign-off Static Timing Analysis (STA) are `[Not implemented]` / `[Target or assumption]`.
+5. **Video Streaming Disconnection**: The Bayer ISP output stream is left unconnected to the HDMI transmitter input in `titan_x_top.v:548-568` `[RTL-confirmed]`.
+
+---
+
+## 10.5 Reproduction Instructions & Simulation Execution Guide
+
+Every verification outcome reported in this handbook can be independently reproduced in standard open-source EDA tools (Icarus Verilog, Verilator, SymbiYosys, Z3):
+
+### 1. Multi-Core Boot Benchmark Reproduction
+```bash
+# Navigate to the repository root
+cd /home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B
+
+# Run the 29-test monolithic SoC regression suite
+iverilog -g2012 -o sim_titan_x_top top/titan_x_top/tb_fresh_titan_x_top.v top/titan_x_top/titan_x_top.v
+vvp sim_titan_x_top
+
+# Run the cycle-accurate multi-core performance boot benchmark
+iverilog -g2012 -o sim_performance verification/performance/tb_titan_x_performance.v top/titan_x_top/titan_x_top.v
+vvp sim_performance
+```
+
+### 2. Formal Property Verification Reproduction
+```bash
+# Run SymbiYosys formal verification on Register File
+sby -f formal/rv_regfile/rv_regfile.sby
+
+# Run SymbiYosys formal verification on Instruction Fetch Unit
+sby -f formal/rv_fetch/rv_fetch.sby
+
+# Run SymbiYosys formal verification on AXI4 Crossbar Switch
+sby -f formal/axi4_crossbar/axi4_crossbar.sby
+```
+
+### 3. Semiconductor CAD Diagram Quality Audit
+```bash
+# Run automated CAD diagram linting gatekeeper across all 20 figures
+python3 processor_documentation/tools/lint_cad_diagrams.py
+
+# Recompile the entire publication PDF and HTML handbook
+python3 processor_documentation/build_handbook.py
+```
+
+---
+
+## 10.6 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
 
 Every individual module and submodule in the repository has been analyzed, simulated, and documented as an independent engineering dossier with authentic Texas Instruments CAD vector schematics and GTKWave telemetry:
 

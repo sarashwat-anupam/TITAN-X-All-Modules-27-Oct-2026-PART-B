@@ -26,8 +26,8 @@ SECTION_FILES = [
     "section_01_spec_sheet.md",
     "section_02_chip_architecture.md",
     "section_03_core_pipeline.md",
-    "section_04_interrupts_boot.md",
     "section_05_memory_interconnect.md",
+    "section_04_interrupts_boot.md",
     "section_06_integrated_peripherals.md",
     "section_07_standalone_ip.md",
     "section_08_verification_evidence.md",
@@ -87,14 +87,38 @@ def process_alerts(md_text):
     alert_pattern = re.compile(r'>\s*\[!(NOTE|IMPORTANT|WARNING|TIP|CAUTION)\]\s*\n((?:>.*\n?)+)', re.IGNORECASE)
     return alert_pattern.sub(alert_repl, md_text)
 
+def protect_math(text):
+    math_blocks = []
+    def save_display(match):
+        idx = len(math_blocks)
+        math_blocks.append(match.group(0))
+        return f"\n\n@@MATH_BLOCK_{idx}@@\n\n"
+
+    def save_inline(match):
+        idx = len(math_blocks)
+        math_blocks.append(match.group(0))
+        return f"@@MATH_INLINE_{idx}@@"
+
+    text = re.sub(r'\$\$(.*?)\$\$', save_display, text, flags=re.DOTALL)
+    text = re.sub(r'(?<!\$)\$(?!\$)(.*?)(?<!\$)\$(?!\$)', save_inline, text)
+    return text, math_blocks
+
+def restore_math(html, math_blocks):
+    for idx, block in enumerate(math_blocks):
+        html = html.replace(f"@@MATH_BLOCK_{idx}@@", block)
+        html = html.replace(f"@@MATH_INLINE_{idx}@@", block)
+    return html
+
 def generate_html(md_text):
     print("--> Converting Markdown to publication-grade HTML...")
     processed_md = process_alerts(md_text)
+    protected_md, math_blocks = protect_math(processed_md)
     
     html_body = markdown.markdown(
-        processed_md,
+        protected_md,
         extensions=['tables', 'fenced_code', 'toc']
     )
+    html_body = restore_math(html_body, math_blocks)
 
     css_styles = """
 @page {
@@ -205,6 +229,36 @@ code {
     padding: 1pt 3pt;
     border-radius: 3px;
     color: #0369a1;
+}
+blockquote {
+    border-left: 3.5px solid #0284c7;
+    background: #f8fafc;
+    margin: 6pt 0;
+    padding: 5pt 9pt;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #334155;
+    border-radius: 0 4px 4px 0;
+    page-break-inside: avoid;
+}
+blockquote p {
+    margin: 2.5pt 0;
+}
+blockquote strong {
+    color: #0f172a;
+}
+.pre-guide, .post-guide {
+    font-size: 7.6pt;
+    line-height: 1.35;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 5pt 8pt;
+    margin: 4pt 0;
+    border-radius: 3px;
+    text-align: left;
+}
+.pre-guide strong, .post-guide strong {
+    color: #0f172a;
 }
 .cad-figure {
     text-align: center;

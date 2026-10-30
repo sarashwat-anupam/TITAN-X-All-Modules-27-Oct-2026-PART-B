@@ -1,63 +1,106 @@
 # SMVDU TITAN-X SoC Technical Handbook
-## Verified Architecture, RTL Implementation, Verification Evidence & Subsystem Integration Manual
+## Evidence-Based Architecture Reconstruction, RTL Implementation, Verification Evidence & Subsystem Integration Manual
 
 ---
 
-**Document ID:** SMVDU-TITAN-X-TRM-2026-REV4  
-**Classification:** Engineering Technical Reference Manual  
+**Document ID:** SMVDU-TITAN-X-TRM-2026-REV5  
+**Classification:** Engineering Technical Reference Manual & Pedagogical Architecture Handbook  
 **Author:** Shri Mata Vaishno Devi University (SMVDU) SoC Design & Verification Engineering Team  
-**RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit `08c2613`)  
-**Publication Date:** October 28, 2026  
-**Document Status:** Rebuilt from Ground-Truth RTL Evidence  
+**RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit `ae61f2c`) & `SMVDU_TITAN_X_RTL_to_GDS`  
+**Publication Date:** October 30, 2026  
+**Document Status:** Rebuilt from Ground-Truth Synthesizable RTL & Verification Telemetry  
 
 ---
 
 ### Reference-Driven Documentation Methodology
 
 To achieve commercial-grade rigor and visual clarity, this Technical Reference Manual is architected using best-in-class documentation patterns synthesized from four authoritative semiconductor and verification reference standards:
-1. **Texas Instruments TMS320C6454 DSP Datasheet (SPRS311I)**: Inspires high-density 2-column feature overviews, exhaustive terminal functions tables (Name, No, Type, Pull, Description), memory map aperture tables, and bitfield register mapping conventions.
-2. **Wolfspeed CAB450M12XM3 SiC Module Datasheet (Rev 2)**: Inspires parameter qualification matrices with explicit test conditions, consistent 2-column chart grids, and transparent timing definitions.
-3. **NEORV32 RISC-V Processor Datasheet**: Inspires the standardized 8-part module header format, instruction cycle timing tables, CSR catalog structure, and standalone IP integration disclosures.
-4. **Full DV Engineer Workflow Methodology**: Inspires the end-to-end 8-stage verification tracking flow linking specification analysis directly to SVA assertions, UVM scoreboards, code coverage closure, and silicon sign-off.
-
-```
-+-------------------------------------------------------------------------------------------------------+
-|                                  SEMICONDUCTOR COLOR SEMANTICS LEGEND                                 |
-+------------------------+-------------+----------------------------------------------------------------+
-| Functional Domain      | Hex Color   | Meaning / Wire Usage                                           |
-+------------------------+-------------+----------------------------------------------------------------+
-| Primary Core Datapath  | #1d4ed8     | Main instruction and data computation lines (64-bit buses)    |
-| Control & Handshake    | #334155     | Pipeline valid/ready strobes, enable flags, and control words  |
-| System Clocks          | #be123c     | Clock domain distribution (clk, ddr_ck, eth_tx_clk)           |
-| Resets & Flushes       | #d97706     | Active-low reset trees (rst_n, core_rst_n) and flushes        |
-| Interrupts & Traps     | #7c3aed     | PLIC interrupt requests, timer IRQs, and trap vectors          |
-| Verified / Active Path | #16a34a     | Confirmed active hardware, passing tests, valid data beats     |
-| Unconnected / DECERR   | #dc2626     | Unmapped address ranges, bus error responders, tied-off ports  |
-| Standalone IP Library  | #64748b     | Verified standalone IP modules not wired into top baseline     |
-+------------------------+-------------+----------------------------------------------------------------+
-```
+1. **Texas Instruments TMS320C6454 DSP Datasheet (SPRS311I)**: Inspires high-density feature overviews, exhaustive terminal functions tables (Name, No, Type, Pull, Description), memory map aperture tables, and bitfield register mapping conventions.
+2. **The NEORV32 RISC-V Processor Datasheet (Dipl.-Ing. Stephan Nolting)**: Inspires the standardized 5-part beginner-to-expert heading format (Sentence, Problem, Operation, Hardware, Evidence), instruction cycle timing tables, register catalogs, and standalone IP integration disclosures.
+3. **Chipyard RISC-V SoC Architecture & Framework Analysis**: Inspires the heterogeneous multi-core cluster topology, independent 5-channel AXI4 interconnect crossbar analysis, inclusive L2 cache MESI snooping, and DECERR error-containment architecture.
+4. **Wolfspeed CAB450M12XM3 & TI AM26LS32AI Standards**: Inspire rigorous parameter qualification matrices, formal timing delay symbols ($t_{su}$, $t_h$, $t_{pd}$), and clean monochrome CAD vector schematics.
 
 ---
 
-### Six-Level Engineering Verification Taxonomy
+### Semiconductor Color Semantics Legend
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Functional Domain</th>
+            <th style="width: 15%;">Hex Color</th>
+            <th style="width: 60%;">Wire Usage & Architectural Significance</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Primary Core Datapath</strong></td>
+            <td><code>#1d4ed8</code> (Blue)</td>
+            <td>Main instruction and data computation lines (64-bit buses, ALU operands, register file read/write).</td>
+        </tr>
+        <tr>
+            <td><strong>Control & Handshake</strong></td>
+            <td><code>#334155</code> (Slate)</td>
+            <td>Pipeline valid/ready strobes, enable flags, hazard interlock signals, and decoder control words.</td>
+        </tr>
+        <tr>
+            <td><strong>System Clocks</strong></td>
+            <td><code>#be123c</code> (Rose)</td>
+            <td>Clock domain distribution (<code>clk</code> 100 MHz, <code>ddr_ck_p/n</code> differential clock, pixel clock).</td>
+        </tr>
+        <tr>
+            <td><strong>Resets & Flushes</strong></td>
+            <td><code>#d97706</code> (Amber)</td>
+            <td>Active-low asynchronous assertion / synchronous release reset trees (<code>rst_n</code>, <code>core_rst_n</code>).</td>
+        </tr>
+        <tr>
+            <td><strong>Interrupts & Traps</strong></td>
+            <td><code>#7c3aed</code> (Violet)</td>
+            <td>PLIC external interrupt lines (186 sources), RTC core timer IRQs, and trap vector vectors.</td>
+        </tr>
+        <tr>
+            <td><strong>Verified / Active Path</strong></td>
+            <td><code>#16a34a</code> (Green)</td>
+            <td>Active hardware paths in top datapath, passing testbenches, and valid data transfers.</td>
+        </tr>
+        <tr>
+            <td><strong>DECERR / Tie-Off</strong></td>
+            <td><code>#dc2626</code> (Red)</td>
+            <td>Unmapped address apertures routing to DECERR error generators and quiet idle tie-offs.</td>
+        </tr>
+        <tr>
+            <td><strong>Standalone IP Library</strong></td>
+            <td><code>#64748b</code> (Gray)</td>
+            <td>Verified standalone IP modules in repository not connected to default monolithic top datapath.</td>
+        </tr>
+    </tbody>
+</table>
+
+---
+
+### Eight-Level Engineering Verification Taxonomy
 
 Every specification, frequency, register, and bus port in this manual is classified according to the following authoritative taxonomy:
 - **[RTL-confirmed]**: Directly verified against synthesizable Verilog source code in the repository.
 - **[Verification-confirmed]**: Directly proven through simulation waveforms, regression logs, formal proofs, or UVM scoreboards.
 - **[Tool-reported]**: Derived from EDA tool execution (e.g., Yosys synthesis logs, Verilator coverage reports).
+- **[Documented external IP]**: Sourced from vendor IP datasheet (e.g., standard cells).
 - **[Target or assumption]**: Architectural goal, target clock envelope, or simulation testbench model parameter.
 - **[Unverified]**: Implemented in RTL but lacking complete verification coverage closure or formal proofs.
 - **[Not implemented]**: Standalone IP or architectural feature not integrated into the top-level SoC baseline.
+- **[Unavailable for inspection]**: Files or reports missing from the working directory.
 
 ---
 
 ### Executive Summary
 
-The **SMVDU TITAN-X SoC** is a 64-bit multi-core heterogeneous RISC-V system-on-chip architected for embedded industrial control, edge communications, and vision processing. This Technical Reference Manual documents the actual implemented synthesizable RTL baseline across 71 Verilog modules, distinguishing between modules integrated into the monolithic SoC top-level (`titan_x_top.v`) and standalone leaf IP modules verified in isolation.
+The **SMVDU TITAN-X SoC** is a 64-bit multi-core heterogeneous RISC-V system-on-chip architected for embedded industrial control, edge communications, and vision processing. Designed at Shri Mata Vaishno Devi University (SMVDU), the processor combines general-purpose application cores with dedicated cryptographic security hardware, an in-tree DDR4 SDRAM memory controller, and comprehensive on-chip peripheral connectivity.
+
+This Technical Reference Manual documents the actual implemented synthesizable RTL baseline across 72 Verilog modules, distinguishing between modules integrated into the monolithic SoC top-level (`titan_x_top.v`) and standalone leaf IP modules verified in isolation.
 
 The monolithic SoC baseline integrates:
 - **Heterogeneous Compute Cluster**: 4x 64-bit RISC-V application cores (`rv_core_top`) executing the **RV64IM + Zicsr** instruction set, alongside 1x dedicated security and power monitor core (`rv_monitor_core`) executing **RV64IMAC**. Cores interface to the system interconnect as direct, uncached AXI4 masters.
-- **System Interconnect**: A non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix (`axi4_crossbar`), with active address routing to DDR4 SDRAM (`0x8000_0000`), APB Peripherals (`0x4000_0000`), and on-chip BootROM (`0x1000_0000`). Unmapped slave slots (Slaves 3–8) are secured by internal hardware DECERR responders returning `2'b11` and `0xDEAD_DEAD_DEAD_DEAD`.
+- **System Interconnect**: A non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix (`axi4_crossbar`), with active address routing to DDR4 SDRAM (`0x8000_0000`), Shared L2 Cache (`0x0000_0000`), APB Peripherals (`0x4000_0000`), and on-chip BootROM (`0x1000_0000`). Unmapped slave slots (Slaves 3–8) are secured by internal hardware DECERR responders returning `2b11` and `64hDEAD_DEAD_DEAD_DEAD`.
 - **DDR4 Memory Controller**: High-throughput memory controller (`ddr_ctrl_top`) with bank-conflict-aware command scheduling (`ddr_scheduler`) and physical interface (`ddr_phy_if`).
 - **Interrupt Infrastructure**: Platform-Level Interrupt Controller (`plic`) arbitrating 186 external interrupt lines across 10 target contexts (5 harts x Machine & Supervisor modes), with core timer interrupts driven by the Real-Time Clock (`rtc`).
 - **Integrated Peripherals & Accelerators**: 5x 16550 UARTs, 2x Bosch CAN 2.0B controllers, Gigabit Ethernet MAC (`gem_ethernet`), PCI Express Gen2 x1 endpoint (`pcie_top`), USB 2.0 OTG (`usb_otg`), hardware AES cipher engine, DRBG random bit generator, Secure Boot authenticator (`secure_boot`), MIPI CSI-2 RX, ISP pipeline, and HDMI 1.4 TMDS transmitter.
@@ -67,57 +110,71 @@ The monolithic SoC baseline integrates:
 
 ### Table of Contents
 
-- **Part I: Processor Specification Sheet**
-  - 1.1 Microarchitectural Overview & Implementation Baseline
-  - 1.2 Evidence Classification & Specification Matrix (Confirmed vs. Targets)
-  - 1.3 Target Operating Conditions & Electrical Assumptions
-  - 1.4 System Clocking & Multi-Domain Clock Infrastructure
-  - 1.5 Power-Aware Architecture & Clock Gating Cell (ICGX4) Analysis
-- **Part II: Chip Architecture & Interconnect Topology**
-  - 2.1 Monolithic SoC Top-Level Hierarchy (`titan_x_top`) [FIG-01]
-  - 2.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG-02]
-  - 2.3 Non-Blocking 15x9 AXI4 Interconnect Switch Matrix
-  - 2.4 Authoritative System Memory Aperture & 17-Peripheral APB Map
-  - 2.5 Reset Distribution Tree & Boot Sequencing
-- **Part III: CPU Core Architecture & Pipeline Execution**
-  - 3.1 5-Stage In-Order Pipeline Organization (`rv_core_top`) [FIG-03]
-  - 3.2 Instruction Fetch Unit (`rv_fetch`) & AXI4-Lite Handshake [FIG-04]
-  - 3.3 Instruction Decode Unit (`rv_decode`) & Register File (`rv_regfile`) [FIG-05]
-  - 3.4 Execution Unit (`rv_execute`), ALU & Arithmetic Datapath [FIG-06]
-  - 3.5 Radix-4 Multiplier & 64-Cycle Restoring Divider [FIG-08]
-  - 3.6 Memory Stage (`rv_mem`) & Architectural Writeback (`rv_writeback`)
-  - 3.7 Data Forwarding Networks & Hazard Interlock Resolution [FIG-07]
-  - 3.8 Privileged Control & Status Register Unit (`rv_csr`)
-- **Part IV: Interrupt Architecture & Exception Handling**
-  - 4.1 Platform-Level Interrupt Controller (`plic`) Multi-Core Routing [FIG-09]
-  - 4.2 Real-Time Clock (`rtc`) & Timer Interrupt Delivery [FIG-10]
-  - 4.3 Trap Entry Flow, Vectoring (`mtvec`), and Return (`mret`) [FIG-11]
-- **Part V: Memory Hierarchy & Interconnect Subsystems**
-  - 5.1 AXI4 Crossbar Architecture, Arbitration & DECERR Handling
-  - 5.2 AXI-to-AHB & APB Peripheral Bridge Subsystem
-  - 5.3 DDR4 Memory Controller (`ddr_ctrl_top`) & Bank Scheduler [FIG-12]
-  - 5.4 Standalone Cache Architecture Disclosure (`rv_icache`, `rv_dcache`, `l2_cache_top`) [FIG-13]
-- **Part VI: Integrated Communications, Video & Security Peripherals**
-  - 6.1 Industrial Serial Peripherals (UART 0..4, CAN 0..1)
-  - 6.2 High-Speed Networking & Expansion (GbE MAC, PCIe Gen2, USB 2.0)
-  - 6.3 Hardware Root-of-Trust & Cryptographic Enclave [FIG-14]
-  - 6.4 Real-Time Vision & Display Pipeline (MIPI CSI-2, ISP, HDMI) [FIG-15]
-- **Part VII: Standalone Subsystem IP Catalog**
-  - 7.1 Virtual Memory Subsystem (Sv39 MMU, 64-Entry TLB, 3-Level PTW) [FIG-16]
-  - 7.2 Physical Memory Protection (`rv_pmp`)
-  - 7.3 Double-Precision Floating-Point Unit (`rv_fpu`)
-  - 7.4 Branch Prediction Unit (`rv_bpu`)
-  - 7.5 Core-Local Interruptor (`clint`)
-  - 7.6 Video Direct Memory Access (`vdma`) & Storage Controllers (`mmc`, `qspi`)
-  - 7.7 Repository Integration Roadmap for Future SoC Revisions
-- **Part VIII: Verification Evidence & Test Traceability**
-  - 8.1 Multi-Tier Verification Methodology (End-to-End 8-Phase Flow) [FIG-17]
-  - 8.2 Directed Simulation Suite (109 Unit TBs & 29/29 SoC Integration Tests)
-  - 8.3 Formal Property Verification (SymbiYosys / Z3 SMT-BMC Proofs)
-  - 8.4 UVM Constrained-Random Interconnect Environment
-  - 8.5 Verilator Code Coverage Closure Analysis (>77.4% Line Coverage)
-  - 8.6 Authentic Multi-Core Firmware Boot Benchmark & Contention Analysis [FIG-18]
-- **Part IX: Appendices & Engineering Reference**
-  - 9.1 Complete 71-Module RTL Directory & Source Glossary
-  - 9.2 Authoritative Top-Level Pinout Reference (34 Pins)
-  - 9.3 Quality Assurance & Verification Traceability Matrix
+- **Chapter 1: Understanding TITAN-X**
+  - 1.1 What is the TITAN-X Processor?
+  - 1.2 The Heterogeneous Compute Paradigm
+  - 1.3 Scope, Design Status & Architectural Boundaries
+  - 1.4 How to Navigate This Handbook
+  - 1.5 Glossary of Essential Architecture Terms
+- **Chapter 2: Hardware Specification Sheet**
+  - 2.1 Executive Hardware Specification Matrix
+  - 2.2 Memory Map Architecture & Address Decoding
+  - 2.3 Target Operating Conditions & Electrical Characteristics
+  - 2.4 Clocking Architecture & Multi-Domain Infrastructure
+  - 2.5 Low-Power Architecture & Clock Gating Cell (ICGX4)
+- **Chapter 3: System Architecture & Subsystem Topology**
+  - 3.1 Monolithic SoC Top-Level Hierarchy (`titan_x_top`) [FIG 2-1]
+  - 3.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG 2-2]
+  - 3.3 Active vs. Standalone Subsystem Matrix
+  - 3.4 Clock Tree & Multi-Domain Clock Generation
+  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 4-3]
+- **Chapter 4: RTL Design & Submodule Breakdown**
+  - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 3-2]
+  - 4.2 Instruction Decode Unit (`rv_decode`) & Immediate Extractor [FIG 3-3]
+  - 4.3 Integer Register File (`rv_regfile`) Dual-Bank Organization
+  - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 3-4]
+  - 4.5 Data Memory Unit (`rv_mem`) Load/Store Alignment
+  - 4.6 Write-Back Stage (`rv_writeback`) & Retirement Commit
+  - 4.7 Privileged CSR Control Unit (`rv_csr`)
+- **Chapter 5: Datapath and Instruction Execution**
+  - 5.1 5-Stage In-Order Core Pipeline Walkthrough [FIG 3-1]
+  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider [FIG 3-5]
+  - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 3-6]
+  - 5.4 Control-Flow Hazards, Branch Evaluation & Pipeline Flushes
+  - 5.5 Cycle-Accurate Instruction Execution Profiles & Latencies
+- **Chapter 6: Memory and Interconnect Subsystems**
+  - 6.1 Non-Blocking 15-Master x 9-Slave AXI4 Crossbar Switch Matrix [FIG 5-1]
+  - 6.2 Independent 5-Channel AXI4 Transaction Lifecycle (AW, W, B, AR, R)
+  - 6.3 Crossbar Arbitration, Deadlock Freedom & DECERR Traps
+  - 6.4 Synchronous APB Bridge & 17-Peripheral Address Aperture
+  - 6.5 Coherent Shared L2 Cache Subsystem (512KB, 4-Way, MESI) [FIG 5-3]
+  - 6.6 Synthesizable DDR4 SDRAM Controller & Bank Scheduler [FIG 5-2]
+  - 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW) [FIG 7-1]
+- **Chapter 7: Boot, Reset, and Power Management**
+  - 7.1 Cold Boot Hardware Reset Sequence & Reset Vector [FIG 8-2]
+  - 7.2 BootROM Execution (`0x1000_0000`) & Multi-Core Parking
+  - 7.3 Platform-Level Interrupt Controller (PLIC) Multi-Core Delivery [FIG 4-1]
+  - 7.4 Real-Time Clock (`rtc`) 1-Bit Toggle CDC & Timer IRQs [FIG 4-2]
+  - 7.5 Reset Synchronization (2-FF Deassertion) & Domain Isolation
+  - 7.6 Power-Aware Architecture & Dynamic Clock Suppression
+- **Chapter 8: Peripherals and Additional Subsystems**
+  - 8.1 Industrial Peripherals (UART 16550, CAN 2.0B, I2C, SPI, GPIO, Watchdog)
+  - 8.2 High-Speed Networking & Expansion (Gigabit Ethernet, PCIe Gen2, USB 2.0)
+  - 8.3 High-Definition Video Pipeline (MIPI CSI-2, Bayer ISP, HDMI TMDS) [FIG 6-2]
+  - 8.4 Cryptographic Security Enclave (AES-256, SHA-256, DRBG, TRNG) [FIG 6-1]
+  - 8.5 Mass Storage Controllers (SD/eMMC, QSPI XIP Flash)
+- **Chapter 9: Verification Methodology and Evidence**
+  - 9.1 Verification Hierarchy & 7-Phase ASIC Sign-Off Pipeline [FIG 8-1]
+  - 9.2 Functional & Dynamic Simulation (109 Testbenches, 80+ VCDs)
+  - 9.3 Formal Verification (Z3 SMT2 Proofs: Crossbar, Snoop, Fetch, RegFile)
+  - 9.4 Differential Verification & RISC-V Compliance Suite
+  - 9.5 SystemVerilog Assertions (SVA) & Protocol Monitors
+  - 9.6 Code & Functional Coverage Analysis (&gt;77.4% Core Coverage)
+  - 9.7 Cycle-Accurate Multi-Core Performance Benchmarks & Telemetry
+  - 9.8 Power-Aware Simulation & Clock Gating Verification
+- **Chapter 10: Traceability and Engineering Status**
+  - 10.1 Requirements-to-Implementation Traceability Matrix
+  - 10.2 Module-to-Verification Evidence Cross-Reference
+  - 10.3 Known Architectural Limitations & Physical Gaps
+  - 10.4 Reproduction Instructions & Simulation Execution Guide
+  - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index

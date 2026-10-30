@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SMVDU TITAN-X — Prototype 2: Processor Architecture</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 18mm 14mm 18mm 14mm;
+    @bottom-center {
+        content: "Page " counter(page);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+    }
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #1e293b;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+.header-bar {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 4px;
+    margin-bottom: 12pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.header-bar h1 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+.header-bar .meta {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #0284c7;
+}
+h2 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #0369a1;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+}
+p {
+    text-align: justify;
+    text-justify: inter-word;
+    margin: 3.5pt 0;
+}
+.method-box {
+    background-color: #f8fafc;
+    border-left: 3.5px solid #0284c7;
+    padding: 6pt 10pt;
+    margin: 6pt 0;
+    font-size: 8pt;
+    line-height: 1.4;
+    border-radius: 2px;
+}
+.method-box strong {
+    color: #0369a1;
+}
+.cad-figure {
+    text-align: center;
+    margin: 10pt auto;
+    padding: 0;
+    page-break-inside: avoid;
+    background: #ffffff;
+}
+.cad-figure img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    background: #ffffff;
+}
+.pre-guide, .post-guide {
+    font-size: 7.8pt;
+    line-height: 1.35;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 5pt 8pt;
+    margin: 4pt 0;
+    border-radius: 3px;
+    text-align: left;
+}
+.pre-guide strong, .post-guide strong {
+    color: #0f172a;
+}
+.cad-caption {
+    font-size: 8pt;
+    font-weight: 500;
+    color: #334155;
+    margin-top: 4pt;
+    margin-bottom: 3pt;
+    text-align: center;
+}
+.cad-caption strong {
+    color: #0f172a;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0;
+    font-size: 7.2pt;
+    page-break-inside: avoid;
+}
+th, td {
+    padding: 3.5pt 4.5pt;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+}
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+    <h1>Chapter 3: System Architecture & Subsystem Topology</h1>
+    <div class="meta">SMVDU TITAN-X Microprocessor Datasheet | Rev. 2.1</div>
+</div>
+
+<div class="method-box">
+    <p><strong>In one sentence:</strong> The TITAN-X system architecture is a heterogeneous multi-core System-on-Chip integrating five 64-bit RISC-V cores around a non-blocking 15-Master &times; 9-Slave AXI4 crossbar backbone.</p>
+    <p><strong>Why it matters:</strong> Modern edge-AI, video, and communication workloads require high throughput without starving deterministic control tasks. TITAN-X decouples heavy compute from supervisory functions across dedicated harts sharing coherent memory.</p>
+    <p><strong>How it works:</strong> Application Harts 0..3 execute compute tasks using dual 64-bit AXI4 master channels, while Hart 4 supervises security, power, and real-time peripherals. High-speed masters (Ethernet, PCIe, USB) stream into main memory while low-speed I/O is isolated behind a synchronous APB bridge.</p>
+    <p><strong>Inside the hardware:</strong> Centered around <code>axi4_crossbar.v</code>, <code>titan_x_top.v</code>, <code>l2_cache_top.v</code> (Slave 1), <code>ddr_ctrl_top.v</code> (Slave 0), and <code>apb_bridge.v</code>.</p>
+    <p><strong>Evidence:</strong> 100% RTL port parity, 100-cycle UVM constrained-random matrix stress test (0 scoreboard errors), and Z3 formal proof of crossbar non-blocking deadlock-freedom (<code>axi4_crossbar.smt2</code>).</p>
+</div>
+
+<h2>3.1 Chip-Level Architecture Schematic</h2>
+
+<div class="cad-figure">
+    <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the macro-level physical topology of the TITAN-X SoC, the central role of the 15M&times;9S AXI4 Switched Central Resource backbone, the allocation of peripheral channels, and the isolation of the multi-core megamodule.</div>
+    <img src="../figures/fig_02_01_top_level_soc.svg" alt="Figure 2-1 Top Level SoC Architecture">
+    <div class="cad-caption"><strong>Figure 2-1.</strong> SMVDU TITAN-X SoC Functional Block Diagram (Texas Instruments TMS320C6454 Standard)</div>
+    <div class="post-guide"><strong>How to Read This Diagram:</strong>
+    1. <strong>Central Spine:</strong> The wide vertical column represents the 15M&times;9S AXI4 crossbar.
+    2. <strong>Left Peripherals:</strong> Low-speed communication (UART, CAN, I2C, SPI) and high-speed I/O (GbE, PCIe, USB) connect via dedicated APB bridges and AXI masters.
+    3. <strong>Right Megamodule:</strong> The dashed box encloses the 5-Core compute complex, shared L2 cache, and cryptographic security enclave.
+    4. <strong>Footnotes [A]..[E]:</strong> Provide exact microarchitectural operational details for DDR4, crossbar, boot sequencing, APB bridging, and reset synchronization.
+    </div>
+</div>
+
+<div style="page-break-after: always;"></div>
+
+<h2>3.2 Multi-Core Compute Cluster & Interrupt Topology</h2>
+
+<div class="cad-figure">
+    <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the internal structure of the 5-core processing cluster, showing exact RTL master assignments (M0..M9), interrupt distribution from the PLIC/RTC bus, and aggregation into the Shared L2 Cache.</div>
+    <img src="../figures/fig_02_02_core_cluster.svg" alt="Figure 2-2 Multi-Core Cluster Interconnect">
+    <div class="cad-caption"><strong>Figure 2-2.</strong> Multi-Core Cluster Interconnect, Interrupt Distribution, and Cache Topology</div>
+    <div class="post-guide"><strong>How to Read This Diagram:</strong>
+    1. <strong>Top Bus Backbone:</strong> The horizontal double-line bar distributes 10 PLIC external interrupt contexts and 5 RTC timer interrupts to Harts 0 through 4.
+    2. <strong>Core Containers:</strong> Each hart displays its 5 internal stages: Pipeline, L1 Caches, CSR Unit, MMU, and AXI4-M Initiators.
+    3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports into the Shared L2 Cache.
+    4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, L1 write buffers, and aggregate 19.2 GB/s cluster fabric bandwidth.
+    </div>
+</div>
+
+</body>
+</html>

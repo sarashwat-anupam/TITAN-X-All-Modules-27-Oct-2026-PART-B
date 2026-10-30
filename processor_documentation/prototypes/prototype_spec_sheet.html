@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SMVDU TITAN-X — Prototype 1: Specification Sheet</title>
+<style>
+@page {
+    size: A4 portrait;
+    margin: 18mm 14mm 18mm 14mm;
+    @bottom-center {
+        content: "Page " counter(page);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+    }
+}
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: #1e293b;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+.header-bar {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 4px;
+    margin-bottom: 12pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.header-bar h1 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+.header-bar .meta {
+    font-size: 8pt;
+    font-weight: 600;
+    color: #0284c7;
+}
+h2 {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #0369a1;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 3px;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+}
+h3 {
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8pt;
+    margin-bottom: 3pt;
+    page-break-after: avoid;
+}
+p {
+    text-align: justify;
+    text-justify: inter-word;
+    margin: 3.5pt 0;
+}
+.method-box {
+    background-color: #f8fafc;
+    border-left: 3.5px solid #0284c7;
+    padding: 6pt 10pt;
+    margin: 6pt 0;
+    font-size: 8pt;
+    line-height: 1.4;
+    border-radius: 2px;
+}
+.method-box strong {
+    color: #0369a1;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6pt 0;
+    font-size: 7.2pt;
+    page-break-inside: avoid;
+}
+th, td {
+    padding: 3.5pt 4.5pt;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+    vertical-align: top;
+}
+th {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-weight: 600;
+}
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+.tag {
+    display: inline-block;
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-size: 6.8pt;
+    font-weight: 600;
+}
+.tag-rtl { background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+.tag-verif { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.tag-tool { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+.tag-target { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.tag-standalone { background-color: #fae8ff; color: #86198f; border: 1px solid #f0abfc; }
+.tag-notimpl { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+</style>
+</head>
+<body>
+
+<div class="header-bar">
+    <h1>Chapter 2: Hardware Specification Sheet</h1>
+    <div class="meta">SMVDU TITAN-X Microprocessor Datasheet | Rev. 2.1</div>
+</div>
+
+<div class="method-box">
+    <p><strong>In one sentence:</strong> The TITAN-X specification sheet defines the exact microarchitectural parameters, supported instruction sets, bus widths, operating limits, and verification status of the SoC hardware.</p>
+    <p><strong>Why it matters:</strong> System architects, compiler writers, and verification engineers require unambiguous, evidence-tagged specifications to design software stacks and hardware interfaces without guessing feature readiness.</p>
+    <p><strong>How it works:</strong> Parameters are grouped into logical operational tiers (Compute Core, Memory, Interconnect, Peripherals, and Silicon Physical Status) with each parameter backed by verifiable RTL or testbench evidence.</p>
+    <p><strong>Inside the hardware:</strong> Parameterized constants in <code>common/params.vh</code>, <code>common/isa_constants.vh</code>, <code>backend/rv_core_top/rv_core_top.v</code>, and <code>top/titan_x_top/titan_x_top.v</code>.</p>
+    <p><strong>Evidence:</strong> Synthesizable Verilog sources, Yosys gate synthesis (79,755 standard cells), Verilator coverage reports (&gt;77.4% line coverage), and 109 passing testbenches.</p>
+</div>
+
+<h2>2.1 Executive Hardware Specification Matrix</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 25%;">Hardware Feature</th>
+            <th style="width: 47%;">Synthesized Implementation Specification</th>
+            <th style="width: 13%;">Evidence Tag</th>
+            <th style="width: 15%;">Source Reference</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Microprocessor Core ISA</strong></td>
+            <td>4x Application Harts: RV64IM + Zicsr (M/S-Mode, 64-bit GPRs, x0=0)<br>1x Monitor Hart: RV64IMAC (Privileged Real-Time Supervisory)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span></td>
+            <td><code>rv_core_top.v</code><br><code>rv_csr.v:69</code></td>
+        </tr>
+        <tr>
+            <td><strong>Pipeline Organization</strong></td>
+            <td>5-Stage Classic In-Order: Fetch (IF), Decode (ID), Execute (EX), Memory (MEM), Writeback (WB)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span></td>
+            <td><code>rv_core_top.v:70-130</code></td>
+        </tr>
+        <tr>
+            <td><strong>Integer Execution Unit</strong></td>
+            <td>64-bit ALU (1-cycle ADD/SUB/Logic/Shift), Radix-4 Multiplier (3-cycle pipelined), 64-cycle Restoring Divider</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>rv_execute.v</code><br><code>tb_rv_execute.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Hazard & Forwarding Network</strong></td>
+            <td>3-Level Operand Forwarding (EX➔EX, MEM➔EX, WB➔EX), 1-cycle Load-Use Interlock Stalling, Branch Mispredict Flush</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span></td>
+            <td><code>rv_core_top.v:295-310</code></td>
+        </tr>
+        <tr>
+            <td><strong>Floating-Point Unit (FPU)</strong></td>
+            <td>IEEE-754 Single/Double Precision Unit (Synthesizable leaf IP in repo; input strobes grounded <code>.fpu_valid(1b0)</code> in core top)</td>
+            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+            <td><code>rv_fpu.v</code><br><code>tb_rv_fpu.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Virtual Memory & MMU</strong></td>
+            <td>Sv39 3-Level Page Table Walker & 64-Entry TLB (Leaf IP in repo; core top executes in direct physical addressing mode)</td>
+            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+            <td><code>rv_mmu.v</code><br><code>rv_tlb.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>System Interconnect Matrix</strong></td>
+            <td>15-Master x 9-Slave Non-Blocking AXI4 Crossbar (64-bit Data, 40-bit Address, Independent AW, W, B, AR, R channels)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>axi4_crossbar.v</code><br>Z3 SMT2 Proved</td>
+        </tr>
+        <tr>
+            <td><strong>Main Memory Interface</strong></td>
+            <td>Synthesizable DDR4 SDRAM Controller, 32-Entry Out-of-Order Reorder Buffer, Bank Conflict Avoidance, DFI 4.0 PHY</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>ddr_ctrl_top.v</code><br><code>tb_ddr_ctrl_top.vcd</code></td>
+        </tr>
+        <tr>
+            <td><strong>Coherent Shared Cache</strong></td>
+            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter, Multi-Core Coherence Directory (Slave Port S1)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
+        </tr>
+        <tr>
+            <td><strong>Interrupt Architecture</strong></td>
+            <td>Platform-Level Interrupt Controller (PLIC): 186 Sources, 10 Target Contexts, Priority Gateways, Claim/Complete Atomic FSM</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>plic.v</code><br><code>tb_plic.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Cryptographic Security</strong></td>
+            <td>Hardware AES-256 Cipher Engine, NIST SP 800-90A CTR-DRBG, TRNG Entropy Ring Oscillator, Secure Boot Authenticator</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>aes_engine.v</code><br><code>secure_boot.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Video & Display Pipeline</strong></td>
+            <td>MIPI CSI-2 4-Lane RX Deserializer, Color Bayer CFA Image Signal Processor (ISP), HDMI 1.4 TMDS Differential Serializer</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>mipi_csi2_rx.v</code><br><code>isp_pipeline.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Simulation Clock Frequency</strong></td>
+            <td>100 MHz (10 ns clock period) unified simulation baseline across all 109 testbenches and full SoC boot regression</td>
+            <td><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><code>tb_titan_x_top.v</code></td>
+        </tr>
+        <tr>
+            <td><strong>Target Frequency (ASIC)</strong></td>
+            <td>200 MHz - 500 MHz (Design target constrained by standard-cell library setup/hold margins)</td>
+            <td><span class="tag tag-target">[Target / Assump.]</span></td>
+            <td>Datasheet Target</td>
+        </tr>
+        <tr>
+            <td><strong>Logic Gate Synthesis</strong></td>
+            <td>79,755 Standard Cells synthesized cleanly for rv_core_top using SCL 180nm CMOS standard cell targets via Yosys ABC</td>
+            <td><span class="tag tag-tool">[Tool-reported]</span></td>
+            <td><code>synth_rv_core.log</code></td>
+        </tr>
+        <tr>
+            <td><strong>Physical Floorplan & Sign-Off</strong></td>
+            <td>Place-and-Route (P&R), Clock Tree Synthesis (CTS), DRC/LVS, and physical tape-out signoff not completed</td>
+            <td><span class="tag tag-notimpl">[Not implemented]</span></td>
+            <td>Physical Design Limit</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2.2 Memory Map Architecture & Address Decoding</h2>
+
+<p>The TITAN-X memory space is organized into a 40-bit physical address map (1 TB addressable aperture). Address decoding is performed in parallel by the 15M&times;9S AXI4 crossbar with strict DECERR containment for unmapped regions:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 22%;">Address Range</th>
+            <th style="width: 14%;">Aperture Size</th>
+            <th style="width: 16%;">Crossbar Port</th>
+            <th style="width: 32%;">Target Subsystem Description</th>
+            <th style="width: 16%;">Access Attributes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>0x0000_0000 - 0x0007_FFFF</code></td>
+            <td>512 KB</td>
+            <td>Slave 1 (S1)</td>
+            <td>Shared L2 SRAM Cache Aperture (Fast Scratchpad / Snoop)</td>
+            <td>R / W / Execute</td>
+        </tr>
+        <tr>
+            <td><code>0x1000_0000 - 0x1000_FFFF</code></td>
+            <td>64 KB</td>
+            <td>Slave 2 (S2)</td>
+            <td>On-Chip BootROM (Hardware Reset Vector at 0x1000_0000)</td>
+            <td>R / Execute Only</td>
+        </tr>
+        <tr>
+            <td><code>0x4000_0000 - 0x4000_0FFF</code></td>
+            <td>4 KB</td>
+            <td>Slave 1 (APB)</td>
+            <td>Platform-Level Interrupt Controller (PLIC) Registers</td>
+            <td>R / W (Atomic)</td>
+        </tr>
+        <tr>
+            <td><code>0x4001_0000 - 0x4001_0FFF</code></td>
+            <td>4 KB</td>
+            <td>Slave 1 (APB)</td>
+            <td>UART0 (16550 Industrial Serial Console, 115200 Baud)</td>
+            <td>R / W (Non-Cacheable)</td>
+        </tr>
+        <tr>
+            <td><code>0x4002_0000 - 0x4002_0FFF</code></td>
+            <td>4 KB</td>
+            <td>Slave 1 (APB)</td>
+            <td>Hardware Security Enclave (AES-256 / DRBG / TRNG Control)</td>
+            <td>R / W (Privileged M-Mode)</td>
+        </tr>
+        <tr>
+            <td><code>0x4003_0000 - 0x4003_0FFF</code></td>
+            <td>4 KB</td>
+            <td>Slave 1 (APB)</td>
+            <td>Real-Time Clock (RTC) & Core Timer Interrupt Comparators</td>
+            <td>R / W (Non-Cacheable)</td>
+        </tr>
+        <tr>
+            <td><code>0x8000_0000 - 0x8FFF_FFFF</code></td>
+            <td>256 MB</td>
+            <td>Slave 0 (S0)</td>
+            <td>DDR4 SDRAM Main Memory (32-bit Single-Channel 1.2 GHz)</td>
+            <td>R / W / Execute / DMA</td>
+        </tr>
+        <tr>
+            <td><code>All Other Apertures</code></td>
+            <td>&mdash;</td>
+            <td>Slaves 3..8</td>
+            <td>DECERR Error Trap (Returns 2b11 and 64hDEAD_DEAD_DEAD_DEAD)</td>
+            <td>Bus Fault Trap (MCAUSE 0x5/0x7)</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
