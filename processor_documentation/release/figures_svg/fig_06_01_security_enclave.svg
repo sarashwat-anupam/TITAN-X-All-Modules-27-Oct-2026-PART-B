@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 510" width="840" height="510">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="840" height="510" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Security Subsystem</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Hardware Cryptographic Enclave (`peripherals/crypto/`)</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 8-2. Hardware Security Enclave, AES-256 Engine, DRBG/TRNG Entropy, and Key Storage Ladder</text>
+  <rect x="25.0" y="55.0" width="790.0" height="395.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Hardware Security Enclave Architecture (`aes_engine.v`, `drbg.v`, `trng.v`)</text>
+  <rect x="35.0" y="95.0" width="145.0" height="115.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="180.0,123.8 176.0,152.5 180.0,181.2" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="107.5" y="129.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB Slave Interface</text>
+  <text x="107.5" y="138.7" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Base: 0x4003_0000</text>
+  <text x="107.5" y="147.9" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Command &amp; Status</text>
+  <text x="107.5" y="157.1" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 256-bit Key Input</text>
+  <text x="107.5" y="166.3" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 128-bit Plaintext Latch</text>
+  <text x="107.5" y="175.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- DMA Handshake</text>
+  <rect x="35.0" y="225.0" width="145.0" height="100.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="107.5" y="248.8" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Secure Key Ladder</text>
+  <text x="107.5" y="259.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">&amp; Root-of-Trust</text>
+  <text x="107.5" y="269.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 256-bit eFuse Key</text>
+  <text x="107.5" y="280.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- One-Way Derivation</text>
+  <text x="107.5" y="290.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Hardware Tamper Detect</text>
+  <text x="107.5" y="301.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Zeroize on Fault</text>
+  <rect x="230.0" y="95.0" width="320.0" height="230.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="240.0" y="109.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AES-256 Block Cipher Engine (`aes_engine.v`)</text>
+  <rect x="240.0" y="125.0" width="300.0" height="38.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="390.0" y="144.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Key Expansion Unit: 14 Round Keys (256-bit -&gt; 1920-bit)</text>
+  <rect x="240.0" y="172.0" width="300.0" height="78.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="390.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">14-Round Iterative Transformation Core</text>
+  <text x="390.0" y="200.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- SubBytes (Non-Linear S-Box Lookup)</text>
+  <text x="390.0" y="211.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ShiftRows (Cyclic Permutation)</text>
+  <text x="390.0" y="221.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MixColumns (Galois Field GF(2^8) Matrix Mult)</text>
+  <text x="390.0" y="232.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AddRoundKey (XOR with Expanded Round Key)</text>
+  <rect x="240.0" y="260.0" width="300.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="390.0" y="279.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Ciphertext / Plaintext Output Register (128-bit)</text>
+  <text x="390.0" y="291.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Throughput: 1.6 Gbps @ 100 MHz (14 Cycles per Block)</text>
+  <polyline points="180.0,145.0 230.0,145.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="193.5" y="140.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="194.0" y1="149.5" x2="201.0" y2="140.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="184.5" y="132.0" width="26.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="197.5" y="137.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/128</text>
+  <rect x="191.3" y="147.0" width="42.4" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="212.5" y="154.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DATA_IN</text>
+  <polyline points="180.0,275.0 230.0,275.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="193.5" y="270.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="194.0" y1="279.5" x2="201.0" y2="270.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="184.5" y="262.0" width="26.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="197.5" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/256</text>
+  <rect x="193.9" y="277.0" width="37.2" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="212.5" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">KEY_IN</text>
+  <rect x="575.0" y="95.0" width="225.0" height="230.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="585.0" y="109.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Randomness Engine</text>
+  <rect x="590.0" y="125.0" width="195.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="687.5" y="140.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">TRNG Physical Entropy (`trng.v`)</text>
+  <text x="687.5" y="152.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Ring-Oscillator Jitter</text>
+  <text x="687.5" y="164.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Von Neumann De-biaser</text>
+  <rect x="590.0" y="195.0" width="195.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="687.5" y="214.2" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">SP800-90A DRBG (`drbg.v`)</text>
+  <text x="687.5" y="224.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Deterministic RNG</text>
+  <text x="687.5" y="235.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Hash-DRBG State</text>
+  <text x="687.5" y="245.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Periodic Reseeding</text>
+  <polyline points="687.0,180.0 687.0,195.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="691.0" y="182.5" width="42.4" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="693.0" y="187.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">ENTROPY</text>
+  <rect x="35.0" y="345.0" width="765.0" height="85.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="417.5" y="366.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Secure Boot Authentication Engine &amp; Hardware ROM (`secure_boot.v`, `axi_rom.v`)</text>
+  <text x="417.5" y="377.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RSA-2048 / ECC P-256 Signature Verification FSM with Hardware eNVM</text>
+  <text x="417.5" y="387.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- SHA-256 Digest Acceleration Engine (64 Rounds per 512-bit Block)</text>
+  <text x="417.5" y="398.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Golden Image Authenticity Check: Pre-Execution Signature Validation</text>
+  <text x="417.5" y="408.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Hardware Lockout: Asserts `boot_fail` and halts processor cluster on cryptographic signature failure</text>
+  <polyline points="390.0,325.0 390.0,345.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="460.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. AES core provides DPA (Differential Power Analysis) counter-measures with masked S-box substitutions.</text>
+  <text x="35.0" y="472.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Security enclave possesses dedicated isolated power domain with independent voltage supervisor.</text>
+</svg>

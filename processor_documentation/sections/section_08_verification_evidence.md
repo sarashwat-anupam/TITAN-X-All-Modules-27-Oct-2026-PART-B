@@ -39,7 +39,7 @@
 | **Memory Controllers** | 8 | `memory/ddr_ctrl_top/`, `memory/ddr_scheduler/`| **100%** (8/8) | DDR4 command scheduling, page-hit optimization, refresh FSM |
 | **Peripherals & Comms** | 35 | `peripherals/*/tb_*.v`, `storage/*/tb_*.v` | **100%** (35/35) | 16550 UART FIFOs, CAN 2.0B filtering, GbE DMA, PCIe PIPE, USB |
 | **Security Enclave** | 14 | `frontend/crypto/tb_*.v` | **100%** (14/14) | AES-128/192/256 cipher vectors, NIST DRBG, Secure Boot auth |
-| **Standalone IP Catalog**| 16 | `backend/rv_mmu/`, `backend/rv_fpu/`, etc. | **100%** (16/16) | Sv39 TLB/PTW walks, IEEE 754 FPU, 16 PMP regions, Gshare BPU |
+| **Subsystem IP Catalog** | 16 | `backend/rv_mmu/`, `backend/rv_fpu/`, etc. | **100%** (16/16) | Sv39 TLB/PTW walks, IEEE 754 FPU, 16 PMP regions, Gshare BPU |
 | **SoC Monolithic Suite** | 29 | `top/titan_x_top/tb_fresh_titan_x_top.v` | **100%** (29/29) | Multi-core boot, crossbar arbitration, DECERR traps, DDR4 writes |
 
 ### 2. Universal Verification Methodology (UVM) Environment Architecture

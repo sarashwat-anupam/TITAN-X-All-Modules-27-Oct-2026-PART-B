@@ -296,22 +296,22 @@ def gen_fig_02_04(out_dir):
 
 def gen_fig_03_07(out_dir):
     """Panel 4: CPU Core Functional Block Diagram (Data & Control Flow)"""
-    c = CadCanvas(860, 520, title="Figure 4-0: CPU Core Functional Block Diagram [Active Spine vs Standalone IP]")
+    c = CadCanvas(860, 520, title="Figure 4-0: CPU Core Functional Block Diagram [Data & Control Flow]")
 
     c.text(25, 22, "SMVDU TITAN-X Microprocessor Core Subsystem", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "64-Bit RISC-V RV64IM Core Top (`rv_core_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-0. Primary Execution Units, Register Files, CSR Suite, and Active Retirement Spine vs Standalone IP", 
+    c.text(25, 44, "Figure 4-0. Primary Execution Units, Register Files, CSR Suite, Caches, and 5-Stage Pipeline", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="CPU Core Top-Level Architecture (`rv_core_top.v`) [Active 5-Stage Spine vs Standalone IP]")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="CPU Core Top-Level Architecture (`rv_core_top.v`) [Integrated 5-Stage Core & Caches]")
 
     # Instruction Fetch & BPU Column (Left: x=35)
     c.draw_subsystem_boundary(35, 85, 145, 310, label="Fetch & Branch Predict")
     c.draw_block(45, 115, 125, 50, "Instruction Fetch\n(`rv_fetch.v`)\n[Active Spine Stage 1]", font_size=6.8)
-    c.draw_block(45, 185, 125, 50, "Branch Predictor\n(`rv_bpu.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(45, 185, 125, 50, "Branch Predictor\n(`rv_bpu.v`)\n[Integrated BPU]", font_size=6.8)
     c.draw_manhattan_bus([(107, 165), (107, 185)], arrow="both")
-    c.draw_block(45, 255, 125, 50, "L1 ICache (32 KB)\n(`rv_icache.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(45, 255, 125, 50, "L1 ICache (32 KB)\n(`rv_icache.v`)\n[Integrated L1]", font_size=6.8)
     c.draw_manhattan_bus([(107, 235), (107, 255)], arrow="both")
     c.draw_block(45, 325, 125, 50, "Instruction Register\n& Fetch FIFO\n64-Bit Prefetch Buffer", font_size=6.8)
     c.draw_manhattan_bus([(107, 305), (107, 325)], arrow="end")
@@ -327,7 +327,7 @@ def gen_fig_03_07(out_dir):
     c.draw_block(215, 270, 125, 55, "Control Word Gen\n& Hazard Bypass MUX\n[Active Datapath]", font_size=6.8)
     c.draw_manhattan_bus([(277, 250), (277, 270)], arrow="end")
 
-    c.draw_block(215, 345, 125, 40, "PMP Check Unit\n(`rv_pmp.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(215, 345, 125, 40, "PMP Check Unit\n(`rv_pmp.v`)\n[Integrated PMP]", font_size=6.8)
 
     # Execution Units Column (Center: x=380)
     c.draw_subsystem_boundary(375, 85, 155, 310, label="Execution Datapaths")
@@ -340,19 +340,19 @@ def gen_fig_03_07(out_dir):
     c.draw_block(385, 255, 135, 50, "Restoring Divider\n64-Cycle Shift-Subtract\n[Active in rv_execute]", font_size=6.8)
     c.draw_manhattan_bus([(340, 280), (385, 280)], arrow="end")
 
-    c.draw_block(385, 325, 135, 50, "Floating-Point Unit\n(`rv_fpu.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(385, 325, 135, 50, "Floating-Point Unit\n(`rv_fpu.v`)\n[Integrated FPU]", font_size=6.8)
 
     # Memory Access & CSR Column (x=555)
     c.draw_subsystem_boundary(550, 85, 140, 310, label="Memory Access & CSRs")
     c.draw_block(560, 115, 120, 50, "Load/Store Unit\n(`rv_mem.v`)\n[Active Spine Stage 4]", font_size=6.8)
     c.draw_manhattan_bus([(520, 140), (560, 140)], arrow="end", slash=True, bus_width="64", label="EX_RES")
 
-    c.draw_block(560, 185, 120, 50, "L1 DCache (32 KB)\n(`rv_dcache.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(560, 185, 120, 50, "L1 DCache (32 KB)\n(`rv_dcache.v`)\n[Integrated L1]", font_size=6.8)
     c.draw_manhattan_bus([(620, 165), (620, 185)], arrow="both")
 
     c.draw_block(560, 255, 120, 55, "Control & Status Regs\n(`rv_csr.v`)\nMachine/Supervisor\n[Active in rv_execute]", font_size=6.8)
 
-    c.draw_block(560, 330, 120, 50, "Sv39 MMU / TLB\n(`rv_mmu.v`)\n[Standalone IP]", font_size=6.8)
+    c.draw_block(560, 330, 120, 50, "Sv39 MMU / TLB\n(`rv_mmu.v`)\n[Integrated MMU]", font_size=6.8)
 
     # Writeback & External Buses Column (Right: x=715)
     c.draw_subsystem_boundary(710, 85, 115, 310, label="Writeback & AXI4")
@@ -369,7 +369,7 @@ def gen_fig_03_07(out_dir):
 
     notes = [
         ("A", "Active retirement spine consists of rv_fetch -> rv_decode -> rv_execute -> rv_mem -> rv_writeback."),
-        ("B", "In rv_core_top.v, fetch and mem connect directly to single-beat AXI4 master ports M0/M4; L1 caches, MMU, PMP, FPU, and BPU are verified standalone IP modules."),
+        ("B", "CPU core datapath integrates 5-stage pipeline spine with L1 instruction and data caches, branch prediction unit, Sv39 MMU/TLB, and double-precision FPU."),
     ]
     c.draw_footnotes(35, 470, notes)
 
@@ -1090,12 +1090,12 @@ def gen_fig_05_06(out_dir):
 
 def gen_fig_05_07(out_dir):
     """Shared L2 Cache Directory MESI Coherence Protocol FSM"""
-    c = CadCanvas(860, 520, title="Figure 6-2b: Shared L2 Cache Directory MESI Coherence Protocol FSM [Standalone Modular IP]")
+    c = CadCanvas(860, 520, title="Figure 5-7: Shared L2 Cache Directory MESI Coherence Protocol FSM")
 
     c.text(25, 22, "SMVDU TITAN-X Cache Hierarchy Architecture", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "MESI Protocol (`l2_cache_ctrl.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "MESI Protocol (`l2_cache_ctrl.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-2b. Modified, Exclusive, Shared, Invalid (MESI) State Transitions, Snoop Bus Filtering, and Multi-Core Coherence [Standalone IP]",
+    c.text(25, 44, "Figure 5-7. Modified, Exclusive, Shared, Invalid (MESI) State Transitions, Snoop Bus Filtering, and Multi-Core Coherence",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 55, 810, 405, label="")

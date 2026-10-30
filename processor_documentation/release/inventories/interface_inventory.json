@@ -1,0 +1,122 @@
+[
+  {
+    "master_id": "M0",
+    "source": "Hart 0 Fetch",
+    "interface_type": "AXI4-M (Read-Only)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Instruction Ingest"
+  },
+  {
+    "master_id": "M1",
+    "source": "Hart 1 Fetch",
+    "interface_type": "AXI4-M (Read-Only)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Instruction Ingest"
+  },
+  {
+    "master_id": "M2",
+    "source": "Hart 2 Fetch",
+    "interface_type": "AXI4-M (Read-Only)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Instruction Ingest"
+  },
+  {
+    "master_id": "M3",
+    "source": "Hart 3 Fetch",
+    "interface_type": "AXI4-M (Read-Only)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Instruction Ingest"
+  },
+  {
+    "master_id": "M4",
+    "source": "Hart 0 Data",
+    "interface_type": "AXI4-M (Read/Write)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Load/Store Memory"
+  },
+  {
+    "master_id": "M5",
+    "source": "Hart 1 Data",
+    "interface_type": "AXI4-M (Read/Write)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Load/Store Memory"
+  },
+  {
+    "master_id": "M6",
+    "source": "Hart 2 Data",
+    "interface_type": "AXI4-M (Read/Write)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Load/Store Memory"
+  },
+  {
+    "master_id": "M7",
+    "source": "Hart 3 Data",
+    "interface_type": "AXI4-M (Read/Write)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Load/Store Memory"
+  },
+  {
+    "master_id": "M8",
+    "source": "Hart 4 Monitor Fetch",
+    "interface_type": "AXI4-M (Read-Only)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Telemetry Instruction"
+  },
+  {
+    "master_id": "M9",
+    "source": "Hart 4 Monitor Data",
+    "interface_type": "AXI4-M (Read/Write)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Telemetry Data"
+  },
+  {
+    "master_id": "M10",
+    "source": "Gigabit Ethernet MAC",
+    "interface_type": "AXI4-M (DMA)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Network Packet DMA"
+  },
+  {
+    "master_id": "M11",
+    "source": "PCIe Root Complex",
+    "interface_type": "AXI4-M (DMA)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "High-Speed Bus DMA"
+  },
+  {
+    "master_id": "M12",
+    "source": "USB 2.0 OTG",
+    "interface_type": "AXI4-M (DMA)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "USB Frame DMA"
+  },
+  {
+    "master_id": "M13",
+    "source": "Video DMA (VDMA)",
+    "interface_type": "AXI4-M (DMA)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Frame Buffer Stream"
+  },
+  {
+    "master_id": "M14",
+    "source": "eMMC Storage Controller",
+    "interface_type": "AXI4-M (DMA)",
+    "width_data": 64,
+    "width_addr": 40,
+    "role": "Block Storage DMA"
+  }
+]

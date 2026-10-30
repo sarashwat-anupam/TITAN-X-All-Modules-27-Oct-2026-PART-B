@@ -1,0 +1,274 @@
+[
+  {
+    "port_name": "clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "System/Control",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "rst_n",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "System/Control",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_addr",
+    "direction": "output",
+    "width": "[15:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_ba",
+    "direction": "output",
+    "width": "[2:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_bg",
+    "direction": "output",
+    "width": "[1:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_ck_p",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_ck_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_cke",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_cs_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_ras_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_cas_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_we_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_reset_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_odt",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_act_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_dq",
+    "direction": "inout",
+    "width": "[63:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_dqs_p",
+    "direction": "inout",
+    "width": "[7:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ddr_dqs_n",
+    "direction": "inout",
+    "width": "[7:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Memory (DDR4)",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "pipe_clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "dedicated_domain",
+    "interface_group": "System/Control",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "eth_tx_clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "dedicated_domain",
+    "interface_group": "Network/Ethernet",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "eth_rx_clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "dedicated_domain",
+    "interface_group": "Network/Ethernet",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "ulpi_clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "System/Control",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "mipi_rxbyteclkhs",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_clk_pixel",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_clk_tmds",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_tmds_clk_p",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_tmds_clk_n",
+    "direction": "output",
+    "width": "[0:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_tmds_data_p",
+    "direction": "output",
+    "width": "[2:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "hdmi_tmds_data_n",
+    "direction": "output",
+    "width": "[2:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "Video",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "rtc_clk",
+    "direction": "input",
+    "width": "[0:0]",
+    "clock_domain": "dedicated_domain",
+    "interface_group": "System/Control",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "uart_tx",
+    "direction": "output",
+    "width": "[4:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "UART",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "uart_rx",
+    "direction": "input",
+    "width": "[4:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "UART",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "can_tx",
+    "direction": "output",
+    "width": "[1:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "CAN",
+    "boundary_type": "Package Pad Boundary"
+  },
+  {
+    "port_name": "can_rx",
+    "direction": "input",
+    "width": "[1:0]",
+    "clock_domain": "sys_clk_100m",
+    "interface_group": "CAN",
+    "boundary_type": "Package Pad Boundary"
+  }
+]

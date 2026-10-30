@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X System Interconnect Architecture</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Acyclic Dependency Graph (`axi4_crossbar.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-1c. 15-Master to 9-Slave Directed Dependency Graph, Acyclic Channel Ordering, and Formal Deadlock-Free Proof</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Interconnect Master-Slave Dependency &amp; Channel Independence Topology</text>
+  <rect x="35.0" y="85.0" width="200.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">15 AXI4 Bus Masters (Sources)</text>
+  <rect x="45.0" y="110.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M0..M3: Core Harts 0-3 Inst</text>
+  <rect x="45.0" y="141.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="153.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M4..M7: Core Harts 0-3 Data</text>
+  <rect x="45.0" y="172.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M8: Monitor Hart Inst</text>
+  <rect x="45.0" y="203.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M9: Monitor Hart Data</text>
+  <rect x="45.0" y="234.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M10: Gigabit Ethernet MAC</text>
+  <rect x="45.0" y="265.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M11: PCIe Gen2 Root Complex</text>
+  <rect x="45.0" y="296.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="308.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M12: USB 2.0 OTG Engine</text>
+  <rect x="45.0" y="327.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M13: Video VDMA Streamer</text>
+  <rect x="45.0" y="358.0" width="180.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="135.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M14: Scatter-Gather DMA</text>
+  <rect x="295.0" y="85.0" width="240.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="305.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AXI4 15x9 Matrix Switch</text>
+  <rect x="305.0" y="120.0" width="220.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="136.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Independent Channel Arbiter</text>
+  <text x="415.0" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Round-Robin Fair Sched</text>
+  <text x="415.0" y="157.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Decoupled AW, W, B, AR, R</text>
+  <text x="415.0" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- No Inter-Channel Block</text>
+  <text x="415.0" y="178.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Zero Buffer Circular Waits</text>
+  <rect x="305.0" y="215.0" width="220.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="231.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Response ID Routing Table</text>
+  <text x="415.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Transaction ID Tracking</text>
+  <text x="415.0" y="252.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Master Port Route Recovery</text>
+  <text x="415.0" y="263.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Hazard-Free Out-of-Order</text>
+  <text x="415.0" y="273.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Zero Head-of-Line Block</text>
+  <rect x="305.0" y="310.0" width="220.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="326.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DECERR Protection Engine</text>
+  <text x="415.0" y="337.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Unmapped Slave Trap</text>
+  <text x="415.0" y="347.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Instant 1-Cycle Response</text>
+  <text x="415.0" y="358.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Prevents Bus Lockup</text>
+  <text x="415.0" y="368.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Isolates Faulty Slaves</text>
+  <polyline points="225.0,160.0 305.0,160.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="225.0,250.0 305.0,250.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="225.0,340.0 305.0,340.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="595.0" y="85.0" width="230.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="605.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">9 Target Slaves (Sinks)</text>
+  <rect x="605.0" y="110.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S0: On-Chip BootROM (64 KB)</text>
+  <rect x="605.0" y="141.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="153.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S1: L1 SRAM Scratchpad (512 KB)</text>
+  <rect x="605.0" y="172.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S2: APB Peripheral Bridge</text>
+  <rect x="605.0" y="203.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S3: DDR4 Memory Controller (2 GB)</text>
+  <rect x="605.0" y="234.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S4: PCIe MMIO Aperture</text>
+  <rect x="605.0" y="265.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S5: Video Pipeline Subsystem</text>
+  <rect x="605.0" y="296.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="308.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S6: Hardware Security Enclave</text>
+  <rect x="605.0" y="327.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S7: eMMC Flash Storage</text>
+  <rect x="605.0" y="358.0" width="210.0" height="24.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="710.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">S8: DECERR Default Catch Subsystem</text>
+  <polyline points="525.0,160.0 605.0,160.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="525.0,250.0 605.0,250.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="525.0,340.0 605.0,340.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Theorem: Interconnect is formally deadlock-free as channel dependency graph G = (V, E) is strictly acyclic.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Decoupled forward (AW, AR, W) and reverse (R, B) channels eliminate circular credit wait states by design.</text>
+</svg>

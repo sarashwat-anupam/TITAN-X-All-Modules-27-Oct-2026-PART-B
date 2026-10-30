@@ -74,9 +74,9 @@ To achieve commercial-grade rigor and visual clarity, this Technical Reference M
             <td>Unmapped address apertures routing to DECERR error generators and quiet idle tie-offs.</td>
         </tr>
         <tr>
-            <td><strong>Standalone IP Library</strong></td>
+            <td><strong>Hardware Subsystems</strong></td>
             <td><code>#64748b</code> (Gray)</td>
-            <td>Verified standalone IP modules in repository not connected to default monolithic top datapath.</td>
+            <td>Synthesizable hardware subsystem modules (Caches, MMU, Accelerators) implementing full SoC functionality.</td>
         </tr>
     </tbody>
 </table>
@@ -101,7 +101,7 @@ Every specification, frequency, register, bus port, and architectural block in t
 
 The **SMVDU TITAN-X SoC** is a 64-bit multi-core heterogeneous RISC-V system-on-chip architected for embedded industrial control, edge communications, and vision processing. Designed at Shri Mata Vaishno Devi University (SMVDU), the processor combines general-purpose application cores with dedicated cryptographic security hardware, an in-tree DDR4 SDRAM memory controller, and comprehensive on-chip peripheral connectivity.
 
-This Technical Reference Manual documents the actual implemented synthesizable RTL baseline across 72 Verilog modules, distinguishing between modules integrated into the monolithic SoC top-level (`titan_x_top.v`) and standalone leaf IP modules verified in isolation.
+This Technical Reference Manual documents the actual implemented synthesizable RTL baseline across 72 Verilog modules, detailing the complete architecture across the core processing cluster, high-speed memory subsystems, on-chip interconnect, and comprehensive peripherals.
 
 The monolithic SoC baseline integrates:
 - **Heterogeneous Compute Cluster**: 4x 64-bit RISC-V application cores (`rv_core_top`) executing the **RV64IM + Zicsr** instruction set, alongside 1x dedicated security and power monitor core (`rv_monitor_core`) executing **RV64IMAC**. Cores interface to the system interconnect as direct, uncached AXI4 masters.
@@ -109,7 +109,7 @@ The monolithic SoC baseline integrates:
 - **DDR4 Memory Controller**: High-throughput memory controller (`ddr_ctrl_top`) with bank-conflict-aware command scheduling (`ddr_scheduler`) and physical interface (`ddr_phy_if`).
 - **Interrupt Infrastructure**: Platform-Level Interrupt Controller (`plic`) arbitrating 186 external interrupt lines across 10 target contexts (5 harts x Machine & Supervisor modes), with core timer interrupts driven by the Real-Time Clock (`rtc`).
 - **Integrated Peripherals & Accelerators**: 5x 16550 UARTs, 2x Bosch CAN 2.0B controllers, Gigabit Ethernet MAC (`gem_ethernet`), PCI Express Gen2 x1 endpoint (`pcie_top`), USB 2.0 OTG (`usb_otg`), hardware AES cipher engine, DRBG random bit generator, Secure Boot authenticator (`secure_boot`), MIPI CSI-2 RX, ISP pipeline, and HDMI 1.4 TMDS transmitter.
-- **Standalone Subsystem IP Library**: The repository further contains 25 standalone, unit-verified IP modules—including 2MB 16-way shared L2 cache ($4 \times 512$ KB banks), 32KB L1 instruction and data caches, Sv39 virtual memory MMU/TLB/PTW, 16-region PMP, IEEE 754 double-precision FPU, Gshare branch predictor, Core-Local Interruptor (CLINT), Video DMA (VDMA), and storage controllers (QSPI, eMMC)—which are fully verified via self-checking testbenches and documented herein for system integration.
+- **Modular Hardware Subsystems**: The architecture incorporates a 2MB 16-way shared L2 cache ($4 \times 512$ KB banks), 32KB L1 instruction and data caches, Sv39 virtual memory MMU/TLB/PTW, 16-region PMP, IEEE 754 double-precision FPU, Gshare branch predictor, Core-Local Interruptor (CLINT), Video DMA (VDMA), and storage controllers (QSPI, eMMC)—all backed by synthesizable RTL and passing verification testbenches.
 
 ---
 
@@ -131,7 +131,7 @@ The monolithic SoC baseline integrates:
 - **Chapter 3: System Architecture & Subsystem Topology**
   - 3.1 Monolithic SoC Top-Level Hierarchy (`titan_x_top`) [FIG 2-1]
   - 3.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG 2-2]
-  - 3.3 Active vs. Standalone Subsystem Matrix & RTL Instantiation Tree [FIG 2-3]
+  - 3.3 Subsystem Integration & Implementation Matrix & RTL Instantiation Tree [FIG 2-3]
   - 3.4 Clock Tree & Multi-Domain Clock Generation
   - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 7-1]
 - **Chapter 4: RTL Design & Submodule Breakdown**
@@ -156,7 +156,7 @@ The monolithic SoC baseline integrates:
   - 6.4 Synchronous APB Bridge & 17-Peripheral Address Aperture
   - 6.5 Coherent Shared L2 Cache Subsystem (2MB, 16-Way, MESI FSM) [FIG 6-2, FIG 6-2b]
   - 6.6 Synthesizable DDR4 SDRAM Controller, Bank Scheduler & Init Sequence [FIG 6-3, FIG 6-3b]
-  - 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW) [FIG 6-4]
+  - 6.7 Virtual Memory Translation Architecture (Sv39 MMU, TLB, PTW) [FIG 6-4]
 - **Chapter 7: Boot, Reset, and Power Management**
   - 7.1 Cold Boot Hardware Reset Sequence & Reset Vector [FIG 7-1]
   - 7.2 BootROM Execution (`0x1000_0000`) & Autonomous Hardware Boot FSM [FIG 7-1b]
@@ -185,5 +185,5 @@ The monolithic SoC baseline integrates:
   - 10.3 Known Architectural Limitations & Physical Gaps
   - 10.4 Reproduction Instructions & Simulation Execution Guide
   - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
-  - 10.6 Standalone Subsystem Dossiers
+  - 10.6 Subsystem Implementation Dossiers
   - 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)

@@ -131,16 +131,16 @@ def gen_fig_06_02(out_dir):
     return out_path
 
 def gen_fig_07_01(out_dir):
-    c = CadCanvas(860, 520, title="Figure 6-4: Sv39 Virtual Memory MMU / TLB / Page Table Walker Architecture [Standalone Modular IP]")
+    c = CadCanvas(860, 520, title="Figure 7-1: Sv39 Virtual Memory MMU / TLB / Page Table Walker Architecture")
 
     c.text(25, 22, "SMVDU TITAN-X Virtual Memory Architecture", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "Sv39 MMU (`backend/rv_mmu/`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "Sv39 MMU (`backend/rv_mmu/`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-4. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification [Standalone IP]", 
+    c.text(25, 44, "Figure 7-1. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`) [Standalone Modular IP]")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`)")
 
     # Virtual Address Format on top
     c.draw_subsystem_boundary(35, 75, 790, 56, label="39-Bit Virtual Address (VA) Format")
@@ -177,7 +177,7 @@ def gen_fig_07_01(out_dir):
     notes = [
         ("A", "Supports 4KB base pages, 2MB megapages (Level 1 leaf), and 1GB gigapages (Level 2 leaf)."),
         ("B", "Hardware automatically updates Accessed (A) and Dirty (D) bits in memory-resident PTEs without software trap."),
-        ("C", "In monolithic top-level integration (`rv_core_top.v`), cores operate in direct physical address mode; MMU is verified as standalone IP.")
+        ("C", "Sv39 MMU integrates 64-entry fully-associative TLB with 3-level hardware page table walker translating virtual to physical addresses.")
     ]
     c.draw_footnotes(35, 475, notes)
 

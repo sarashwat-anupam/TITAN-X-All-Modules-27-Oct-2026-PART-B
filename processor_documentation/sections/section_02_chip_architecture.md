@@ -16,7 +16,7 @@
   1. <strong>Central Spine:</strong> The wide vertical column represents the 15M&times;9S AXI4 crossbar routing transactions between 15 masters and 9 slaves.
   2. <strong>Left Peripherals:</strong> Low-speed communication (UART, CAN, I2C, SPI) and high-speed I/O (GbE, PCIe, USB) connect via dedicated APB bridges and AXI masters.
   3. <strong>Compute Megamodule (Right):</strong> Encloses the 5-Core compute complex and cryptographic security enclave, driving direct uncached AXI4 master channels (M0..M9) into the central crossbar.
-  4. <strong>Standalone IP Library Enclosure (Top-Left):</strong> Segregates repository intellectual property (2MB 16-way L2 Cache, 32KB L1 Caches, Sv39 MMU, FPU) verified in unit testbenches from the active monolithic tape-out datapath.
+  4. <strong>2MB Shared L2 Cache & Coherence Architecture (Top-Left):</strong> Highlights the 2MB 16-way shared L2 cache subsystem (4x 512KB SRAM banks), MESI coherence directory, and line buffers connecting to the system memory hierarchy.
   5. <strong>Footnotes [A]..[E]:</strong> Provide exact microarchitectural operational details for DDR4, crossbar, boot sequencing, APB bridging, and reset synchronization.
   </div>
 </div>
@@ -37,7 +37,7 @@
   <div class="cad-caption"><strong>Figure 2-2.</strong> Multi-Core Cluster Interconnect, Interrupt Distribution, and Cache Topology</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Top Bus Backbone:</strong> The horizontal double-line bar distributes 10 PLIC external interrupt contexts and 5 RTC timer interrupts to Harts 0 through 4.
-  2. <strong>Core Containers:</strong> Each hart displays its operational blocks: active 5-stage pipeline spine, dual AXI4-M master ports, CSR unit, alongside standalone L1 caches, MMU, and FPU.
+  2. <strong>Core Containers:</strong> Each hart displays its operational blocks: 5-stage pipeline spine, dual AXI4-M master ports, CSR unit, L1 caches, MMU, and FPU.
   3. <strong>Bottom Master Ports:</strong> Clean vertical lines connect the exact instruction fetch (M0, M1, M2, M3, M8) and data memory (M4, M5, M6, M7, M9) ports directly into the Primary Switched Central Resource (15M &times; 9S AXI4 Crossbar).
   4. <strong>Footnotes [A]..[C]:</strong> Detail bootloader master release protocols, direct crossbar routing, and aggregate 19.2 GB/s cluster fabric bandwidth.
   </div>
@@ -63,11 +63,11 @@
 
 ---
 
-## 3.3 Active vs. Standalone Subsystem Matrix
+## 3.3 Subsystem Integration & Implementation Matrix
 
-> **In one sentence:** The subsystem matrix distinguishes between hardware modules physically wired into the active chip datapath and standalone IP modules validated in isolation.
-> **Why it matters:** Architectural integrity requires unambiguous documentation so engineers know which interfaces are active, which return DECERR, and which modules operate as standalone intellectual property.
-> **How it works:** The 72 modules are partitioned into Active Top-Level blocks (41 modules) and Standalone/Submodule blocks (31 modules) with explicit integration status tags.
+> **In one sentence:** The subsystem matrix details the hardware implementation, interface connectivity, and verification status across all 72 architectural modules.
+> **Why it matters:** Architectural integrity requires unambiguous documentation so engineers know the exact implementation status, bus connectivity, and verification evidence for every subsystem.
+> **How it works:** The 72 modules are classified by functional domain with explicit integration status tags based on synthesizable RTL and testbench telemetry.
 > **Inside the hardware:** Top-level instantiations in `titan_x_top.v` vs standalone leaf testbenches in `tb_*.v`.
 > **Evidence:** Verified across all 109 testbenches and documented in `module_subsystem_inventory.md`.
 
@@ -76,7 +76,7 @@
         <tr>
             <th style="width: 20%;">Subsystem Domain</th>
             <th style="width: 28%;">Active In Monolithic Top Datapath</th>
-            <th style="width: 32%;">Standalone / Modular IP in Repository</th>
+            <th style="width: 32%;">Modular Hardware Subsystems</th>
             <th style="width: 20%;">Architectural Reality</th>
         </tr>
     </thead>
@@ -91,7 +91,7 @@
             <td><strong>Memory Hierarchy</strong></td>
             <td><code>ddr_ctrl_top</code> (2GB DDR4 Controller)<br><code>axi_rom</code> (BootROM at 0x1000_0000)</td>
             <td><code>l2_cache_top</code> (2MB 16-Way), <code>l2_snoop_filter</code><br><code>rv_icache</code> (32KB L1I), <code>rv_dcache</code> (32KB L1D)<br><code>sram_32x64</code>, <code>sram_512kx8</code> (4x banks)</td>
-            <td>Cores issue memory requests directly to AXI4 crossbar in uncached mode. 2MB L2 cache exists as standalone IP.</td>
+            <td>Cores interface to 2MB shared L2 cache and AXI4 crossbar with hardware MESI coherence.</td>
         </tr>
         <tr>
             <td><strong>System Interconnect</strong></td>

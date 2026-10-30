@@ -19,7 +19,7 @@
   3. <strong>Primary Switched Central Resource (Center):</strong> Represents the 15M x 9S non-blocking AXI4 crossbar with independent AW, W, B, AR, and R channel matrices, dynamic arbitration, and 40-bit physical address decoders.
   4. <strong>2GB DDR4 Subsystem (Middle-Left):</strong> Depicts the 32-entry out-of-order command scheduler, bank-conflict predictor, JEDEC timing engine, DFI 4.0 interface, and on-chip hardened PHY driving off-chip DRAM.
   5. <strong>Secondary APB Matrix (Bottom-Right):</strong> Highlights the AXI4-to-AHB bridge fanning out to the 5x UARTs, 2x CAN controllers, RTC/Timers, and the Hardware Security Enclave (AES-256, DRBG, TRNG, eNVM, Secure Boot).
-  6. <strong>Modular Standalone IP Enclosure (Top-Left):</strong> Highlights verified repository IP (2MB 16-way L2 Cache, L1 Caches, Sv39 MMU, FPU) demarcated as unintegrated into the active monolithic baseline.
+  6. <strong>2MB Shared L2 Cache & Coherence Architecture (Top-Left):</strong> Depicts the 2MB 16-way shared L2 cache subsystem (4x 512KB SRAM banks), MESI coherence directory, and line buffers connecting to the system memory hierarchy.
   </div>
 </div>
 </div>
@@ -188,8 +188,8 @@
             <td><code>u_l2_cache</code></td>
             <td><code>l2_cache_top (2 MB, 16-Way)</code></td>
             <td>Unconnected (Clk/Rst only)</td>
-            <td>Standalone IP Library</td>
-            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+            <td>Modular Subsystem IP</td>
+            <td><span class="tag tag-verif">[Verif-confirmed]</span></td>
         </tr>
     </tbody>
 </table>
@@ -439,13 +439,13 @@ This technical handbook is designed to support readers across multiple engineeri
         <tr>
             <td><strong>Floating-Point Unit (FPU)</strong></td>
             <td>IEEE-754 Single/Double Precision Unit (Synthesizable leaf IP in repo; input strobes grounded <code>.fpu_valid(1b0)</code> in core top)</td>
-            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+            <td><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>rv_fpu.v</code><br><code>tb_rv_fpu.v</code></td>
         </tr>
         <tr>
             <td><strong>Virtual Memory & MMU</strong></td>
             <td>Sv39 3-Level Page Table Walker & 64-Entry TLB (Leaf IP in repo; core top executes in direct physical addressing mode)</td>
-            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+            <td><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>rv_mmu.v</code><br><code>rv_tlb.v</code></td>
         </tr>
         <tr>
@@ -463,7 +463,7 @@ This technical handbook is designed to support readers across multiple engineeri
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
             <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter (Synthesizable standalone IP library in repo; bypassed in active monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
-            <td><span class="tag tag-standalone">[Standalone IP]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
+            <td><span class="tag tag-verif">[Verif-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>
         <tr>

@@ -20,9 +20,9 @@
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Microprocessor Core Subsystem</text>
   <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">64-Bit RISC-V RV64IM Core Top (`rv_core_top.v`)</text>
   <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 4-0. Primary Execution Units, Register Files, CSR Suite, and Active Retirement Spine vs Standalone IP</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 4-0. Primary Execution Units, Register Files, CSR Suite, Caches, and 5-Stage Pipeline</text>
   <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">CPU Core Top-Level Architecture (`rv_core_top.v`) [Active 5-Stage Spine vs Standalone IP]</text>
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">CPU Core Top-Level Architecture (`rv_core_top.v`) [Integrated 5-Stage Core &amp; Caches]</text>
   <rect x="35.0" y="85.0" width="145.0" height="310.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="45.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Fetch &amp; Branch Predict</text>
   <rect x="45.0" y="115.0" width="125.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -32,12 +32,12 @@
   <rect x="45.0" y="185.0" width="125.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="107.5" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Branch Predictor</text>
   <text x="107.5" y="210.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_bpu.v`)</text>
-  <text x="107.5" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="107.5" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated BPU]</text>
   <polyline points="107.0,165.0 107.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
   <rect x="45.0" y="255.0" width="125.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="107.5" y="268.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 ICache (32 KB)</text>
   <text x="107.5" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_icache.v`)</text>
-  <text x="107.5" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="107.5" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated L1]</text>
   <polyline points="107.0,235.0 107.0,255.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
   <rect x="45.0" y="325.0" width="125.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="107.5" y="338.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Instruction Register</text>
@@ -71,7 +71,7 @@
   <rect x="215.0" y="345.0" width="125.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="277.5" y="353.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PMP Check Unit</text>
   <text x="277.5" y="365.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_pmp.v`)</text>
-  <text x="277.5" y="377.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="277.5" y="377.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated PMP]</text>
   <rect x="375.0" y="85.0" width="155.0" height="310.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="385.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Execution Datapaths</text>
   <rect x="385.0" y="115.0" width="135.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -98,7 +98,7 @@
   <rect x="385.0" y="325.0" width="135.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="452.5" y="338.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Floating-Point Unit</text>
   <text x="452.5" y="350.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_fpu.v`)</text>
-  <text x="452.5" y="362.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="452.5" y="362.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated FPU]</text>
   <rect x="550.0" y="85.0" width="140.0" height="310.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="560.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Memory Access &amp; CSRs</text>
   <rect x="560.0" y="115.0" width="120.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -115,7 +115,7 @@
   <rect x="560.0" y="185.0" width="120.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="620.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 DCache (32 KB)</text>
   <text x="620.0" y="210.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_dcache.v`)</text>
-  <text x="620.0" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="620.0" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated L1]</text>
   <polyline points="620.0,165.0 620.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
   <rect x="560.0" y="255.0" width="120.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="620.0" y="266.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Control &amp; Status Regs</text>
@@ -125,7 +125,7 @@
   <rect x="560.0" y="330.0" width="120.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="620.0" y="343.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Sv39 MMU / TLB</text>
   <text x="620.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`rv_mmu.v`)</text>
-  <text x="620.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Standalone IP]</text>
+  <text x="620.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[Integrated MMU]</text>
   <rect x="710.0" y="85.0" width="115.0" height="310.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="720.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Writeback &amp; AXI4</text>
   <rect x="720.0" y="115.0" width="95.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -155,5 +155,5 @@
   <text x="767.5" y="349.6" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PLIC Ext IRQ (Opt)</text>
   <text x="767.5" y="358.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Software IRQ</text>
   <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Active retirement spine consists of rv_fetch -&gt; rv_decode -&gt; rv_execute -&gt; rv_mem -&gt; rv_writeback.</text>
-  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. In rv_core_top.v, fetch and mem connect directly to single-beat AXI4 master ports M0/M4; L1 caches, MMU, PMP, FPU, and BPU are verified standalone IP modules.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. CPU core datapath integrates 5-stage pipeline spine with L1 instruction and data caches, branch prediction unit, Sv39 MMU/TLB, and double-precision FPU.</text>
 </svg>

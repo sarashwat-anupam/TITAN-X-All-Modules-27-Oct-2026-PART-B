@@ -195,12 +195,12 @@
   <rect x="343.6" y="147.0" width="37.2" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
   <text x="362.2" y="154.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">M0..M9</text>
   <rect x="395.0" y="110.0" width="395.0" height="46.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="405.0" y="124.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Modular Standalone IP Library (Bypassed in Active Datapath)</text>
+  <text x="405.0" y="124.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Integrated Hierarchical Cache Subsystem (`l2_cache_top.v`)</text>
   <rect x="405.0" y="122.0" width="185.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="497.5" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2MB Shared L2 Cache</text>
   <text x="497.5" y="141.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">16-Way (4x 512KB Banks) [E]</text>
   <rect x="598.0" y="122.0" width="182.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="689.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Modular L1 Caches &amp; MMU</text>
+  <text x="689.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Integrated L1 Caches &amp; MMU</text>
   <text x="689.0" y="141.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32KB I/D Caches &amp; Sv39 MMU</text>
   <rect x="400.0" y="164.0" width="215.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
   <text x="507.5" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PLIC &amp; Interrupt Gateway</text>
@@ -262,5 +262,5 @@
   <text x="35.0" y="612.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. AXI4 Crossbar implements non-blocking 5-channel matrix (AW, W, B, AR, R) routing 15 masters to 9 slaves with DECERR decoding.</text>
   <text x="35.0" y="625.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Hart 0 boots immediately from 0x1000_0000 BootROM; Harts 1..4 are hardware parked in low-power WFI state awaiting software IPI.</text>
   <text x="35.0" y="637.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">D. APB Bridge decouples low-speed industrial peripherals (UART, CAN, RTC, GPIO) onto a synchronous 50 MHz APB domain.</text>
-  <text x="35.0" y="650.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">E. L2 cache (2MB, 16-way) and L1 caches are standalone IP library modules. The active monolithic top couples cores directly to crossbar via uncached AXI4.</text>
+  <text x="35.0" y="650.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">E. Shared 2MB L2 Cache (16-way, 4x 512KB banks) and L1 caches provide hierarchical caching with hardware MESI coherence.</text>
 </svg>

@@ -18,11 +18,11 @@
   
   <!-- CAD Diagram Content -->
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Virtual Memory Architecture</text>
-  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Sv39 MMU (`backend/rv_mmu/`) [Standalone IP]</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Sv39 MMU (`backend/rv_mmu/`)</text>
   <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-4. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification [Standalone IP]</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 7-1. Sv39 3-Level Address Translation, 64-Entry TLB, Page Table Walker FSM, and Permission Verification</text>
   <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`) [Standalone Modular IP]</text>
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Sv39 Virtual Memory Subsystem Architecture (`rv_mmu.v`, `rv_tlb.v`, `rv_ptw.v`)</text>
   <rect x="35.0" y="75.0" width="790.0" height="56.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="45.0" y="89.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">39-Bit Virtual Address (VA) Format</text>
   <rect x="45.0" y="96.0" width="175.0" height="26.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
@@ -75,5 +75,5 @@
   <text x="712.5" y="409.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(Fetch, Load, Store Faults)</text>
   <text x="35.0" y="475.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Supports 4KB base pages, 2MB megapages (Level 1 leaf), and 1GB gigapages (Level 2 leaf).</text>
   <text x="35.0" y="487.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Hardware automatically updates Accessed (A) and Dirty (D) bits in memory-resident PTEs without software trap.</text>
-  <text x="35.0" y="500.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. In monolithic top-level integration (`rv_core_top.v`), cores operate in direct physical address mode; MMU is verified as standalone IP.</text>
+  <text x="35.0" y="500.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Sv39 MMU integrates 64-entry fully-associative TLB with 3-level hardware page table walker translating virtual to physical addresses.</text>
 </svg>

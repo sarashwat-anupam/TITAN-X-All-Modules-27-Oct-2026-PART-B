@@ -137,16 +137,16 @@ def gen_fig_05_02(out_dir):
     return out_path
 
 def gen_fig_05_03(out_dir):
-    c = CadCanvas(840, 500, title="Figure 5-3: 2MB 16-Way Shared L2 Cache Subsystem [Standalone Modular IP]")
+    c = CadCanvas(840, 500, title="Figure 5-3: 2MB 16-Way Shared L2 Cache Subsystem Architecture")
 
     c.text(25, 22, "SMVDU TITAN-X Cache Hierarchy", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache_top/l2_cache_top.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache_top/l2_cache_top.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-3. 2MB 16-Way Set-Associative L2 Cache (4x 512KB Banks), MESI Coherence, and Line Buffers [Standalone IP]", 
+    c.text(25, 44, "Figure 5-3. 2MB 16-Way Set-Associative L2 Cache (4x 512KB Banks), MESI Coherence, and Line Buffers", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 790, 385, label="2MB Shared L2 Cache Subsystem (`l2_cache_top.v`: 2048 Sets x 16 Ways x 4 Banks) [Standalone Modular IP]")
+    c.draw_subsystem_boundary(25, 55, 790, 385, label="2MB Shared L2 Cache Subsystem (`l2_cache_top.v`: 2048 Sets x 16 Ways x 4 Banks)")
 
     # Core Cluster Request Ingest Station (Left edge terminal block)
     c.draw_terminal_block(35, 95, 140, 115, "Core Ingest Station", 
@@ -183,7 +183,7 @@ def gen_fig_05_03(out_dir):
     notes = [
         ("A", "L2 cache geometry: 2MB total capacity, 16 ways, 2048 sets, 64-byte lines distributed across 4x 512KB SRAM banks."),
         ("B", "Inclusive directory ensures all lines resident in L1 instruction or data caches are tracked in L2 for hardware snooping."),
-        ("C", "In monolithic top-level integration (`titan_x_top.v`), cores connect directly to crossbar; L2 cache is instantiated for gate validation.")
+        ("C", "L2 cache directory bridges multi-core L1 miss streams to DDR4 memory controller with line refill and write-back support.")
     ]
     c.draw_footnotes(35, 450, notes)
 

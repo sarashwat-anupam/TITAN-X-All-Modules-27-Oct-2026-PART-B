@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Interconnect Bus Protocol Architecture</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Provenance: [RTL-derived] (`axi4_crossbar.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-1b. Independent AW, W, B, AR, R Channel Handshakes, Overlapping Bursts, Backpressure Wait States, and Out-of-Order Responses</text>
+  <rect x="25.0" y="52.0" width="810.0" height="408.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">`aclk` (200 MHz)</text>
+  <text x="152.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C0</text>
+  <line x1="150.0" y1="68.0" x2="150.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="200.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C1</text>
+  <line x1="198.0" y1="68.0" x2="198.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="248.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C2</text>
+  <line x1="246.0" y1="68.0" x2="246.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="296.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C3</text>
+  <line x1="294.0" y1="68.0" x2="294.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="344.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C4</text>
+  <line x1="342.0" y1="68.0" x2="342.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="392.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C5</text>
+  <line x1="390.0" y1="68.0" x2="390.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="440.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C6</text>
+  <line x1="438.0" y1="68.0" x2="438.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="488.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C7</text>
+  <line x1="486.0" y1="68.0" x2="486.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="536.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C8</text>
+  <line x1="534.0" y1="68.0" x2="534.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="584.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C9</text>
+  <line x1="582.0" y1="68.0" x2="582.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="632.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C10</text>
+  <line x1="630.0" y1="68.0" x2="630.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="680.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C11</text>
+  <line x1="678.0" y1="68.0" x2="678.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <text x="728.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C12</text>
+  <line x1="726.0" y1="68.0" x2="726.0" y2="334.0" stroke="#e2e8f0" stroke-width="0.7" stroke-dasharray="2,2" />
+  <polyline points="150.0,86.0 150.0,74.0 174.0,74.0 174.0,86.0 198.0,86.0 198.0,74.0 222.0,74.0 222.0,86.0 246.0,86.0 246.0,74.0 270.0,74.0 270.0,86.0 294.0,86.0 294.0,74.0 318.0,74.0 318.0,86.0 342.0,86.0 342.0,74.0 366.0,74.0 366.0,86.0 390.0,86.0 390.0,74.0 414.0,74.0 414.0,86.0 438.0,86.0 438.0,74.0 462.0,74.0 462.0,86.0 486.0,86.0 486.0,74.0 510.0,74.0 510.0,86.0 534.0,86.0 534.0,74.0 558.0,74.0 558.0,86.0 582.0,86.0 582.0,74.0 606.0,74.0 606.0,86.0 630.0,86.0 630.0,74.0 654.0,74.0 654.0,86.0 678.0,86.0 678.0,74.0 702.0,74.0 702.0,86.0 726.0,86.0 726.0,74.0 750.0,74.0 750.0,86.0 774.0,86.0" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="35.0" y="118.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AW: `awvalid`
+`awready`</text>
+  <polyline points="150.0,116.0 198.0,116.0 198.0,104.0 294.0,104.0 294.0,116.0 774.0,116.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="150.0,130.0 246.0,130.0 246.0,118.0 294.0,118.0 294.0,130.0 774.0,130.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <text x="246.0" y="98.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AWADDR = 0x8000_1000 (Beat Handshake at C3)</text>
+  <text x="35.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">W: `wvalid`
+`wready` / `wlast`</text>
+  <polyline points="150.0,158.0 246.0,158.0 246.0,146.0 438.0,146.0 438.0,158.0 774.0,158.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="150.0,172.0 294.0,172.0 294.0,160.0 438.0,160.0 438.0,172.0 774.0,172.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polygon points="294.0,152.0 297.0,146.0 339.0,146.0 342.0,152.0 339.0,158.0 297.0,158.0" fill="#e0f2fe" stroke="#000000" stroke-width="1.0" />
+  <text x="318.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">D0</text>
+  <polygon points="342.0,152.0 345.0,146.0 387.0,146.0 390.0,152.0 387.0,158.0 345.0,158.0" fill="#e0f2fe" stroke="#000000" stroke-width="1.0" />
+  <text x="366.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">D1</text>
+  <polygon points="390.0,152.0 393.0,146.0 435.0,146.0 438.0,152.0 435.0,158.0 393.0,158.0" fill="#bae6fd" stroke="#000000" stroke-width="1.0" />
+  <text x="414.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">D2 (WLAST)</text>
+  <text x="35.0" y="202.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">B: `bvalid`
+`bready`</text>
+  <polyline points="150.0,200.0 486.0,200.0 486.0,188.0 534.0,188.0 534.0,200.0 774.0,200.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="150.0,214.0 438.0,214.0 438.0,202.0 534.0,202.0 534.0,214.0 774.0,214.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polygon points="486.0,194.0 489.0,188.0 531.0,188.0 534.0,194.0 531.0,200.0 489.0,200.0" fill="#dcfce7" stroke="#000000" stroke-width="1.0" />
+  <text x="510.0" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">BRESP=OKAY</text>
+  <text x="35.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AR: `arvalid`
+`arready`</text>
+  <polyline points="150.0,242.0 342.0,242.0 342.0,230.0 438.0,230.0 438.0,242.0 774.0,242.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="150.0,256.0 390.0,256.0 390.0,244.0 438.0,244.0 438.0,256.0 774.0,256.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <text x="390.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">ARADDR = 0x8000_2000 (Overlapping Read)</text>
+  <text x="35.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">R: `rvalid`
+`rready` / `rlast`</text>
+  <polyline points="150.0,286.0 534.0,286.0 534.0,274.0 726.0,274.0 726.0,286.0 774.0,286.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="150.0,300.0 486.0,300.0 486.0,288.0 726.0,288.0 726.0,300.0 774.0,300.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polygon points="534.0,280.0 537.0,274.0 579.0,274.0 582.0,280.0 579.0,286.0 537.0,286.0" fill="#fef3c7" stroke="#000000" stroke-width="1.0" />
+  <text x="558.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">R0</text>
+  <polygon points="582.0,280.0 585.0,274.0 627.0,274.0 630.0,280.0 627.0,286.0 585.0,286.0" fill="#fee2e2" stroke="#000000" stroke-width="1.0" />
+  <text x="606.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Wait</text>
+  <polygon points="630.0,280.0 633.0,274.0 675.0,274.0 678.0,280.0 675.0,286.0 633.0,286.0" fill="#fef3c7" stroke="#000000" stroke-width="1.0" />
+  <text x="654.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">R1</text>
+  <polygon points="678.0,280.0 681.0,274.0 723.0,274.0 726.0,280.0 723.0,286.0 681.0,286.0" fill="#fde047" stroke="#000000" stroke-width="1.0" />
+  <text x="702.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">R2 (RLAST)</text>
+  <rect x="35.0" y="332.0" width="790.0" height="110.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="346.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AXI4 Handshake Invariants &amp; Architectural Properties</text>
+  <rect x="45.0" y="355.0" width="240.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="165.0" y="371.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Rule 1: VALID Before READY Rule:</text>
+  <text x="165.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">A master or slave MUST NOT wait for</text>
+  <text x="165.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">READY before asserting VALID. Once</text>
+  <text x="165.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">VALID is asserted, it MUST remain high</text>
+  <text x="165.0" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">until the handshake completes.</text>
+  <rect x="305.0" y="355.0" width="240.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="425.0" y="371.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Rule 2: Out-of-Order ID Tagging:</text>
+  <text x="425.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Each transaction carries `AWID` / `ARID`.</text>
+  <text x="425.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Crossbar routes read/write responses</text>
+  <text x="425.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">using transaction IDs, allowing slaves</text>
+  <text x="425.0" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">to return out-of-order bursts.</text>
+  <rect x="565.0" y="355.0" width="250.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="690.0" y="371.5" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Rule 3: Decoupled Read &amp; Write:</text>
+  <text x="690.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Read address/data channels operate</text>
+  <text x="690.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">100% concurrently with write channels,</text>
+  <text x="690.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">enabling full duplex 25.6 GB/s aggregate</text>
+  <text x="690.0" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">throughput on crossbar fabric.</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Handshake beat occurs on the exact rising clock edge where both VALID and READY are concurrently high (1'b1).</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Interconnect crossbar includes independent write response FIFOs to prevent head-of-line blocking.</text>
+</svg>

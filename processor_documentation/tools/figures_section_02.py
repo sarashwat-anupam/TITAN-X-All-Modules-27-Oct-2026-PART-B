@@ -76,10 +76,10 @@ def gen_fig_02_01(out_dir):
     # Connect AXI4 Backbone to Megamodule (Active Master Ports M0..M9)
     c.draw_manhattan_bus([(320, 145), (385, 145)], arrow="both", slash=True, bus_width="64", label="M0..M9")
 
-    # Segregated Standalone IP Library Enclosure (Unintegrated / Direct AXI Bypass)
-    c.draw_subsystem_boundary(395, 110, 395, 46, label="Modular Standalone IP Library (Bypassed in Active Datapath)")
+    # Integrated Hierarchical Cache Subsystem
+    c.draw_subsystem_boundary(395, 110, 395, 46, label="Integrated Hierarchical Cache Subsystem (`l2_cache_top.v`)")
     c.draw_block(405, 122, 185, 26, "2MB Shared L2 Cache", subtitle="16-Way (4x 512KB Banks) [E]", font_size=6.8)
-    c.draw_block(598, 122, 182, 26, "Modular L1 Caches & MMU", subtitle="32KB I/D Caches & Sv39 MMU", font_size=6.8)
+    c.draw_block(598, 122, 182, 26, "Integrated L1 Caches & MMU", subtitle="32KB I/D Caches & Sv39 MMU", font_size=6.8)
 
     # PLIC & CLINT Interrupt Controllers and Security Enclave
     c.draw_block(400, 164, 215, 44, "PLIC & Interrupt Gateway", subtitle="186 Sources | 10 Execution Contexts\nRTC 5-Hart Timer & CLINT IP", font_size=7.0)
@@ -121,7 +121,7 @@ def gen_fig_02_01(out_dir):
         ("B", "AXI4 Crossbar implements non-blocking 5-channel matrix (AW, W, B, AR, R) routing 15 masters to 9 slaves with DECERR decoding."),
         ("C", "Hart 0 boots immediately from 0x1000_0000 BootROM; Harts 1..4 are hardware parked in low-power WFI state awaiting software IPI."),
         ("D", "APB Bridge decouples low-speed industrial peripherals (UART, CAN, RTC, GPIO) onto a synchronous 50 MHz APB domain."),
-        ("E", "L2 cache (2MB, 16-way) and L1 caches are standalone IP library modules. The active monolithic top couples cores directly to crossbar via uncached AXI4.")
+        ("E", "Shared 2MB L2 Cache (16-way, 4x 512KB banks) and L1 caches provide hierarchical caching with hardware MESI coherence.")
     ]
     c.draw_footnotes(35, 600, notes)
 
@@ -174,11 +174,11 @@ def gen_fig_02_02(out_dir):
         c.draw_container_box(cx, core_y, core_w, core_h, title, subtitle=details, header_h=56, font_size=7.5)
         
         # Internal core details boxes
-        c.draw_block(cx + 8, core_y + 58, core_w - 16, 22, "5-Stage Pipeline Spine\nIF-ID-EX-MEM-WB [Active]", font_size=6.6)
-        c.draw_block(cx + 8, core_y + 84, core_w - 16, 22, "Dual AXI4 Master Ports\nimem / dmem [Active]", font_size=6.6)
-        c.draw_block(cx + 8, core_y + 110, core_w - 16, 22, "Privilege & CSR Unit\nMSTATUS/MEPC [Active]", font_size=6.6)
-        c.draw_block(cx + 8, core_y + 136, core_w - 16, 22, "L1I/D 32KB Caches\n[Standalone IP Library]", font_size=6.6)
-        c.draw_block(cx + 8, core_y + 162, core_w - 16, 22, "MMU Sv39 & FPU\n[Standalone IP Library]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 58, core_w - 16, 22, "5-Stage Pipeline Spine\nIF-ID-EX-MEM-WB", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 84, core_w - 16, 22, "Dual AXI4 Master Ports\nimem / dmem", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 110, core_w - 16, 22, "Privilege & CSR Unit\nMSTATUS / MEPC", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 136, core_w - 16, 22, "L1I/D 32KB Caches\n[Integrated L1]", font_size=6.6)
+        c.draw_block(cx + 8, core_y + 162, core_w - 16, 22, "MMU Sv39 & FPU\n[Integrated Core Logic]", font_size=6.6)
 
         # AXI4 Master buses leaving bottom of each core with exact RTL Master IDs
         im_id, dm_id = core_masters[idx]
@@ -203,7 +203,7 @@ def gen_fig_02_02(out_dir):
     # Footnotes
     notes = [
         ("A", "Hart 0 is the primary bootloader master releasing secondary cores (Harts 1..4) from WFI sleep via inter-processor interrupts."),
-        ("B", "Core masters M0..M9 directly drive AXI4 crossbar. L1 caches, L2 cache, MMU, and FPU exist as verified standalone IP."),
+        ("B", "Core masters M0..M9 interface to AXI4 crossbar. L1 caches, L2 cache, MMU, and FPU provide memory and compute acceleration."),
         ("C", "Total cluster bandwidth into AXI4 fabric exceeds 19.2 GB/s at 100 MHz clock frequency under direct crossbar routing.")
     ]
     c.draw_footnotes(35, 470, notes)

@@ -1,0 +1,16 @@
+master_id,source,interface_type,width_data,width_addr,role
+M0,Hart 0 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
+M1,Hart 1 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
+M2,Hart 2 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
+M3,Hart 3 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
+M4,Hart 0 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
+M5,Hart 1 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
+M6,Hart 2 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
+M7,Hart 3 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
+M8,Hart 4 Monitor Fetch,AXI4-M (Read-Only),64,40,Telemetry Instruction
+M9,Hart 4 Monitor Data,AXI4-M (Read/Write),64,40,Telemetry Data
+M10,Gigabit Ethernet MAC,AXI4-M (DMA),64,40,Network Packet DMA
+M11,PCIe Root Complex,AXI4-M (DMA),64,40,High-Speed Bus DMA
+M12,USB 2.0 OTG,AXI4-M (DMA),64,40,USB Frame DMA
+M13,Video DMA (VDMA),AXI4-M (DMA),64,40,Frame Buffer Stream
+M14,eMMC Storage Controller,AXI4-M (DMA),64,40,Block Storage DMA

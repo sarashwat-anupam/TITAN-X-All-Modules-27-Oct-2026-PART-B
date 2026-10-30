@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 510" width="840" height="510">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="840" height="510" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Memory Subsystem</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">DDR4 Subsystem Architecture (`memory/ddr4/ddr_ctrl_top.v`)</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-3. 32-Entry Command Scheduler, Bank-Conflict Predictor, and DFI 4.0 Physical Interface</text>
+  <rect x="25.0" y="55.0" width="790.0" height="395.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DDR4 Controller &amp; PHY Subsystem (`ddr_ctrl_top.v`, `ddr_scheduler.v`)</text>
+  <rect x="40.0" y="95.0" width="150.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="115.0" y="126.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Slave Front-End</text>
+  <text x="115.0" y="136.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AW/W/B &amp; AR/R Converters</text>
+  <text x="115.0" y="147.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Burst Splitter (WRAP/INCR)</text>
+  <text x="115.0" y="157.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Address Decoder:</text>
+  <text x="115.0" y="168.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Bank [2:0], Bank Group [1:0]</text>
+  <text x="115.0" y="178.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Row [16:0], Column [9:0]</text>
+  <rect x="240.0" y="95.0" width="160.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="320.0" y="126.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">32-Entry Command Queue</text>
+  <text x="320.0" y="136.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`ddr_scheduler.v`)</text>
+  <text x="320.0" y="147.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read Queue (16 Entries)</text>
+  <text x="320.0" y="157.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Write Queue (16 Entries)</text>
+  <text x="320.0" y="168.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Aging &amp; Anti-Starvation</text>
+  <text x="320.0" y="178.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read-Over-Write Priority</text>
+  <polyline points="190.0,152.0 240.0,152.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="215.0" y="142.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">NATIVE_CMD</text>
+  <rect x="440.0" y="95.0" width="160.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="520.0" y="126.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Bank-Conflict &amp;</text>
+  <text x="520.0" y="136.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Page-Hit Scheduler</text>
+  <text x="520.0" y="147.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 16 Active Bank Trackers</text>
+  <text x="520.0" y="157.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Open-Page Policy Optimization</text>
+  <text x="520.0" y="168.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Page-Hit Hit/Miss Predictor</text>
+  <text x="520.0" y="178.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Auto-Precharge Engine</text>
+  <polyline points="400.0,152.0 440.0,152.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="635.0" y="95.0" width="170.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="720.0" y="121.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">JEDEC Timing Engine</text>
+  <text x="720.0" y="131.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Enforces Hardware Delays:</text>
+  <text x="720.0" y="142.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- tRCD = 13.75 ns</text>
+  <text x="720.0" y="152.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- tRP = 13.75 ns</text>
+  <text x="720.0" y="163.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- tRAS = 32.0 ns</text>
+  <text x="720.0" y="173.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- tCL = 13.75 ns (14 cyc)</text>
+  <text x="720.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- tREFI Refresh (7.8 us)</text>
+  <polyline points="600.0,152.0 635.0,152.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="40.0" y="240.0" width="765.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="422.5" y="246.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DFI 4.0 Physical Interface (PHY Control Layer)</text>
+  <text x="422.5" y="257.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- DFI Control Bus (Command, Address, Clock Enable)</text>
+  <text x="422.5" y="267.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- DFI Write Data Bus (64-bit SDR to 32-bit DDR Serialization)</text>
+  <text x="422.5" y="278.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- DFI Read Data Bus (De-serialization &amp; DQS Strobe Alignment)</text>
+  <text x="422.5" y="288.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ZQ Calibration &amp; Impedance Tuning Engine</text>
+  <polyline points="720.0,210.0 720.0,240.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="724.0" y="220.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="726.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">COMMANDS</text>
+  <rect x="40.0" y="325.0" width="350.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="215.0" y="341.8" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">On-Chip DDR4 Hardened PHY</text>
+  <text x="215.0" y="352.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Delay Locked Loops (DLL)</text>
+  <text x="215.0" y="362.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read/Write Leveling Logic</text>
+  <text x="215.0" y="373.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- On-Die Termination (ODT) Control</text>
+  <polyline points="215.0,295.0 215.0,325.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="219.0" y="305.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="221.0" y="310.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DFI_DATA</text>
+  <rect x="445.0" y="325.0" width="360.0" height="65.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="445.0,341.2 449.0,357.5 445.0,373.8" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="625.0" y="343.7" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Off-Chip DDR4 SDRAM (2GB, x32)</text>
+  <text x="625.0" y="352.9" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Operating Frequency: 1200 MHz (2400 MT/s)</text>
+  <text x="625.0" y="362.1" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Burst Length: BL8 (32 Bytes per Burst)</text>
+  <text x="625.0" y="371.3" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Peak Theoretical Bandwidth: 9.6 GB/s</text>
+  <polyline points="390.0,357.0 445.0,357.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="405.2" y="352.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="405.8" y1="361.5" x2="412.8" y2="352.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="399.0" y="344.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="409.2" y="349.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/32</text>
+  <rect x="401.9" y="359.0" width="47.6" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="425.8" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR4_BUS</text>
+  <text x="35.0" y="460.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. The 32-entry out-of-order scheduler re-orders DRAM commands to maximize row-buffer hit rates up to 88%.</text>
+  <text x="35.0" y="472.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Auto-refresh counters periodically preempt pending accesses to satisfy standard JEDEC 64 ms refresh cycles.</text>
+</svg>

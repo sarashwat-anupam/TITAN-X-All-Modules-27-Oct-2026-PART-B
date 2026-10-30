@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Clock, Reset &amp; Power Infrastructure</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Reset Synchronization &amp; Power Architecture (`reset_sync.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 2-4. Asynchronous Assert / Synchronous De-assert Reset Trees, Dual-FF Synchronizers, and Gated Power Domains</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Power-On Reset (POR) Distribution &amp; Reset Trees</text>
+  <rect x="35.0" y="120.0" width="140.0" height="50.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="175.0,132.5 171.0,145.0 175.0,157.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="105.0" y="131.2" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">External Reset Pin</text>
+  <text x="105.0" y="140.4" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`pad_rst_n`)</text>
+  <text x="105.0" y="149.6" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Active-Low Asynchronous</text>
+  <text x="105.0" y="158.8" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Cold-Reset Input</text>
+  <rect x="35.0" y="220.0" width="140.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="105.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Power-On-Reset (POR)</text>
+  <text x="105.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Brown-Out Detector</text>
+  <text x="105.0" y="257.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Analog Hard Macro</text>
+  <rect x="35.0" y="320.0" width="140.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="105.0" y="333.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Debug Reset Request</text>
+  <text x="105.0" y="345.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`dm_ndmreset`)</text>
+  <text x="105.0" y="357.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">From JTAG Debug Module</text>
+  <rect x="215.0" y="85.0" width="180.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="225.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Reset Management Unit (`reset_ctrl`)</text>
+  <rect x="225.0" y="120.0" width="160.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="305.0" y="133.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Glitch Filter &amp; Debounce</text>
+  <text x="305.0" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">16-Cycle Deglitch Window</text>
+  <text x="305.0" y="157.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock: 32.768 kHz AON</text>
+  <polyline points="175.0,145.0 225.0,145.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="225.0" y="205.0" width="160.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="305.0" y="211.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Global Reset State FSM</text>
+  <text x="305.0" y="222.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- POR State</text>
+  <text x="305.0" y="232.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Secure Boot Gating</text>
+  <text x="305.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Watchdog Timeout</text>
+  <text x="305.0" y="253.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Warm Reset Trigger</text>
+  <polyline points="305.0,170.0 305.0,205.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="175.0,245.0 225.0,245.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="175.0,345.0 200.0,345.0 200.0,245.0 225.0,245.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="225.0" y="305.0" width="160.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="305.0" y="319.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Reset Isolation Logic</text>
+  <text x="305.0" y="329.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Prevents Metastability</text>
+  <text x="305.0" y="340.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Propagation across</text>
+  <text x="305.0" y="350.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Domains</text>
+  <polyline points="305.0,260.0 305.0,305.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="435.0" y="85.0" width="185.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="445.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Dual-FF Reset Synchronizers (`reset_sync.v`)</text>
+  <rect x="445.0" y="105.0" width="165.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="527.5" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Core Cluster Sync</text>
+  <text x="527.5" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock: `sys_clk_100m`</text>
+  <text x="527.5" y="141.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`core_rst_n` (Async Set, Sync De-assert)</text>
+  <polyline points="385.0,335.0 415.0,335.0 415.0,129.0 445.0,129.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="445.0" y="185.0" width="165.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="527.5" y="197.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Interconnect Sync</text>
+  <text x="527.5" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock: `xbar_clk_200m`</text>
+  <text x="527.5" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`xbar_rst_n` (2-FF Metastability Filter)</text>
+  <polyline points="385.0,335.0 415.0,335.0 415.0,209.0 445.0,209.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="445.0" y="265.0" width="165.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="527.5" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR4 Controller Sync</text>
+  <text x="527.5" y="289.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock: `ddr_clk_400m`</text>
+  <text x="527.5" y="301.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`ddr_rst_n` (DFI 4.0 Interface Sync)</text>
+  <polyline points="385.0,335.0 415.0,335.0 415.0,289.0 445.0,289.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="445.0" y="345.0" width="165.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="527.5" y="357.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Peripheral Bus Sync</text>
+  <text x="527.5" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Clock: `apb_clk_50m`</text>
+  <text x="527.5" y="381.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`apb_rst_n` (Low-Speed Clock Domain)</text>
+  <polyline points="385.0,335.0 415.0,335.0 415.0,369.0 445.0,369.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="655.0" y="85.0" width="170.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="665.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Power &amp; Clock Domains</text>
+  <rect x="665.0" y="105.0" width="150.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="740.0" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Core Cluster Domain</text>
+  <text x="740.0" y="129.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Hart 0..3 + Monitor Hart</text>
+  <text x="740.0" y="141.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Gate: GATED_CORE</text>
+  <polyline points="610.0,129.0 665.0,129.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="602.8" y="109.0" width="68.4" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="637.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">`core_rst_n`</text>
+  <rect x="665.0" y="185.0" width="150.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="740.0" y="197.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Crossbar Fabric</text>
+  <text x="740.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">High-Speed 200 MHz</text>
+  <text x="740.0" y="221.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Gate: ALWAYS_ON</text>
+  <polyline points="610.0,209.0 665.0,209.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="602.8" y="189.0" width="68.4" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="637.0" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">`xbar_rst_n`</text>
+  <rect x="665.0" y="265.0" width="150.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="740.0" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR4 &amp; High-Speed I/O</text>
+  <text x="740.0" y="289.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">400 MHz DDR4 / PCIe</text>
+  <text x="740.0" y="301.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Gate: GATED_MEM</text>
+  <polyline points="610.0,289.0 665.0,289.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="605.4" y="269.0" width="63.2" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="637.0" y="274.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">`ddr_rst_n`</text>
+  <rect x="665.0" y="345.0" width="150.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="740.0" y="357.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Peripheral Subsystem</text>
+  <text x="740.0" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">50 MHz APB Peripherals</text>
+  <text x="740.0" y="381.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Gate: GATED_PERIPH</text>
+  <polyline points="610.0,369.0 665.0,369.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="605.4" y="349.0" width="63.2" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="637.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">`apb_rst_n`</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. All reset synchronizers assert asynchronously within 1.5 ns to guarantee immediate reset entry during brown-out.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. De-assertion requires 2 consecutive stable clock edges on posedge, eliminating metastability across all domains.</text>
+</svg>

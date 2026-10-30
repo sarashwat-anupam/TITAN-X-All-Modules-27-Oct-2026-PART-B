@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Microprocessor Physical Memory Architecture</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Physical Memory Map (64-Bit Address Space)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 1-1. Physical Address Map, Aperture Routing, Cacheability Attributes, and Protection Domains</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">64-Bit Physical Address Space Layout (0x0000_0000 to 0xFFFF_FFFF_FFFF_FFFF)</text>
+  <rect x="40.0" y="85.0" width="320.0" height="360.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="50.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Memory Aperture Map Stack</text>
+  <rect x="50.0" y="110.0" width="300.0" height="27.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="123.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x0000_0000 - 0x0FFF_FFFF</text>
+  <text x="342.0" y="123.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">Slave 3 (DECERR)</text>
+  <rect x="50.0" y="140.0" width="300.0" height="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x1000_0000 - 0x1FFF_FFFF</text>
+  <text x="342.0" y="153.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">AXI Slave 2 (axi_rom)</text>
+  <rect x="50.0" y="170.0" width="300.0" height="27.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="183.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x2000_0000 - 0x3FFF_FFFF</text>
+  <text x="342.0" y="183.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">DECERR 2'b11</text>
+  <rect x="50.0" y="200.0" width="300.0" height="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="213.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x4000_0000 - 0x4FFF_FFFF</text>
+  <text x="342.0" y="213.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">AXI Slave 1 (axi4_to_ahb)</text>
+  <rect x="50.0" y="230.0" width="300.0" height="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="243.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x4000_0000 - 0x4000_FFFF</text>
+  <text x="342.0" y="243.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">APB Peripheral</text>
+  <rect x="50.0" y="260.0" width="300.0" height="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="273.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x4001_0000 - 0x4002_FFFF</text>
+  <text x="342.0" y="273.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">APB Peripheral</text>
+  <rect x="50.0" y="290.0" width="300.0" height="27.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="303.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x4007_0000 - 0x400A_FFFF</text>
+  <text x="342.0" y="303.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">Root-of-Trust</text>
+  <rect x="50.0" y="320.0" width="300.0" height="32.0" fill="#ffffff" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="336.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x8000_0000 - 0xFFFF_FFFF</text>
+  <text x="342.0" y="336.0" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">AXI Slave 0 (ddr_ctrl_top)</text>
+  <rect x="50.0" y="357.0" width="300.0" height="27.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="370.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x5000_0000 - 0x7FFF_FFFF</text>
+  <text x="342.0" y="370.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">DECERR 2'b11</text>
+  <rect x="50.0" y="387.0" width="300.0" height="27.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
+  <text x="58.0" y="400.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">0x1_0000_0000 - 0xFFFF_FFFF_FFFF_FFFF</text>
+  <text x="342.0" y="400.5" font-family="Arial, Helvetica, sans-serif" font-size="6.1pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">Unmapped / DECERR</text>
+  <rect x="380.0" y="85.0" width="440.0" height="360.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="390.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Interconnect Routing &amp; Protection Attributes</text>
+  <rect x="390.0" y="105.0" width="420.0" height="20.0" fill="#f8fafc" stroke="#000000" stroke-width="1.0" />
+  <text x="430.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Base Address</text>
+  <text x="510.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Aperture Size</text>
+  <text x="595.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Target Port</text>
+  <text x="675.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Attribute</text>
+  <text x="760.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PMP Access</text>
+  <rect x="390.0" y="130.0" width="420.0" height="26.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="143.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x8000_0000</text>
+  <text x="510.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2 GB</text>
+  <text x="595.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI Slave 0 (DDR4)</text>
+  <text x="675.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Cached / Direct AXI</text>
+  <text x="760.0" y="143.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M/S/U (RWX)</text>
+  <rect x="390.0" y="158.0" width="420.0" height="26.0" fill="#fcfcfc" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="171.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x4000_0000</text>
+  <text x="510.0" y="171.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">256 MB</text>
+  <text x="595.0" y="171.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI Slave 1 (APB)</text>
+  <text x="675.0" y="171.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Device Non-Cached</text>
+  <text x="760.0" y="171.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M/S-Mode (RW)</text>
+  <rect x="390.0" y="186.0" width="420.0" height="26.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="199.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x4000_0000</text>
+  <text x="510.0" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">64 KB</text>
+  <text x="595.0" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB: UART 0..4</text>
+  <text x="675.0" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Device Non-Cached</text>
+  <text x="760.0" y="199.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M/S-Mode (RW)</text>
+  <rect x="390.0" y="214.0" width="420.0" height="26.0" fill="#fcfcfc" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="227.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x4001_0000</text>
+  <text x="510.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">64 KB</text>
+  <text x="595.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB: Timers / RTC</text>
+  <text x="675.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Device Non-Cached</text>
+  <text x="760.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M/S-Mode (RW)</text>
+  <rect x="390.0" y="242.0" width="420.0" height="26.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="255.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x4007_0000</text>
+  <text x="510.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">64 KB</text>
+  <text x="595.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB: AES / DRBG / ROM</text>
+  <text x="675.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Device Secure Only</text>
+  <text x="760.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Root-of-Trust</text>
+  <rect x="390.0" y="270.0" width="420.0" height="26.0" fill="#fcfcfc" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="283.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x400B_0000</text>
+  <text x="510.0" y="283.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">8 KB</text>
+  <text x="595.0" y="283.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB: CAN 0..1</text>
+  <text x="675.0" y="283.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Device Non-Cached</text>
+  <text x="760.0" y="283.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M/S-Mode (RW)</text>
+  <rect x="390.0" y="298.0" width="420.0" height="26.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="311.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x1000_0000</text>
+  <text x="510.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">256 MB</text>
+  <text x="595.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI Slave 2 (BootROM)</text>
+  <text x="675.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Read-Only Executable</text>
+  <text x="760.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">M-Mode (RX)</text>
+  <rect x="390.0" y="326.0" width="420.0" height="26.0" fill="#fcfcfc" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="339.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">0x0000_0000</text>
+  <text x="510.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">256 MB</text>
+  <text x="595.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI Slave 3 (DECERR)</text>
+  <text x="675.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DECERR Subsystem</text>
+  <text x="760.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Bus Error Trap</text>
+  <rect x="390.0" y="354.0" width="420.0" height="26.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="367.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Slaves 4..8</text>
+  <text x="510.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">--</text>
+  <text x="595.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI Slaves 4..8</text>
+  <text x="675.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DECERR Subsystem</text>
+  <text x="760.0" y="367.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Bus Error Trap</text>
+  <rect x="390.0" y="382.0" width="420.0" height="26.0" fill="#fcfcfc" stroke="#cbd5e1" stroke-width="0.8" />
+  <text x="430.0" y="395.0" font-family="monospace" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Default</text>
+  <text x="510.0" y="395.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">--</text>
+  <text x="595.0" y="395.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DECERR Responder</text>
+  <text x="675.0" y="395.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Non-Cacheable</text>
+  <text x="760.0" y="395.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Bus Error Trap</text>
+  <text x="40.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. DDR4 aperture covers 2 GB (0x8000_0000 - 0xFFFF_FFFF), decoded directly by crossbar bit 31 (axi4_crossbar.v:111).</text>
+  <text x="40.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Crossbar routes Slave 0 to DDR4, Slave 1 to APB bridge, Slave 2 to BootROM, and Slaves 3-8 to DECERR responders.</text>
+</svg>

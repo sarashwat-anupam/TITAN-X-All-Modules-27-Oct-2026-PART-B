@@ -1,0 +1,650 @@
+[
+  {
+    "module_name": "clint",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/clint/clint.v",
+    "port_count": 11,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "plic",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/plic/plic.v",
+    "port_count": 11,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_core_top",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_core_top/rv_core_top.v",
+    "port_count": 52,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_csr",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_csr/rv_csr.v",
+    "port_count": 18,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_dcache",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_dcache/rv_dcache.v",
+    "port_count": 54,
+    "param_count": 6,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_debug",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_debug/rv_debug.v",
+    "port_count": 35,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_execute",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_execute/rv_execute.v",
+    "port_count": 57,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_fpu",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_fpu/rv_fpu.v",
+    "port_count": 17,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_mem",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_mem/rv_mem.v",
+    "port_count": 36,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_mmu",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_mmu/rv_mmu.v",
+    "port_count": 26,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_monitor_core",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_monitor_core/rv_monitor_core.v",
+    "port_count": 40,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_pmp",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_pmp/rv_pmp.v",
+    "port_count": 12,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_ptw",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_ptw/rv_ptw.v",
+    "port_count": 27,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_regfile",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_regfile/rv_regfile.v",
+    "port_count": 9,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_tlb",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_tlb/rv_tlb.v",
+    "port_count": 27,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_writeback",
+    "subsystem": "BACKEND",
+    "file_path": "../backend/rv_writeback/rv_writeback.v",
+    "port_count": 12,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_bpu",
+    "subsystem": "FRONTEND",
+    "file_path": "../frontend/rv_bpu/rv_bpu.v",
+    "port_count": 13,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_decode",
+    "subsystem": "FRONTEND",
+    "file_path": "../frontend/rv_decode/rv_decode.v",
+    "port_count": 33,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_fetch",
+    "subsystem": "FRONTEND",
+    "file_path": "../frontend/rv_fetch/rv_fetch.v",
+    "port_count": 16,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rv_icache",
+    "subsystem": "FRONTEND",
+    "file_path": "../frontend/rv_icache/rv_icache.v",
+    "port_count": 21,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "BUFX4",
+    "subsystem": "COMMON",
+    "file_path": "../common/BUFX4/buf_macros.v",
+    "port_count": 2,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "cdc_sync",
+    "subsystem": "COMMON",
+    "file_path": "../common/cdc_sync/cdc_sync.v",
+    "port_count": 4,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "fifo_async",
+    "subsystem": "COMMON",
+    "file_path": "../common/fifo_async/fifo_async.v",
+    "port_count": 10,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "fifo_sync",
+    "subsystem": "COMMON",
+    "file_path": "../common/fifo_sync/fifo_sync.v",
+    "port_count": 9,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "reset_sync",
+    "subsystem": "COMMON",
+    "file_path": "../common/reset_sync/reset_sync.v",
+    "port_count": 3,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "ahb_to_apb",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/ahb_to_apb/ahb_to_apb.v",
+    "port_count": 17,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "apb_bridge",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/apb_bridge/apb_bridge.v",
+    "port_count": 28,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "axi4_burst_to_lite",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/axi4_burst_to_lite.v",
+    "port_count": 52,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "axi4_crossbar",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/axi4_crossbar/axi4_crossbar.v",
+    "port_count": 48,
+    "param_count": 6,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "debug_xbar",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/axi4_crossbar/debug_xbar.v",
+    "port_count": 0,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "axi4_to_ahb",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/axi4_to_ahb/axi4_to_ahb.v",
+    "port_count": 32,
+    "param_count": 4,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "interconnect_mpu",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/interconnect_mpu/mpu.v",
+    "port_count": 43,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "mmu_arbiter",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/mmu_arbiter/mmu_arbiter.v",
+    "port_count": 16,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "qos_controller",
+    "subsystem": "INTERCONNECT",
+    "file_path": "../interconnect/qos_controller/qos_controller.v",
+    "port_count": 12,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "ddr_ctrl_top",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/ddr_ctrl_top/ddr_ctrl_top.v",
+    "port_count": 42,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "ddr_phy_if",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/ddr_phy_if/ddr_phy_if.v",
+    "port_count": 29,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "ddr_scheduler",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/ddr_scheduler/ddr_scheduler.v",
+    "port_count": 25,
+    "param_count": 6,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "l2_cache_ctrl",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/l2_cache_ctrl/l2_cache_ctrl.v",
+    "port_count": 49,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "l2_cache_top",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/l2_cache_top/l2_cache_top.v",
+    "port_count": 40,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "l2_data_array",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/l2_data_array/l2_data_array.v",
+    "port_count": 10,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "l2_snoop_filter",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/l2_snoop_filter/l2_snoop_filter.v",
+    "port_count": 15,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "l2_tag_array",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/l2_tag_array/l2_tag_array.v",
+    "port_count": 8,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "sram_32x64_180nm",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/sram_32x64_180nm/sram_32x64_180nm.v",
+    "port_count": 7,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "sram_512kx8_180nm",
+    "subsystem": "MEMORY",
+    "file_path": "../memory/sram_512kx8_180nm/sram_512kx8_180nm.v",
+    "port_count": 6,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "aes_engine",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/aes_engine/aes_engine.v",
+    "port_count": 19,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "can_controller",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/can_controller/can_controller.v",
+    "port_count": 13,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "gem_ethernet",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/gem_ethernet/gem_ethernet.v",
+    "port_count": 48,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "gem_sgmii_pcs",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v",
+    "port_count": 17,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "gpio_ctrl",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/gpio_ctrl/gpio_ctrl.v",
+    "port_count": 11,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "i2c_master",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/i2c_master/i2c_master.v",
+    "port_count": 12,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "pcie_pipe_if",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/pcie_pipe_if/pcie_pipe_if.v",
+    "port_count": 27,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "pcie_top",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/pcie_top/pcie_top.v",
+    "port_count": 70,
+    "param_count": 4,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "rtc",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/rtc/rtc.v",
+    "port_count": 12,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "sha256_engine",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/sha256_engine/sha256_engine.v",
+    "port_count": 10,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "spi_master",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/spi_master/spi_master.v",
+    "port_count": 14,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "trng",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/trng/trng.v",
+    "port_count": 14,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "uart_16550",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/uart_16550/uart_16550.v",
+    "port_count": 17,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "debug_wdt",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/watchdog_timer/debug_wdt.v",
+    "port_count": 4,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "watchdog_timer",
+    "subsystem": "PERIPHERALS",
+    "file_path": "../peripherals/watchdog_timer/watchdog_timer.v",
+    "port_count": 11,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "drbg",
+    "subsystem": "SECURITY",
+    "file_path": "../security/drbg/drbg.v",
+    "port_count": 14,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "ecdsa_engine",
+    "subsystem": "SECURITY",
+    "file_path": "../security/ecdsa_engine/ecdsa_engine.v",
+    "port_count": 11,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "envm_ctrl",
+    "subsystem": "SECURITY",
+    "file_path": "../security/envm_ctrl/envm_ctrl.v",
+    "port_count": 24,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "secure_boot",
+    "subsystem": "SECURITY",
+    "file_path": "../security/secure_boot/secure_boot.v",
+    "port_count": 16,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "mmc_controller",
+    "subsystem": "STORAGE",
+    "file_path": "../storage/mmc_controller/mmc_controller.v",
+    "port_count": 42,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "qspi_controller",
+    "subsystem": "STORAGE",
+    "file_path": "../storage/qspi_controller/qspi_controller.v",
+    "port_count": 20,
+    "param_count": 2,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "usb_otg",
+    "subsystem": "STORAGE",
+    "file_path": "../storage/usb_otg/usb_otg.v",
+    "port_count": 44,
+    "param_count": 3,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "hdmi_ctrl",
+    "subsystem": "VIDEO",
+    "file_path": "../video/hdmi_ctrl/hdmi_ctrl.v",
+    "port_count": 22,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "isp_pipeline",
+    "subsystem": "VIDEO",
+    "file_path": "../video/isp_pipeline/isp_pipeline.v",
+    "port_count": 20,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "mipi_csi2_rx",
+    "subsystem": "VIDEO",
+    "file_path": "../video/mipi_csi2_rx/mipi_csi2_rx.v",
+    "port_count": 22,
+    "param_count": 1,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "vdma",
+    "subsystem": "VIDEO",
+    "file_path": "../video/vdma/vdma.v",
+    "port_count": 44,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "axi_rom",
+    "subsystem": "TOP",
+    "file_path": "../top/axi_rom/axi_rom.v",
+    "port_count": 12,
+    "param_count": 5,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  },
+  {
+    "module_name": "titan_x_top",
+    "subsystem": "TOP",
+    "file_path": "../top/titan_x_top/titan_x_top.v",
+    "port_count": 34,
+    "param_count": 0,
+    "evidence_status": "[RTL-confirmed]",
+    "verification_status": "[Verif-confirmed]"
+  }
+]

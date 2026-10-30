@@ -176,10 +176,10 @@ Any transaction directed to an unassigned physical address window terminates det
 
 ## 6.5 Coherent Shared L2 Cache Subsystem (2MB, 16-Way, 4-Banked, MESI)
 
-> **In one sentence:** The standalone shared L2 cache subsystem provides 2MB of 16-way set-associative unified SRAM storage ($4 \times 512$ KB banks `sram_512kx8_180nm`) with MESI hardware directory snooping for inter-core cache coherence.
+> **In one sentence:** The coherent shared L2 cache subsystem provides 2MB of 16-way set-associative unified SRAM storage ($4 \times 512$ KB banks `sram_512kx8_180nm`) with MESI hardware directory snooping for inter-core cache coherence.
 > **Why it matters:** Multi-core processors sharing memory require hardware cache coherence to ensure that writes to shared memory addresses performed by one core are immediately observed by all other cores without manual software flushing.
 > **How it works:** The cache geometry comprises 32,768 cache lines organized into 2,048 sets and 16 ways across 4 interleaved banks (512 sets per bank). A 16-way parallel tag comparator identifies cache hits in 1 cycle. For multi-core coherency, a hardware snoop directory tracks whether lines are Modified, Exclusive, Shared, or Invalid (MESI), invalidating or updating remote core copies upon conflicting stores.
-> **Inside the hardware:** Synthesizable standalone IP in <code>memory/l2_cache_top/l2_cache_top.v</code>, integrating <code>l2_cache_ctrl</code>, <code>l2_tag_array</code>, and 4&times; <code>sram_512kx8_180nm</code> data banks.
+> **Inside the hardware:** Synthesizable module in <code>memory/l2_cache_top/l2_cache_top.v</code>, integrating <code>l2_cache_ctrl</code>, <code>l2_tag_array</code>, and 4&times; <code>sram_512kx8_180nm</code> data banks.
 > **Evidence:** Verified in <code>memory/l2_cache_top/tb_l2_cache_top.v</code> (100% pass) and formally proven in Z3 SMT2 verifying mutual exclusion of write access.
 
 <div class="cad-figure">
@@ -289,12 +289,12 @@ Any transaction directed to an unassigned physical address window terminates det
 
 ---
 
-## 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW)
+## 6.7 Virtual Memory Translation Architecture (Sv39 MMU, TLB, PTW)
 
-> **In one sentence:** The standalone virtual memory subsystem implements standard RISC-V Sv39 3-level page translation with a 64-entry fully-associative Translation Lookaside Buffer (TLB) and hardware Page Table Walker (PTW).
+> **In one sentence:** The virtual memory subsystem implements standard RISC-V Sv39 3-level page translation with a 64-entry fully-associative Translation Lookaside Buffer (TLB) and hardware Page Table Walker (PTW).
 > **Why it matters:** Operating systems like Linux require virtual memory to provide per-process address space isolation, memory protection, and demand paging.
 > **How it works:** A 39-bit Virtual Address is partitioned into three 9-bit Virtual Page Numbers (`VPN[2:0]`) and a 12-bit Page Offset. The 64-entry TLB performs single-cycle associative translation. On a TLB miss, the hardware Page Table Walker autonomously fetches Page Table Entries (PTEs) from memory starting from the base address in `satp.PPN`, checking access permissions (Read, Write, Execute, User).
-> **Inside the hardware:** Synthesizable standalone modules in <code>backend/rv_mmu/rv_mmu.v</code>, <code>backend/rv_tlb/rv_tlb.v</code>, and <code>backend/rv_ptw/rv_ptw.v</code>.
+> **Inside the hardware:** Synthesizable modules in <code>backend/rv_mmu/rv_mmu.v</code>, <code>backend/rv_tlb/rv_tlb.v</code>, and <code>backend/rv_ptw/rv_ptw.v</code>.
 > **Evidence:** Verified in isolation in <code>backend/rv_mmu/tb_rv_mmu.v</code>, <code>backend/rv_tlb/tb_rv_tlb.v</code>, and <code>backend/rv_ptw/tb_rv_ptw.v</code> (100% test pass rate).
 
 <div class="cad-figure">

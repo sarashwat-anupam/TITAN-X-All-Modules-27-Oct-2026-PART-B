@@ -1,0 +1,35 @@
+port_name,direction,width,clock_domain,interface_group,boundary_type
+clk,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
+rst_n,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
+ddr_addr,output,[15:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_ba,output,[2:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_bg,output,[1:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_ck_p,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_ck_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_cke,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_cs_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_ras_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_cas_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_we_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_reset_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_odt,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_act_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_dq,inout,[63:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_dqs_p,inout,[7:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+ddr_dqs_n,inout,[7:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
+pipe_clk,input,[0:0],dedicated_domain,System/Control,Package Pad Boundary
+eth_tx_clk,input,[0:0],dedicated_domain,Network/Ethernet,Package Pad Boundary
+eth_rx_clk,input,[0:0],dedicated_domain,Network/Ethernet,Package Pad Boundary
+ulpi_clk,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
+mipi_rxbyteclkhs,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_clk_pixel,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_clk_tmds,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_tmds_clk_p,output,[0:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_tmds_clk_n,output,[0:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_tmds_data_p,output,[2:0],sys_clk_100m,Video,Package Pad Boundary
+hdmi_tmds_data_n,output,[2:0],sys_clk_100m,Video,Package Pad Boundary
+rtc_clk,input,[0:0],dedicated_domain,System/Control,Package Pad Boundary
+uart_tx,output,[4:0],sys_clk_100m,UART,Package Pad Boundary
+uart_rx,input,[4:0],sys_clk_100m,UART,Package Pad Boundary
+can_tx,output,[1:0],sys_clk_100m,CAN,Package Pad Boundary
+can_rx,input,[1:0],sys_clk_100m,CAN,Package Pad Boundary

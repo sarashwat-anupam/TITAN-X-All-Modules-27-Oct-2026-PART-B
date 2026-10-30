@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="840" height="500" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Application Core</text>
+  <text x="815.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Instruction Fetch Unit (`rv_fetch.v`)</text>
+  <line x1="25.0" y1="30.0" x2="815.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 4-1. Instruction Fetch Pipeline, PC Redirection Matrix, and AXI4-AR Channel Interface (Texas Instruments Standard)</text>
+  <rect x="30.0" y="55.0" width="780.0" height="385.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="40.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Instruction Fetch Subsystem Architecture (`rv_fetch.v`)</text>
+  <rect x="38.0" y="170.0" width="52.0" height="95.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="90.0,193.8 86.0,217.5 90.0,241.2" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="64.0" y="199.1" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PC Target</text>
+  <text x="64.0" y="208.3" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Ingest</text>
+  <text x="64.0" y="217.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">EX Branch</text>
+  <text x="64.0" y="226.7" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">MTVEC Trap</text>
+  <text x="64.0" y="235.9" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">JAL/JALR</text>
+  <polygon points="105.0,165.0 140.0,188.1 140.0,246.9 105.0,270.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="122.5" y="217.5" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PC
+MUX</text>
+  <polyline points="90.0,200.0 105.0,200.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <polyline points="90.0,235.0 105.0,235.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <rect x="165.0" y="95.0" width="105.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="217.5" y="105.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Sequential Adder</text>
+  <text x="217.5" y="117.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(+4 Bytes)</text>
+  <text x="217.5" y="129.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-Bit Adder</text>
+  <polyline points="165.0,115.0 95.0,115.0 95.0,180.0 105.0,180.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="90.0" y="107.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">PC+4</text>
+  <rect x="165.0" y="190.0" width="105.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="217.5" y="205.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PC Register</text>
+  <text x="217.5" y="217.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(64-bit)</text>
+  <text x="217.5" y="229.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Reset: 0x1000_0000</text>
+  <polyline points="140.0,217.0 165.0,217.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="148.5" y="212.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="149.0" y1="221.5" x2="156.0" y2="212.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="142.2" y="204.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="152.5" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <polyline points="270.0,217.0 285.0,217.0" fill="none" stroke="#000000" stroke-width="1.2" />
+  <rect x="273.5" y="212.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="274.0" y1="221.5" x2="281.0" y2="212.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="267.2" y="204.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="277.5" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <polyline points="285.0,217.0 285.0,120.0 270.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="315.0" y="95.0" width="160.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="395.0" y="115.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Branch Target Buffer (BTB)</text>
+  <text x="395.0" y="127.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-Entry Direct Mapped</text>
+  <text x="395.0" y="139.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Tag, Target PC, Valid Bit</text>
+  <rect x="315.0" y="175.0" width="160.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="395.0" y="190.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Branch History Table (BHT)</text>
+  <text x="395.0" y="202.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2-Bit Saturating Counters</text>
+  <text x="395.0" y="214.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Dynamic Direction FSM</text>
+  <polyline points="285.0,135.0 315.0,135.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="285.0,202.0 315.0,202.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="395.0,95.0 395.0,75.0 122.0,75.0 122.0,165.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="399.0" y="80.0" width="58.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="401.0" y="85.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">BTB Target</text>
+  <rect x="505.0" y="130.0" width="155.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="582.5" y="161.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Instruction Fetch Master</text>
+  <text x="582.5" y="171.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Interface Unit (`rv_fetch.v`)</text>
+  <text x="582.5" y="182.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ARADDR [39:0] Address Gen</text>
+  <text x="582.5" y="192.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ARLEN = 0 (Single Beat 32b)</text>
+  <text x="582.5" y="203.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ARVALID / ARREADY Handshake</text>
+  <text x="582.5" y="213.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RDATA [31:0] Latch &amp; Parity</text>
+  <polyline points="285.0,217.0 285.0,245.0 490.0,245.0 490.0,185.0 505.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="352.8" y="240.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="353.2" y1="249.5" x2="360.2" y2="240.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="346.5" y="232.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="356.8" y="237.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/40</text>
+  <rect x="371.4" y="257.0" width="37.2" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="390.0" y="264.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ARADDR</text>
+  <polyline points="660.0,155.0 700.0,155.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="676.0" y="150.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="676.5" y1="159.5" x2="683.5" y2="150.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="669.8" y="142.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="680.0" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/40</text>
+  <text x="705.0" y="155.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">ARADDR[39:0]</text>
+  <polyline points="660.0,185.0 700.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="705.0" y="185.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">ARVALID / ARREADY</text>
+  <polyline points="700.0,215.0 660.0,215.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="676.0" y="210.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="676.5" y1="219.5" x2="683.5" y2="210.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="669.8" y="202.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="680.0" y="207.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/32</text>
+  <text x="705.0" y="215.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">RDATA[31:0] / RVALID</text>
+  <rect x="505.0" y="275.0" width="155.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="582.5" y="293.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Instruction Alignment</text>
+  <text x="582.5" y="305.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">&amp; 32-bit Fetch Buffer</text>
+  <text x="582.5" y="317.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Valid, Misaligned Fault</text>
+  <polyline points="582.0,245.0 582.0,275.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="578.0" y="255.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="578.5" y1="264.5" x2="585.5" y2="255.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="588.0" y="255.0" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="590.0" y="260.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/32</text>
+  <rect x="690.0" y="275.0" width="80.0" height="60.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="690.0,290.0 694.0,305.0 690.0,320.0" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="730.0" y="295.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">IF/ID Reg</text>
+  <text x="730.0" y="305.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(Instr[31:0]</text>
+  <text x="730.0" y="314.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC[63:0])</text>
+  <polyline points="660.0,305.0 690.0,305.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="671.0" y="300.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="671.5" y1="309.5" x2="678.5" y2="300.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="664.8" y="292.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="675.0" y="297.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/32</text>
+  <text x="35.0" y="455.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. The fetch unit enforces 32-bit aligned accesses; unaligned instruction fetch traps trigger `MCAUSE = 0x0`.</text>
+  <text x="35.0" y="467.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. BTB hits redirect the PC in the next clock cycle with 0-bubble penalty when correctly predicted taken.</text>
+</svg>

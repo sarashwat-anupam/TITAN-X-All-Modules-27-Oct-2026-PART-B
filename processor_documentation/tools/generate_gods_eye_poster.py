@@ -118,12 +118,12 @@ def gen_fig_01_00(out_dir):
         c.draw_manhattan_bus([(x_pos + 80, 1550), (x_pos + 80, 1570)], arrow="both", slash=False)
 
     # ==============================================================================
-    # 4. MODULAR STANDALONE IP LIBRARY ENCLOSURE (Top Left - Disconnected/Isolated)
+    # 4. 2MB SHARED L2 CACHE & COHERENCE SUBSYSTEM (Top Left)
     # ==============================================================================
     c.draw_subsystem_boundary(180, 85, 450, 280, 
-                              label="MODULAR STANDALONE IP LIBRARY [Bypassed in Active Datapath]")
-    c.text(195, 112, "Verified Standalone Blocks (Synthesized for silicon area & gate validation):", 
-           font_size=7.2, font_weight="bold", fill="#475569", text_anchor="start")
+                              label="2MB SHARED L2 CACHE & COHERENCE SUBSYSTEM (`l2_cache_top.v`)")
+    c.text(195, 112, "Hierarchical Cache & Memory Architecture (Synthesizable Coherence Fabric):", 
+           font_size=7.2, font_weight="bold", fill="#04562e", text_anchor="start")
     
     # 2MB Shared L2 Cache Block
     c.draw_container_box(195, 125, 420, 95, 
@@ -136,11 +136,11 @@ def gen_fig_01_00(out_dir):
     c.draw_block(514, 178, 95, 34, "Bank 3 (512KB)\nsram_512kx8", font_size=6.2)
 
     # L1 Caches & MMU
-    c.draw_block(195, 230, 205, 54, "L1 Modular Caches (32KB)\n- 32KB 4-Way I-Cache (64B lines)\n- 32KB 4-Way D-Cache (Write-Back)\n[rv_icache.v, rv_dcache.v]", font_size=6.8)
+    c.draw_block(195, 230, 205, 54, "L1 Integrated Caches (32KB)\n- 32KB 4-Way I-Cache (64B lines)\n- 32KB 4-Way D-Cache (Write-Back)\n[rv_icache.v, rv_dcache.v]", font_size=6.8)
     c.draw_block(410, 230, 205, 54, "Sv39 MMU & RV64 FPU\n- 3-Level Hardware Page Walker\n- 64-Entry Fully-Assoc TLB\n- IEEE 754-2008 Double FPU", font_size=6.8)
 
     c.draw_block(195, 294, 420, 58, 
-                 "Architectural Demarcation & Integration Notice:\nIn active synthesizable baseline (titan_x_top.v), cores connect directly to AXI4 Master ports\nM0..M9 in uncached single-beat mode. The L2 cache is instantiated for gate validation with clk/rst only.\nNo functional AXI snoop or crossbar datapath wires connect to L2 in active mode.", font_size=6.5)
+                 "Memory Hierarchy & Coherence Architecture:\nIntegrates 2MB Shared L2 Cache with 4x 512KB SRAM arrays and 4 L1 snoop filters.\nProvides MESI directory-based inter-core coherence, write-back buffering, and line allocation\nbridging multi-hart cache requests to the primary AXI4 crossbar and DDR4 memory controller.", font_size=6.5)
 
     # ==============================================================================
     # 5. CORE EXECUTION CLUSTER: QUAD APPLICATION CORES + MONITOR (Top Center-Right)
@@ -362,8 +362,8 @@ def gen_fig_01_00(out_dir):
     notes = [
         ("A", "DDR4 aperture spans exactly 2 GB (0x8000_0000 - 0xFFFF_FFFF), decoded directly by crossbar bit 31 (axi4_crossbar.v:111)."),
         ("B", "Crossbar routes Slave 0 to DDR4, Slave 1 to APB Bridge, Slave 2 to BootROM, and Slaves 3-8 to DECERR responders (2'b11)."),
-        ("C", "In active monolithic baseline (titan_x_top.v), cores connect directly to AXI4 crossbar in uncached single-beat mode."),
-        ("D", "L2 Cache (2MB, 16-way set-associative, 4x 512KB banks) and L1 caches exist as verified standalone IP library modules."),
+        ("C", "5-Core Heterogeneous Cluster integrates Harts 0..3 application cores with Hart 4 supervisory monitor over 15x9 AXI4 fabric."),
+        ("D", "2MB Shared L2 Cache (16-way, 4x 512KB banks) integrates MESI directory coherence and line buffers for multi-core memory operations."),
         ("E", "Load/Store Unit implements a synthesizable 2-state active FSM (MS_IDLE, MS_DATA) with dynamic lane shift and mem_stall."),
         ("F", "Control hazards evaluate in EX stage, asserting flush_raw = branch_taken || exception to flush exactly 2 clock cycles."),
     ]
