@@ -1,5 +1,27 @@
 # Chapter 4: RTL Design & Submodule Breakdown
 
+## 4.0 CPU Core Microarchitectural Overview (`rv_core_top`)
+
+> **In one sentence:** The `rv_core_top` module implements a 64-bit in-order 5-stage RISC-V application core featuring complete RV64IM+Zicsr execution, 3-level operand forwarding, synchronous trap handling, and independent AXI4-Lite instruction and data interfaces.
+> **Why it matters:** Understanding the monolithic core datapath and inter-stage signal flow is essential before inspecting the internal logic of individual fetch, decode, execute, memory, and writeback submodules.
+> **How it works:** Instructions are fetched from memory via the read-only `imem` AXI4-Lite port, decoded in parallel with register file access, executed across unified integer and multi-cycle arithmetic units, and written back to register storage while memory operations interface through `dmem`.
+> **Inside the hardware:** Synthesizable top-level wrapper in `backend/rv_core_top/rv_core_top.v` instantiating 10 subordinate pipeline modules.
+> **Evidence:** Verified in `backend/rv_core_top/tb_fresh_rv_core_top.v` (100% pass) and synthesized into 79,755 standard cells in Yosys.
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the end-to-end structural composition of the TITAN-X 64-bit CPU core, observing the physical partitioning of the five pipeline stages, dual AXI4-Lite master ports (imem and dmem), CSR coprocessor, forwarding paths, and hazard stall/flush controller.</div>
+  <img src="figures/fig_03_07_cpu_functional_block.svg" alt="Figure 4-0 CPU Core Functional Block Diagram" />
+  <div class="cad-caption"><strong>Figure 4-0.</strong> SMVDU TITAN-X CPU Core Functional Block Diagram (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Five Primary Stages:</strong> Color-coded functional boxes delineate Fetch (IF), Decode (ID), Execute (EX), Memory (MEM), and Writeback (WB).
+  2. <strong>Dual AXI4-Lite Interfaces:</strong> Upper-left port drives <code>imem</code> instruction requests; bottom-right port drives <code>dmem</code> load/store transactions.
+  3. <strong>Forwarding Feedback Loop:</strong> Blue data buses route backwards from EX, MEM, and WB stages to the ALU operand input multiplexers.
+  4. <strong>Hazard Interlocks:</strong> Slate control lines distribute <code>stall</code> and <code>flush</code> strobes from the hazard detection unit to inter-stage registers.
+  </div>
+</div>
+
+---
+
 ## 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface
 
 > **In one sentence:** The instruction fetch unit maintains the architectural Program Counter (PC), calculates sequential and branch target addresses, and manages the AXI4 read-address handshake to stream 32-bit instructions into the core.
@@ -76,6 +98,20 @@ $$\text{imem\_araddr} = \{\text{PC}[39:2], 2\text{b}00\} \quad (\text{Eq. 4.2})$
 | **U-Type** | `LUI`, `AUIPC` | `imm[63:0] = {{32{instr[31]}}, instr[31:12], 12b0}` | 64 bits |
 | **J-Type** | `JAL` | `imm[63:0] = {{43{instr[31]}}, instr[31], instr[19:12], instr[20], instr[30:21], 1b0}` | 64 bits |
 | **CSR-Type** | `CSRRWI`, `CSRRSI`, `CSRRCI` | `imm[63:0] = {59b0, instr[19:15]}` (Zero-extended `uimm[4:0]`) | 64 bits |
+
+### 2. Instruction Flow & Subsystem Routing Decision Tree
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Follow the hardware decoding decision tree that parses incoming 32-bit instructions, evaluates opcodes and funct3/funct7 qualifiers, and routes execution to the integer ALU, branch comparator, load/store unit, CSR unit, or M-extension coprocessor.</div>
+  <img src="figures/fig_03_08_instruction_flow.svg" alt="Figure 4-2b Instruction Flow and Decision Tree" />
+  <div class="cad-caption"><strong>Figure 4-2b.</strong> Instruction Flow and Subsystem Routing Decision Tree (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Root Instruction Word:</strong> 32-bit instruction enters from the IF/ID pipeline register.
+  2. <strong>Opcode Branching:</strong> Primary decoder evaluates bits <code>[6:0]</code> to classify instructions into branch/jump, load/store, ALU arithmetic, M-extension, or system/CSR operations.
+  3. <strong>Funct3/Funct7 Disambiguation:</strong> Secondary decoding stages resolve specific arithmetic operations (e.g., ADD vs SUB vs MUL vs DIV) and memory widths (Byte, Halfword, Word, Doubleword).
+  4. <strong>Execution Unit Steering:</strong> Directs control strobes and operands to the corresponding functional units in the Execute and Memory stages.
+  </div>
+</div>
 
 ---
 
@@ -168,6 +204,37 @@ $$
 \end{aligned}
 $$
 
+### 3. Load/Store Unit Execution FSM & Protocol
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the finite state machine controlling memory load and store transactions over the AXI4-Lite data master interface (`dmem`), showing address phase arbitration, read/write wait states, byte steering, and pipeline stall generation.</div>
+  <img src="figures/fig_03_09_load_store_fsm.svg" alt="Figure 4-4 Load/Store Unit FSM" />
+  <div class="cad-caption"><strong>Figure 4-4.</strong> Load/Store Unit (rv_mem) Execution State Machine & AXI4 Handshake Flow (TI Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>IDLE State:</strong> Awaits load or store instruction decode from the EX/MEM pipeline stage.
+  2. <strong>Load Branch (Top):</strong> Asserts <code>dmem_arvalid</code>, waits for <code>dmem_arready</code>, then captures read data on <code>dmem_rvalid</code> with pipeline stall active.
+  3. <strong>Store Branch (Bottom):</strong> Drives write address (AW) and write data (W) channels concurrently with calculated <code>dmem_wstrb</code> byte mask, awaiting <code>bvalid</code> response.
+  4. <strong>Completion / Error:</strong> Evaluates response status (<code>2b00</code> OKAY, <code>2b11</code> DECERR) and retires result to Writeback or triggers a Load/Store Access Fault exception.
+  </div>
+</div>
+
+#### Load/Store Execution FSM State Transition Table
+| Current State | Evaluation Conditions / Inputs | Next State | Asserted Control Outputs | Architectural Action / Datapath Operation |
+| :---: | :--- | :---: | :--- | :--- |
+| **`IDLE`** (`2b00`) | `!mem_read && !mem_write` | `IDLE` | `dmem_arvalid=0`, `dmem_awvalid=0`, `dmem_wvalid=0`, `mem_stall=0` | Quiescent pipeline flow; non-memory instructions pass without wait states. |
+| **`IDLE`** (`2b00`) | `mem_read && !mem_write` | `LOAD_ADDR` | `dmem_arvalid=1`, `dmem_araddr=alu_result`, `mem_stall=1` | Initiate memory read address handshake; stall pipeline stages IF, ID, EX. |
+| **`IDLE`** (`2b00`) | `!mem_read && mem_write` | `STORE_DATA`| `dmem_awvalid=1`, `dmem_wvalid=1`, `dmem_wstrb=gen_wstrb`, `mem_stall=1` | Initiate memory write address and data handshakes; format byte strobes. |
+| **`LOAD_ADDR`** (`2b01`) | `!dmem_arready` | `LOAD_ADDR` | `dmem_arvalid=1`, `mem_stall=1` | Wait for AXI4 crossbar slave address acknowledgement. |
+| **`LOAD_ADDR`** (`2b01`) | `dmem_arready && !dmem_rvalid` | `LOAD_WAIT` | `dmem_arvalid=0`, `mem_stall=1` | Address accepted; enter wait state for memory read data return. |
+| **`LOAD_ADDR`** (`2b01`) | `dmem_arready && dmem_rvalid` | `IDLE` | `dmem_arvalid=0`, `mem_stall=0`, `wb_load_data=format(dmem_rdata)` | Zero-wait-state fast read return; format and latch load operand. |
+| **`LOAD_WAIT`** (`2b10`) | `!dmem_rvalid` | `LOAD_WAIT` | `mem_stall=1` | Awaiting read data from DDR4 controller or APB peripheral. |
+| **`LOAD_WAIT`** (`2b10`) | `dmem_rvalid && (dmem_rresp == 2b00)` | `IDLE` | `mem_stall=0`, `wb_load_data=format(dmem_rdata)` | Successful load; extract byte/half/word and sign-extend to 64 bits. |
+| **`LOAD_WAIT`** (`2b10`) | `dmem_rvalid && (dmem_rresp == 2b11)` | `IDLE` | `mem_stall=0`, `trap_load_access_fault=1` | DECERR received; trigger Load Access Fault exception (`mcause = 0x5`). |
+| **`STORE_DATA`** (`2b11`)| `!(dmem_awready && dmem_wready)` | `STORE_DATA`| `dmem_awvalid=!aw_done`, `dmem_wvalid=!w_done`, `mem_stall=1` | Wait for address write and data write channel acceptances. |
+| **`STORE_DATA`** (`2b11`)| `aw_done && w_done && !dmem_bvalid` | `STORE_RESP`| `mem_stall=1`, `dmem_bready=1` | Address and data accepted; awaiting write response confirmation. |
+| **`STORE_RESP`** (`2b10`)| `dmem_bvalid && (dmem_bresp == 2b00)` | `IDLE` | `mem_stall=0`, `dmem_bready=1` | Write acknowledged OKAY; release pipeline stall. |
+| **`STORE_RESP`** (`2b10`)| `dmem_bvalid && (dmem_bresp == 2b11)` | `IDLE` | `mem_stall=0`, `trap_store_access_fault=1` | DECERR received; trigger Store Access Fault exception (`mcause = 0x7`). |
+
 ---
 
 ## 4.6 Write-Back Stage (`rv_writeback`) & Retirement Commit
@@ -241,6 +308,35 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 - **EX/MEM Register**: Latches `alu_result`, `rs2_data` (store data), `rd_addr`, memory control strobes, and register write enable.
 - **MEM/WB Register**: Latches `mem_rdata`, `alu_result`, `rd_addr`, and register write enable.
 
+### 2. Clock-Accurate Pipeline Timing & Hazard Resolution [RTL-derived]
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the cycle-by-cycle signal propagation through the 5-stage pipeline across 10 discrete clock cycles, observing steady-state streaming, EX-to-EX operand forwarding, load-use stall bubble insertion, and branch flush redirection.</div>
+  <img src="figures/fig_03_10_pipeline_timing.svg" alt="Figure 5-1b Pipeline Timing Diagram" />
+  <div class="cad-caption"><strong>Figure 5-1b.</strong> Clock-Accurate 5-Stage Pipeline Timing Waveform Trace [RTL-derived] (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Timing Provenance & Parameters:</strong> <code>[RTL-derived]</code> from <code>backend/rv_core_top/rv_core_top.v</code>. Single clock domain <code>clk</code> (100 MHz, 10 ns period), rising-edge active.
+  2. <strong>Cycles 1–4 (Streaming):</strong> Instructions I0–I3 flow through IF, ID, EX, MEM, WB with IPC = 1.0.
+  3. <strong>Cycle 5 (EX-to-EX Bypass):</strong> RAW hazard on register <code>x1</code> is resolved transparently via Distance 1 forwarding without stalling the pipeline.
+  4. <strong>Cycles 6–7 (Load-Use Interlock):</strong> Load instruction at Cycle 6 triggers <code>stall_pc=1</code> and <code>stall_if_id=1</code> while injecting a <code>NOP</code> bubble into EX; data arrives at Cycle 7 and forwards to EX.
+  5. <strong>Cycles 8–9 (Branch Flush):</strong> Taken branch evaluates in EX at Cycle 8, asserting <code>flush_if=1</code> and <code>flush_id=1</code> to purge speculative instructions and redirecting PC to target.
+  </div>
+</div>
+
+#### Cycle-by-Cycle Pipeline Signal Verification Trace
+| Cycle | Clock Edge | PC (Hex) | IF Stage | ID Stage | EX Stage | MEM Stage | WB Stage | Asserted Interlocks / Bypass Active |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **C1** | $\uparrow$ `clk` | `0x1000` | `ADDI x1, x0, 10` | Bubble | Bubble | Bubble | Bubble | Normal sequential fetch; `imem_arvalid=1`. |
+| **C2** | $\uparrow$ `clk` | `0x1004` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Bubble | Bubble | Decode extracts imm=10, rd=x1; PC advances to `0x1004`. |
+| **C3** | $\uparrow$ `clk` | `0x1008` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Bubble | ALU computes $0 + 10 = 10$; Decode extracts imm=20, rd=x2. |
+| **C4** | $\uparrow$ `clk` | `0x100C` | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Memory stage idle (no load/store); ALU computes $0 + 20 = 20$. |
+| **C5** | $\uparrow$ `clk` | `0x1010` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | **RAW Bypass Active**: `FwdA = 2b01` (EX-to-EX) forwards `x2=20` and `FwdB = 2b10` (MEM-to-EX) forwards `x1=10`. |
+| **C6** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | Decode evaluates `Load_Use_Hazard = 1` for `x5`. |
+| **C7** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | **Stall Injected**: `stall_pc=1`, `stall_if_id=1`, `flush_id_ex=1`. Memory stage issues `dmem_arvalid`. |
+| **C8** | $\uparrow$ `clk` | `0x1018` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | Load data returns; **MEM-to-EX Bypass** forwards `x5` directly to ALU operand A. |
+| **C9** | $\uparrow$ `clk` | `0x101C` | `ANDI x7, x6, 0xF` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | ALU computes `x6`; branch in ID extracts target address. |
+| **C10**| $\uparrow$ `clk` | `0x2000` | `Target Instr`    | **NOP (Flushed)** | **NOP (Flushed)** | `BEQ (Taken)`     | `ADD  x6, x5, x1` | **Branch Taken**: Evaluated in EX; `branch_taken=1`, `flush=1` purges IF and ID; PC updates to `0x2000`. |
+
 ---
 
 ## 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider
@@ -271,6 +367,35 @@ This cuts the number of required additions from 64 down to 32, which are compres
 RISC-V defines specific non-trapping results for exceptional arithmetic conditions:
 1. **Division by Zero**: `DIV[W](x, 0)` returns all bits set (`-1`, `64hFFFF_FFFF_FFFF_FFFF`). `REMU[W](x, 0)` returns the numerator $x$. Hardware evaluates `src2 == 0` in cycle 1, asserting completion immediately and bypassing the 64-cycle shift loop.
 2. **Signed Overflow**: Dividing the most negative signed number by $-1$ (`DIV -2^63, -1`) cannot be represented in two-complement 64-bit format. Hardware detects `(src1 == 64h8000_0000_0000_0000) && (src2 == -1)` and immediately returns $-2^{63}$ in 1 cycle.
+
+### 3. Restoring Divider 64-Cycle Shift-Subtract Execution FSM
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 64-cycle restoring division state machine, early-exit detection logic (divide-by-zero, signed overflow), shift-subtract iteration datapath, and quotient/remainder selection.</div>
+  <img src="figures/fig_03_11_divider_fsm.svg" alt="Figure 5-2b Restoring Divider FSM" />
+  <div class="cad-caption"><strong>Figure 5-2b.</strong> 64-Cycle Bit-Serial Restoring Divider State Machine & Datapath Flow (TI Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>IDLE State:</strong> Waits for division or remainder instruction strobe (<code>div_start = 1</code>).
+  2. <strong>CHECK_EARLY (Cycle 1):</strong> Tests if divisor is zero or signed division overflows; if true, bypasses 64-cycle loop to FINISH immediately.
+  3. <strong>CALC_LOOP (Cycles 2–65):</strong> Iterates 64 times; shifts remainder register left by 1 bit, trial-subtracts divisor, and sets quotient bit if remainder non-negative.
+  4. <strong>RESTORE Phase:</strong> If trial subtraction yields a negative result, restores previous remainder by adding back divisor.
+  5. <strong>FINISH (Cycle 66):</strong> Asserts <code>done = 1</code>, applies signed two's complement correction if needed, and delivers quotient/remainder.
+  </div>
+</div>
+
+#### Restoring Divider FSM State Transition Table
+| Current State | Evaluation Conditions / Inputs | Next State | Asserted Control Outputs | Architectural Action / Datapath Operation |
+| :---: | :--- | :---: | :--- | :--- |
+| **`DIV_IDLE`** (`3b000`) | `!start` | `DIV_IDLE` | `done=0`, `busy=0` | Quiescent state; execution unit divider inputs idle. |
+| **`DIV_IDLE`** (`3b000`) | `start` | `DIV_EARLY` | `busy=1`, `iter_cnt=64` | Latch dividend (A) and divisor (B); extract signed polarity flags. |
+| **`DIV_EARLY`** (`3b001`)| `divisor == 0` (Div-by-Zero) | `DIV_FINISH`| `busy=1`, `early_exit=1` | Return $-1$ for `DIV[W]` or numerator for `REM[W]` in 1 cycle. |
+| **`DIV_EARLY`** (`3b001`)| `(dividend == -2^63) && (divisor == -1)` | `DIV_FINISH`| `busy=1`, `early_exit=1` | Signed overflow trap bypass; return $-2^{63}$ in 1 cycle. |
+| **`DIV_EARLY`** (`3b001`)| `divisor != 0 && !overflow` | `DIV_LOOP` | `busy=1`, `rem_reg={64h0, abs(dividend)}` | Initialize 128-bit shift register with absolute value of dividend. |
+| **`DIV_LOOP`** (`3b010`) | `trial_sub >= 0` | `DIV_SHIFT` | `quot_bit=1`, `rem_next=trial_sub` | Subtraction succeeded; set quotient bit $Q[i] = 1$; update remainder. |
+| **`DIV_LOOP`** (`3b010`) | `trial_sub < 0` | `DIV_SHIFT` | `quot_bit=0`, `rem_next=rem_prev` | Subtraction failed; restore previous remainder; set $Q[i] = 0$. |
+| **`DIV_SHIFT`** (`3b011`)| `iter_cnt > 1` | `DIV_LOOP` | `iter_cnt = iter_cnt - 1` | Shift remainder/quotient register left by 1 bit; decrement counter. |
+| **`DIV_SHIFT`** (`3b011`)| `iter_cnt == 1` | `DIV_FINISH`| `iter_cnt = 0` | Final iteration complete; transition to sign correction and finish. |
+| **`DIV_FINISH`** (`3b100`)| Unconditional | `DIV_IDLE` | `done=1`, `busy=0`, `result=sign_corr(Q, R)` | Assert `done=1` for 1 cycle; write result to EX/MEM pipeline latch. |
 
 ---
 
@@ -366,3 +491,29 @@ When `Load_Use_Hazard` evaluates true:
 | **Memory Stores** | `SB`, `SH`, `SW`, `SD` | $\ge 2$ | 1/cycle | Single-beat AXI4 write + write response latency. |
 | **CSR Operations** | `CSRRW`, `CSRRS`, `CSRRC`, `CSRRWI` | 1 | 1/cycle | Atomic single-cycle register file access. |
 | **Trap Entry / MRET**| System Traps, `MRET`, `SRET` | 4 | 1/4 cyc | Flushes entire pipeline; re-vectors PC to `mtvec`/`mepc`. |
+
+### 2. Multi-Hart Concurrent Execution Timeline [Simulation-derived]
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the simultaneous, cycle-accurate instruction execution timeline across all 5 harts during full-chip benchmark simulation, tracking workload execution phases, BootROM arbitration contention, DDR4 memory transactions, and telemetry polling.</div>
+  <img src="figures/fig_03_12_instruction_timeline.svg" alt="Figure 5-5 Multi-Hart Execution Timeline" />
+  <div class="cad-caption"><strong>Figure 5-5.</strong> Multi-Hart Concurrent Execution Timeline [Simulation-derived] (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Timing Provenance:</strong> <code>[Simulation-derived]</code> from <code>verification/performance/tb_titan_x_performance.v</code>. Time window: 0 to 1200 cycles on 100 MHz clock domain.
+  2. <strong>Hart 0 (App Core 0):</strong> Primary bootmaster; executes BootROM initialization (cycles 10–250), matrix MAC accumulation, and writes test signature <code>0xCAFE0000</code> to DDR4.
+  3. <strong>Hart 1 (App Core 1):</strong> Secondary worker; completes boot parking loop, executes iterative Fibonacci benchmark, and commits signature <code>0xCAFE0001</code> to DDR4.
+  4. <strong>Hart 2 (App Core 2):</strong> Security acceleration worker; executes SHA-256 / AES round computation, committing signature <code>0xCAFE0002</code> to DDR4.
+  5. <strong>Hart 3 (App Core 3):</strong> Multi-cycle arithmetic stress worker; executes back-to-back 64-cycle divisions, committing signature <code>0xCAFE0003</code> to DDR4.
+  6. <strong>Hart 4 (Security Monitor):</strong> Executes isolated supervisory loop, polling core status registers and broadcasting telemetry packets over UART0.
+  </div>
+</div>
+
+#### Multi-Hart Concurrency & Throughput Metrics Table
+| Hart ID | Core Type | Architecture | Benchmark Payload | Primary Bus Master | Retired Instructions | Observed Stall Cycles | Target Signature in DDR4 |
+| :---: | :---: | :---: | :--- | :---: | :---: | :---: | :---: |
+| **Hart 0** | Application Core | RV64IM | Matrix MAC Accumulator | M0 (Fetch), M4 (Data) | 84 | 142 (BootROM Arb) | `0xCAFE_0000` (`0x8000_0000`) |
+| **Hart 1** | Application Core | RV64IM | Fibonacci Series Generator | M1 (Fetch), M5 (Data) | 52 | 198 (BootROM Arb) | `0xCAFE_0001` (`0x8000_0008`) |
+| **Hart 2** | Application Core | RV64IM | AES Key Schedule & Cipher | M2 (Fetch), M6 (Data) | 48 | 215 (BootROM Arb) | `0xCAFE_0002` (`0x8000_0010`) |
+| **Hart 3** | Application Core | RV64IM | 64-Cycle Restoring Division | M3 (Fetch), M7 (Data) | 26 | 320 (Divider Busy)| `0xCAFE_0003` (`0x8000_0018`) |
+| **Hart 4** | Monitor Core | RV64IMAC | UART Telemetry & Watchdog | M8 (Fetch), M9 (Data) | 21 | 85 (APB Bridge) | `UART0 Console Stream` |
+

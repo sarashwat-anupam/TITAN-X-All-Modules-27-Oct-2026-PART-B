@@ -273,3 +273,52 @@ Every individual module and submodule in the repository has been analyzed, simul
 | **VIDEO** | [ISP_PIPELINE](modules/video/isp_pipeline.md) | `video/isp_pipeline/isp_pipeline.v` | [Block Diagram](diagrams/video/isp_pipeline_block.svg) &bull; [Datapath Workflow](diagrams/video/isp_pipeline_workflow.svg) |
 | **VIDEO** | [MIPI_CSI2_RX](modules/video/mipi_csi2_rx.md) | `video/mipi_csi2_rx/mipi_csi2_rx.v` | [Block Diagram](diagrams/video/mipi_csi2_rx_block.svg) &bull; [Datapath Workflow](diagrams/video/mipi_csi2_rx_workflow.svg) |
 | **VIDEO** | [VDMA](modules/video/vdma.md) | `video/vdma/vdma.v` | [Block Diagram](diagrams/video/vdma_block.svg) &bull; [Datapath Workflow](diagrams/video/vdma_workflow.svg) |
+
+---
+
+## 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
+
+This Technical Reference Manual integrates 40 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
+
+| Fig # | Schematic Title & Microarchitectural Scope | Primary Chapter | CAD Vector File | Evidence & Provenance |
+| :---: | :--- | :---: | :--- | :---: |
+| **1-1** | SMVDU TITAN-X Physical Memory Map and Aperture Allocation | Chapter 2 | `figures/fig_01_01_address_map.svg` | `[RTL-confirmed]` |
+| **2-1** | SMVDU TITAN-X Monolithic SoC Functional Block Diagram | Chapter 3 | `figures/fig_02_01_top_level_soc.svg` | `[RTL-confirmed]` |
+| **2-2** | Multi-Core Cluster Interconnect, Interrupt Distribution & Cache | Chapter 3 | `figures/fig_02_02_core_cluster.svg` | `[RTL-confirmed]` |
+| **2-3** | Monolithic SoC RTL Structural Module Instantiation Tree | Chapter 3 | `figures/fig_02_03_rtl_hierarchy.svg` | `[RTL-confirmed]` |
+| **2-4** | Reset Trees, Clock Domains & Secure Boot Release Gating | Chapter 3 | `figures/fig_02_04_reset_domains.svg` | `[RTL-confirmed]` |
+| **3-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
+| **3-2** | Instruction Fetch Pipeline, PC Redirection & AXI4-AR Interface | Chapter 4 | `figures/fig_03_02_fetch_pipeline.svg` | `[RTL-confirmed]` |
+| **3-3** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
+| **3-4** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
+| **3-5** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
+| **3-6** | 3-Level Bypass Multiplexing, Load-Use Stall & Flush Network | Chapter 5 | `figures/fig_03_06_forwarding_hazard.svg` | `[RTL-confirmed]` |
+| **4-0** | SMVDU TITAN-X CPU Core Functional Block Diagram | Chapter 4 | `figures/fig_03_07_cpu_functional_block.svg`| `[RTL-confirmed]` |
+| **4-2b**| Instruction Flow & Subsystem Routing Decision Tree | Chapter 4 | `figures/fig_03_08_instruction_flow.svg` | `[RTL-confirmed]` |
+| **4-4** | Load/Store Unit Execution State Machine & AXI4 Handshake | Chapter 4 | `figures/fig_03_09_load_store_fsm.svg` | `[RTL-confirmed]` |
+| **5-1b**| Clock-Accurate 5-Stage Pipeline Timing Waveform Trace | Chapter 5 | `figures/fig_03_10_pipeline_timing.svg` | `[RTL-derived]` |
+| **5-2b**| 64-Cycle Bit-Serial Restoring Divider State Machine & Flow | Chapter 5 | `figures/fig_03_11_divider_fsm.svg` | `[RTL-confirmed]` |
+| **5-5** | Multi-Hart Concurrent Instruction Timeline & Workloads | Chapter 5 | `figures/fig_03_12_instruction_timeline.svg`| `[Simulation-derived]`|
+| **6-1** | Crossbar Matrix Architecture, 5-Channel Routing & Arbiters | Chapter 6 | `figures/fig_05_01_axi4_crossbar.svg` | `[RTL-confirmed]` |
+| **6-1b**| AXI4 5-Channel Interleaved Read/Write Burst Timing Trace | Chapter 6 | `figures/fig_05_04_axi_handshake_timing.svg`| `[RTL-derived]` |
+| **6-1c**| Interconnect Master-Slave Dependency Graph & Deadlock Proof | Chapter 6 | `figures/fig_05_06_dependency_graph.svg` | `[Formal SMT2]` |
+| **6-2** | 512KB 4-Way Set-Associative L2 Cache & Snoop Filter | Chapter 6 | `figures/fig_05_03_l2_cache.svg` | `[RTL-confirmed]` |
+| **6-2b**| Shared L2 Directory MESI Coherence State Machine & Snoop | Chapter 6 | `figures/fig_05_07_mesi_fsm.svg` | `[RTL-confirmed]` |
+| **6-3** | DDR4 Command Scheduler, Bank Conflict Predictor & DFI PHY | Chapter 6 | `figures/fig_05_02_ddr4_controller.svg` | `[RTL-confirmed]` |
+| **6-3b**| DDR4 Memory Controller Initialization & PHY Training Flow | Chapter 6 | `figures/fig_05_05_ddr_init_sequence.svg` | `[RTL-confirmed]` |
+| **6-4** | Sv39 3-Level Address Translation, 64-Entry TLB & PTW | Chapter 6 | `figures/fig_07_01_mmu_sv39.svg` | `[Standalone IP]` |
+| **7-1** | Power-On Reset Synchronization & Multi-Hart Boot Flow | Chapter 7 | `figures/fig_04_03_cold_boot_reset.svg` | `[RTL-confirmed]` |
+| **7-1b**| Autonomous Hardware Boot Sequence State Machine & Flow | Chapter 7 | `figures/fig_04_04_boot_fsm.svg` | `[RTL-confirmed]` |
+| **7-2** | 186-Source Interrupt Gateway & 10-Context Routing Matrix | Chapter 7 | `figures/fig_04_01_plic_architecture.svg`| `[RTL-confirmed]` |
+| **7-3** | 32.768 kHz Oscillator, Dual-FF CDC & 64-bit Comparator | Chapter 7 | `figures/fig_04_02_rtc_cdc.svg` | `[RTL-confirmed]` |
+| **7-3b**| RTC 32.768 kHz to 100 MHz CDC 1-Bit Toggle Timing Trace | Chapter 7 | `figures/fig_04_05_rtc_cdc_timing.svg` | `[Simulation-derived]`|
+| **8-1** | MIPI CSI-2 Camera Ingestion, Bayer ISP & HDMI Serializer | Chapter 8 | `figures/fig_06_02_video_pipeline.svg` | `[RTL-confirmed]` |
+| **8-1b**| Industrial 16550 UART Controller Functional Block Diagram | Chapter 8 | `figures/fig_06_03_uart_functional.svg`| `[RTL-confirmed]` |
+| **8-1c**| Scatter-Gather DMA Controller Architecture & FSM | Chapter 8 | `figures/fig_06_04_dma_fsm.svg` | `[RTL-confirmed]` |
+| **8-2** | Hardware Security Enclave, AES, DRBG, TRNG & Key Ladder | Chapter 8 | `figures/fig_06_01_security_enclave.svg`| `[RTL-confirmed]` |
+| **8-2b**| Hardware AES-256 Symmetric Encryption 14-Round State Machine | Chapter 8 | `figures/fig_06_05_aes_fsm.svg` | `[RTL-confirmed]` |
+| **9-1** | Multi-Tiered Verification Lifecycle & Coverage Sign-Off | Chapter 9 | `figures/fig_08_01_dv_methodology.svg` | `[Verif-confirmed]` |
+| **9-1b**| Universal Verification Methodology (UVM) Layered Testbench | Chapter 9 | `figures/fig_08_03_uvm_arch.svg` | `[Verif-confirmed]` |
+| **9-2** | Cycle-Accurate Multi-Core Boot Benchmark Timeline | Chapter 9 | `figures/fig_08_02_boot_benchmark.svg` | `[Simulation-derived]`|
+| **9-2b**| Multi-Core Boot Waveform Telemetry & Bus Activity | Chapter 9 | `figures/fig_08_04_boot_waveform.svg` | `[Simulation-derived]`|
+

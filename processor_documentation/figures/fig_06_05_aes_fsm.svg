@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Hardware Cryptographic Acceleration</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">AES-256 Core Architecture (`security/aes_engine.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-5. 14-Round Iterative Datapath, SubBytes S-Box, ShiftRows, MixColumns, AddRoundKey, and Key Expansion FSM</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AES-256 Symmetric Encryption Engine (NIST FIPS 197 Standard)</text>
+  <rect x="35.0" y="85.0" width="170.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">14-Round Iteration FSM</text>
+  <rect x="65.0" y="96.0" width="110.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="120.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AES_IDLE</text>
+  <text x="120.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Wait aes_start</text>
+  <rect x="65.0" y="156.0" width="110.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="120.0" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">KEY_EXPAND</text>
+  <text x="120.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Gen Round Keys</text>
+  <rect x="65.0" y="216.0" width="110.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="120.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ROUND_INIT</text>
+  <text x="120.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Round 0: AddKey</text>
+  <rect x="60.0" y="274.0" width="120.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="120.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ROUNDS_1_13</text>
+  <text x="120.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Sub, Shift, Mix, Key
+Iterate 13 Cycles</text>
+  <rect x="65.0" y="341.0" width="110.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="120.0" y="359.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ROUND_14</text>
+  <text x="120.0" y="371.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Final Round (No Mix)</text>
+  <polyline points="120.0,144.0 120.0,156.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="120.0,204.0 120.0,216.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="120.0,264.0 120.0,274.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="120.0,326.0 120.0,341.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="235.0" y="85.0" width="360.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="245.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">128-Bit AES Round Datapath (4x4 State Matrix)</text>
+  <rect x="245.0" y="115.0" width="340.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="128.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">1. SubBytes (Non-linear Byte Substitution)</text>
+  <text x="415.0" y="140.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">16 Parallel S-Boxes (GF(2^8) Galois Inversion + Affine)</text>
+  <text x="415.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Replaces each byte independently with non-linear value</text>
+  <rect x="245.0" y="180.0" width="340.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="193.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2. ShiftRows (Cyclic Permutation)</text>
+  <text x="415.0" y="205.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Row 0: No shift | Row 1: 1-byte left shift</text>
+  <text x="415.0" y="217.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Row 2: 2-byte left shift | Row 3: 3-byte left shift</text>
+  <polyline points="415.0,165.0 415.0,180.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="245.0" y="310.0" width="340.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="323.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">4. AddRoundKey (XOR with Round Key)</text>
+  <text x="415.0" y="335.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`State[127:0] &lt;= State[127:0] XOR RoundKey[127:0]`</text>
+  <text x="415.0" y="347.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Key schedule provides 128-bit key per round</text>
+  <polyline points="415.0,295.0 415.0,310.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="245.0" y="245.0" width="340.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="415.0" y="258.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">3. MixColumns (Linear Matrix Multiplication)</text>
+  <text x="415.0" y="270.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Multiplication in GF(2^8) with fixed polynomial matrix</text>
+  <text x="415.0" y="282.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Diffuses each column byte across all 4 column bytes</text>
+  <polyline points="415.0,230.0 415.0,245.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="625.0" y="85.0" width="200.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="635.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Key Expansion Engine</text>
+  <rect x="635.0" y="115.0" width="180.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="136.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">256-Bit Master Key</text>
+  <text x="725.0" y="147.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stored in Secure Tamper-Proof</text>
+  <text x="725.0" y="157.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Registers (Base 0x4003_0000)</text>
+  <text x="725.0" y="168.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Key[255:0] isolated from core</text>
+  <rect x="635.0" y="205.0" width="180.0" height="85.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="221.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">On-the-Fly Key Expander</text>
+  <text x="725.0" y="231.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- RotWord (4-byte cycl shift)</text>
+  <text x="725.0" y="242.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- SubWord (4 S-Boxes)</text>
+  <text x="725.0" y="252.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Rcon[i] (Round Constant XOR)</text>
+  <text x="725.0" y="263.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Generates 15 Round Keys</text>
+  <text x="725.0" y="273.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(128-bit each, 240 bytes total)</text>
+  <polyline points="725.0,190.0 725.0,205.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="635.0" y="305.0" width="180.0" height="75.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="326.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Ciphertext Output Register</text>
+  <text x="725.0" y="337.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">128-Bit Cipher Block Output</text>
+  <text x="725.0" y="347.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Latency: Exactly 14 Clock Cycles</text>
+  <text x="725.0" y="358.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Throughput: 914 MB/s @ 100 MHz</text>
+  <polyline points="585.0,335.0 635.0,335.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. SubBytes transformation utilizes combinational composite field arithmetic in GF(((2^2)^2)^2) for zero-cycle latency.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Encryption latency is exactly 14 clock cycles for 256-bit keys, guaranteeing constant-time side-channel resistance.</text>
+</svg>

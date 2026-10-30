@@ -42,6 +42,21 @@
 | **Standalone IP Catalog**| 16 | `backend/rv_mmu/`, `backend/rv_fpu/`, etc. | **100%** (16/16) | Sv39 TLB/PTW walks, IEEE 754 FPU, 16 PMP regions, Gshare BPU |
 | **SoC Monolithic Suite** | 29 | `top/titan_x_top/tb_fresh_titan_x_top.v` | **100%** (29/29) | Multi-core boot, crossbar arbitration, DECERR traps, DDR4 writes |
 
+### 2. Universal Verification Methodology (UVM) Environment Architecture
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the layered UVM testbench architecture, tracing constrained-random sequence generators, AXI4 master/slave UVM agents, bus interface monitors, golden reference models, and automated scoreboard checkers.</div>
+  <img src="figures/fig_08_03_uvm_arch.svg" alt="Figure 9-1b UVM Verification Environment" />
+  <div class="cad-caption"><strong>Figure 9-1b.</strong> Universal Verification Methodology (UVM) Layered Testbench Architecture (TI Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Test Layer (Top):</strong> Test classes instantiate the environment and launch directed, random, or error-injection sequences.
+  2. <strong>Sequencer & Driver Agents:</strong> Translate high-level transaction sequence items into pin-level AXI4, AHB, or APB bus cycles.
+  3. <strong>Passive Monitors:</strong> Sample pin-level bus activity independently of drivers, reconstructing completed transaction objects.
+  4. <strong>Analysis & Scoreboard (Bottom):</strong> Compares observed DUT transactions against transactions predicted by golden reference models, asserting zero miscompare tolerance.
+  5. <strong>Coverage Collectors:</strong> Track cross-coverage across address apertures, burst types, and concurrent multi-master scenarios.
+  </div>
+</div>
+
 ---
 
 ## 9.3 Formal Verification (Z3 SMT2 Proofs: Crossbar, Snoop, Fetch, RegFile)
@@ -112,6 +127,21 @@
   2. <strong>BootROM Arbitration Contention:</strong> The single-port BootROM (Slave 2) services requests sequentially, resulting in ~950 cycles of fetch wait states across competing harts.
   3. <strong>DDR4 Memory Commits:</strong> Following initialization, Harts 0..3 write test signatures (`0xCAFE0000`..`0xCAFE0003`) into DDR4 at `0x8000_0000`.
   4. <strong>Instruction Retirement:</strong> 231 instructions retired with 100% architectural sign-off pass.
+  </div>
+</div>
+
+### 1. Cycle-Accurate Multi-Core Boot Waveform Telemetry [Simulation-derived]
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the cycle-accurate digital waveform telemetry capturing power-on reset deassertion, parallel instruction fetch issuance across Harts 0..4, BootROM round-robin grant arbitration, and DDR4 memory transaction bursts.</div>
+  <img src="figures/fig_08_04_boot_waveform.svg" alt="Figure 9-2b Multi-Core Boot Waveform Telemetry" />
+  <div class="cad-caption"><strong>Figure 9-2b.</strong> Multi-Core Boot Waveform Telemetry & Interconnect Bus Activity [Simulation-derived] (TI Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Timing Provenance & Parameters:</strong> <code>[Simulation-derived]</code> from <code>verification/performance/tb_titan_x_performance.v</code> and GTKWave trace <code>titan_x_performance_gtkwave.png</code>. Clock domain: 100 MHz, active posedge.
+  2. <strong>Reset Release (T = 100 ns):</strong> Global <code>rst_n</code> deasserts synchronously, driving all core program counters to the reset vector <code>0x1000_0000</code>.
+  3. <strong>Parallel Fetch Issuance:</strong> All 5 harts concurrently assert <code>imem_arvalid</code>, contending for single-port BootROM Slave 2.
+  4. <strong>Crossbar Round-Robin Arbitration:</strong> Signals <code>grant[0]</code> through <code>grant[4]</code> toggle in sequence, allocating single-beat instruction transfers to each core without starvation.
+  5. <strong>DDR4 Signature Writes:</strong> Upon boot completion, Harts 0..3 assert <code>dmem_awvalid</code> and <code>dmem_wvalid</code> to write signatures (<code>0xCAFE0000</code>..<code>0xCAFE0003</code>) into main memory.
   </div>
 </div>
 

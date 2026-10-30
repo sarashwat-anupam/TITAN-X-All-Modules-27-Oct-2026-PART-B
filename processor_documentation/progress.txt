@@ -44,3 +44,15 @@
   - Visually audited Fig 2-2, Fig 3-2, Fig 3-3, Fig 3-4, Fig 4-1, Fig 5-1, Fig 6-1, Fig 6-2, Fig 7-1, Fig 8-1: verified zero floating lines, standardized terminal blocks, zero text/slash/header collisions, and exact RTL microarchitectural ground truth.
   - Final publication PDF delivered to: /home/anupam-sarashwat/Downloads/TITAN_X_Technical_Handbook.pdf.
 
+[2026-10-30 11:32:00] [STARTED] [US-12] Functional Block Diagrams, FSMs & Cycle-Accurate Timing Diagrams Extension
+  - Starting CAD vector generators for 20 new diagrams (address map, RTL hierarchy, reset domains, CPU core functional block, instruction flow, load/store FSM, pipeline timing, divider FSM, multi-hart timeline, AXI timing, DDR init, dependency graph, MESI FSM, boot FSM, RTC CDC timing, UART functional, DMA FSM, AES FSM, UVM arch, boot telemetry).
+[2026-10-30 12:16:00] [PASSED] [US-12] Functional Block Diagrams, FSMs & Cycle-Accurate Timing Diagrams Extension
+  - Synthesized all 20 extension semiconductor CAD vector diagrams in processor_documentation/figures/ using pure monochrome TI TMS320C6454 CAD standards.
+  - Automated linter (lint_cad_diagrams.py) passed 100% across all 40 figures with 0 errors, 0 warnings, and 0 bounding box collisions.
+  - Embedded all 20 extension figures natively within the narrative of Chapters 2 through 9 (zero disconnected appendices).
+  - Authored comprehensive Finite State Machine transition tables for Load/Store Unit, Restoring Divider, Autonomous Boot, DDR4 Initialization, MESI Cache Coherence, Scatter-Gather DMA, and AES-256 Engine.
+  - Included cycle-accurate digital timing diagrams with explicit clock domains, posedge rules, signal trace tables, and formal provenance tags ([RTL-derived] and [Simulation-derived]).
+  - Updated Table of Contents in section_00_title_toc.md and Master Architectural Figure Catalog in section_09_appendices.md indexing all 40 figures.
+  - Recompiled master handbook PDF via build_handbook.py: 72 pages, 5,299,075 bytes, SHA256 86167fbb15b9a9f698ddf7776aa332ef8aa7d1c0286998007f49757068687fb0.
+  - Delivered final publication PDF to: /home/anupam-sarashwat/Downloads/TITAN_X_Technical_Handbook.pdf.
+

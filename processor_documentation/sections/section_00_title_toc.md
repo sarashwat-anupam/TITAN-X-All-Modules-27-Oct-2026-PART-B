@@ -118,63 +118,66 @@ The monolithic SoC baseline integrates:
   - 1.5 Glossary of Essential Architecture Terms
 - **Chapter 2: Hardware Specification Sheet**
   - 2.1 Executive Hardware Specification Matrix
-  - 2.2 Memory Map Architecture & Address Decoding
+  - 2.2 Memory Map Architecture & Address Decoding [FIG 1-1]
   - 2.3 Target Operating Conditions & Electrical Characteristics
   - 2.4 Clocking Architecture & Multi-Domain Infrastructure
   - 2.5 Low-Power Architecture & Clock Gating Cell (ICGX4)
 - **Chapter 3: System Architecture & Subsystem Topology**
   - 3.1 Monolithic SoC Top-Level Hierarchy (`titan_x_top`) [FIG 2-1]
   - 3.2 Heterogeneous Multi-Core Processing Cluster (Harts 0..4) [FIG 2-2]
-  - 3.3 Active vs. Standalone Subsystem Matrix
+  - 3.3 Active vs. Standalone Subsystem Matrix & RTL Instantiation Tree [FIG 2-3]
   - 3.4 Clock Tree & Multi-Domain Clock Generation
-  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 4-3]
+  - 3.5 Reset Distribution Tree & Power-On Sequencing [FIG 2-4, FIG 4-3]
 - **Chapter 4: RTL Design & Submodule Breakdown**
+  - 4.0 CPU Core Functional Block Diagram [FIG 4-0]
   - 4.1 Instruction Fetch Unit (`rv_fetch`) & AXI4-AR Interface [FIG 3-2]
-  - 4.2 Instruction Decode Unit (`rv_decode`) & Immediate Extractor [FIG 3-3]
+  - 4.2 Instruction Decode Unit (`rv_decode`), Immediate Extractor & Instruction Flow [FIG 3-3, FIG 4-2b]
   - 4.3 Integer Register File (`rv_regfile`) Dual-Bank Organization
   - 4.4 Execution Unit (`rv_execute`) & 64-bit ALU [FIG 3-4]
-  - 4.5 Data Memory Unit (`rv_mem`) Load/Store Alignment
+  - 4.5 Data Memory Unit (`rv_mem`) & Load/Store Execution FSM [FIG 4-4]
   - 4.6 Write-Back Stage (`rv_writeback`) & Retirement Commit
   - 4.7 Privileged CSR Control Unit (`rv_csr`)
 - **Chapter 5: Datapath and Instruction Execution**
-  - 5.1 5-Stage In-Order Core Pipeline Walkthrough [FIG 3-1]
-  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider [FIG 3-5]
+  - 5.1 5-Stage In-Order Core Pipeline Walkthrough & Cycle Timing [FIG 3-1, FIG 5-1b]
+  - 5.2 Radix-4 Multiplier & 64-Cycle Restoring Divider FSM [FIG 3-5, FIG 5-2b]
   - 5.3 3-Level Operand Forwarding & Hazard Interlock Network [FIG 3-6]
   - 5.4 Control-Flow Hazards, Branch Evaluation & Pipeline Flushes
-  - 5.5 Cycle-Accurate Instruction Execution Profiles & Latencies
+  - 5.5 Cycle-Accurate Multi-Hart Instruction Execution Profiles & Workload Timeline [FIG 5-5]
 - **Chapter 6: Memory and Interconnect Subsystems**
-  - 6.1 Non-Blocking 15-Master x 9-Slave AXI4 Crossbar Switch Matrix [FIG 5-1]
-  - 6.2 Independent 5-Channel AXI4 Transaction Lifecycle (AW, W, B, AR, R)
-  - 6.3 Crossbar Arbitration, Deadlock Freedom & DECERR Traps
+  - 6.1 Non-Blocking 15-Master x 9-Slave AXI4 Crossbar Switch Matrix [FIG 6-1]
+  - 6.2 Independent 5-Channel AXI4 Transaction Lifecycle & Interleaved Burst Timing [FIG 6-1b]
+  - 6.3 Crossbar Arbitration, Master-Slave Dependency Graph & Deadlock Proof [FIG 6-1c]
   - 6.4 Synchronous APB Bridge & 17-Peripheral Address Aperture
-  - 6.5 Coherent Shared L2 Cache Subsystem (512KB, 4-Way, MESI) [FIG 5-3]
-  - 6.6 Synthesizable DDR4 SDRAM Controller & Bank Scheduler [FIG 5-2]
-  - 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW) [FIG 7-1]
+  - 6.5 Coherent Shared L2 Cache Subsystem (512KB, 4-Way, MESI FSM) [FIG 6-2, FIG 6-2b]
+  - 6.6 Synthesizable DDR4 SDRAM Controller, Bank Scheduler & Init Sequence [FIG 6-3, FIG 6-3b]
+  - 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW) [FIG 6-4]
 - **Chapter 7: Boot, Reset, and Power Management**
-  - 7.1 Cold Boot Hardware Reset Sequence & Reset Vector [FIG 8-2]
-  - 7.2 BootROM Execution (`0x1000_0000`) & Multi-Core Parking
-  - 7.3 Platform-Level Interrupt Controller (PLIC) Multi-Core Delivery [FIG 4-1]
-  - 7.4 Real-Time Clock (`rtc`) 1-Bit Toggle CDC & Timer IRQs [FIG 4-2]
+  - 7.1 Cold Boot Hardware Reset Sequence & Reset Vector [FIG 7-1]
+  - 7.2 BootROM Execution (`0x1000_0000`) & Autonomous Hardware Boot FSM [FIG 7-1b]
+  - 7.3 Platform-Level Interrupt Controller (PLIC) Multi-Core Delivery [FIG 7-2]
+  - 7.4 Real-Time Clock (`rtc`) 1-Bit Toggle CDC & Synchronizer Timing [FIG 7-3, FIG 7-3b]
   - 7.5 Reset Synchronization (2-FF Deassertion) & Domain Isolation
   - 7.6 Power-Aware Architecture & Dynamic Clock Suppression
 - **Chapter 8: Peripherals and Additional Subsystems**
-  - 8.1 Industrial Peripherals (UART 16550, CAN 2.0B, I2C, SPI, GPIO, Watchdog)
-  - 8.2 High-Speed Networking & Expansion (Gigabit Ethernet, PCIe Gen2, USB 2.0)
-  - 8.3 High-Definition Video Pipeline (MIPI CSI-2, Bayer ISP, HDMI TMDS) [FIG 6-2]
-  - 8.4 Cryptographic Security Enclave (AES-256, SHA-256, DRBG, TRNG) [FIG 6-1]
+  - 8.1 Industrial Peripherals & UART 16550 Functional Architecture [FIG 8-1b]
+  - 8.2 High-Speed Networking, PCIe Gen2 & Scatter-Gather DMA FSM [FIG 8-1c]
+  - 8.3 High-Definition Video Pipeline (MIPI CSI-2, Bayer ISP, HDMI TMDS) [FIG 8-1]
+  - 8.4 Cryptographic Security Enclave & AES-256 14-Round Encryption FSM [FIG 8-2, FIG 8-2b]
   - 8.5 Mass Storage Controllers (SD/eMMC, QSPI XIP Flash)
 - **Chapter 9: Verification Methodology and Evidence**
-  - 9.1 Verification Hierarchy & 7-Phase ASIC Sign-Off Pipeline [FIG 8-1]
-  - 9.2 Functional & Dynamic Simulation (109 Testbenches, 80+ VCDs)
+  - 9.1 Verification Hierarchy & 7-Phase ASIC Sign-Off Pipeline [FIG 9-1]
+  - 9.2 Functional & Dynamic Simulation & UVM Layered Architecture [FIG 9-1b]
   - 9.3 Formal Verification (Z3 SMT2 Proofs: Crossbar, Snoop, Fetch, RegFile)
   - 9.4 Differential Verification & RISC-V Compliance Suite
   - 9.5 SystemVerilog Assertions (SVA) & Protocol Monitors
-  - 9.6 Code & Functional Coverage Analysis (&gt;77.4% Core Coverage)
-  - 9.7 Cycle-Accurate Multi-Core Performance Benchmarks & Telemetry
+  - 9.6 Code & Functional Coverage Analysis (>77.4% Core Coverage)
+  - 9.7 Cycle-Accurate Multi-Core Performance Benchmarks & Boot Waveform Telemetry [FIG 9-2, FIG 9-2b]
   - 9.8 Power-Aware Simulation & Clock Gating Verification
 - **Chapter 10: Traceability and Engineering Status**
   - 10.1 Requirements-to-Implementation Traceability Matrix
   - 10.2 Module-to-Verification Evidence Cross-Reference
   - 10.3 Known Architectural Limitations & Physical Gaps
   - 10.4 Reproduction Instructions & Simulation Execution Guide
-  - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index
+  - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
+  - 10.6 Standalone Subsystem Dossiers
+  - 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)

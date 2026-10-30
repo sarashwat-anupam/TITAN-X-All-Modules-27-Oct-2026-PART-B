@@ -119,6 +119,18 @@
     </tbody>
 </table>
 
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the multi-tiered structural RTL module hierarchy of the TITAN-X SoC, tracing the instantiation tree from the monolithic top-level (<code>titan_x_top</code>) down through the compute cluster, interconnect, memory, peripherals, security enclave, and video subsystems.</div>
+  <img src="figures/fig_02_03_rtl_hierarchy.svg" alt="Figure 2-3 Structural RTL Module Hierarchy Tree" />
+  <div class="cad-caption"><strong>Figure 2-3.</strong> Monolithic SoC RTL Structural Module Instantiation Tree (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Root Node (titan_x_top):</strong> Monolithic top-level module instantiating all major active subsystems.
+  2. <strong>Compute Sub-Tree:</strong> Shows 4x <code>rv_core_top</code> (Harts 0..3) and 1x <code>rv_monitor_core</code> (Hart 4), with internal submodules (fetch, decode, regfile, execute, alu, multiplier, divider, mem, writeback, csr).
+  3. <strong>Memory & Interconnect Sub-Trees:</strong> Decomposes <code>ddr_ctrl_top</code> (scheduler, PHY IF) and <code>axi4_crossbar</code> (arbiters, tracking queues).
+  4. <strong>Peripherals & Security:</strong> Traces UART, CAN, RTC, GPIO, WDT, GbE, PCIe, USB, AES, DRBG, TRNG, and video modules.
+  </div>
+</div>
+
 ---
 
 ## 3.4 Clock Tree & Multi-Domain Clock Generation
@@ -138,3 +150,16 @@
 > **How it works:** Master reset `rst_n` asynchronously forces all sequential state registers to known default values. Upon power stabilization, reset deassertion is synchronized via dual flip-flop synchronizers (`reset_sync.v`). The Root-of-Trust engine (`secure_boot.v`) checks the cryptographic image hash; upon successful validation, it asserts `boot_pass = 1`, releasing the internal `core_rst_n` signal and permitting Harts 0 through 4 to fetch from BootROM (`0x1000_0000`).
 > **Inside the hardware:** <code>common/reset_sync/reset_sync.v</code>, <code>security/secure_boot/secure_boot.v</code>, and <code>top/titan_x_top/titan_x_top.v:150-175</code>.
 > **Evidence:** Timing diagram in Figure 4-3, verified in `tb_reset_sync.v` and authentic boot waveform `verification_waves/titan_x_performance_gtkwave.png`.
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the master reset distribution tree, two-stage flip-flop synchronizers (2-FF), clock domain boundaries (100 MHz SYS, 1200 MHz DDR, 125 MHz GbE, 32.768 kHz RTC, pixel clocks), and the secure boot gating logic.</div>
+  <img src="figures/fig_02_04_reset_domains.svg" alt="Figure 2-4 Reset Domains, Synchronizers, and Clock Gating" />
+  <div class="cad-caption"><strong>Figure 2-4.</strong> Clock Domain Partitioning, 2-Stage Flip-Flop Reset Synchronizers, and Secure Boot Release Gating</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Master Reset Input (rst_n):</strong> External active-low asynchronous reset pin entering the chip.
+  2. <strong>Dual Flip-Flop Synchronizers:</strong> Cascaded flip-flops in each clock domain guarantee glitch-free, synchronized deassertion aligned to local clock edges.
+  3. <strong>Clock Domain Boundaries:</strong> Visualizes the 5 asynchronous clock domains and their respective synchronizers.
+  4. <strong>Secure Boot Gating:</strong> The cryptographic Root-of-Trust engine (<code>secure_boot</code>) holds <code>core_rst_n</code> asserted until firmware signature verification passes, preventing unauthorized code execution.
+  </div>
+</div>
+

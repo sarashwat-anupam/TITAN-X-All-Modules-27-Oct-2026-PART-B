@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Instruction Execution Engine</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">RISC-V Opcode Decode &amp; Execution Branching (`rv_decode.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-8. Instruction Fetch, Opcode Classification Decision Tree, Hazard Evaluation, and Datapath Dispatch</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Instruction Decode Decision Tree &amp; Pipeline Control Matrix</text>
+  <rect x="40.0" y="90.0" width="150.0" height="45.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="115.0" y="100.5" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">1. Instruction Fetch</text>
+  <text x="115.0" y="112.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`inst[31:0]` latched from</text>
+  <text x="115.0" y="124.5" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`rv_fetch` or L1 ICache</text>
+  <rect x="40.0" y="175.0" width="150.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="115.0" y="181.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2. Opcode Extraction</text>
+  <text x="115.0" y="192.2" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`opcode = inst[6:0]`</text>
+  <text x="115.0" y="202.8" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`funct3 = inst[14:12]`</text>
+  <text x="115.0" y="213.2" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`funct7 = inst[31:25]`</text>
+  <polyline points="115.0,135.0 115.0,175.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="230.0" y="80.0" width="360.0" height="365.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="240.0" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Instruction Classification Matrix (`rv_decode.v`)</text>
+  <rect x="240.0" y="105.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="115.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b0110011 (R-Type)</text>
+  <text x="410.0" y="127.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ALU Register-Register: ADD, SUB, SLL, SLT, XOR, SRL, OR, AND</text>
+  <text x="410.0" y="139.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Check funct7[0]: 1'b1 -&gt; M-Extension (MUL, DIV, REM)</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,127.0 240.0,127.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="240.0" y="160.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b0010011 (I-Type ALU)</text>
+  <text x="410.0" y="182.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ALU Register-Immediate: ADDI, SLTI, XORI, ORI, ANDI, SLLI, SRLI</text>
+  <text x="410.0" y="194.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Sign-extend immediate `imm_i = {{52{inst[31]}}, inst[31:20]}`</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,182.0 240.0,182.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="240.0" y="215.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b0000011 (Load)</text>
+  <text x="410.0" y="237.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Memory Load: LB, LH, LW, LD, LBU, LHU, LWU</text>
+  <text x="410.0" y="249.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Calculate EA = RS1 + imm_i -&gt; Dispatch to Load/Store Unit</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,237.0 240.0,237.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="240.0" y="270.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b0100011 (Store)</text>
+  <text x="410.0" y="292.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Memory Store: SB, SH, SW, SD</text>
+  <text x="410.0" y="304.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Assemble `imm_s = {{52{inst[31]}}, inst[31:25], inst[11:7]}`</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,292.0 240.0,292.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="240.0" y="325.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="335.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b1100011 (Branch)</text>
+  <text x="410.0" y="347.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Conditional Branch: BEQ, BNE, BLT, BGE, BLTU, BGEU</text>
+  <text x="410.0" y="359.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Compare RS1 vs RS2 -&gt; Update PC if taken, else PC + 4</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,347.0 240.0,347.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="240.0" y="380.0" width="340.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="410.0" y="390.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">7'b1101111 / 7'b1100111</text>
+  <text x="410.0" y="402.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Unconditional Jump: JAL / JALR</text>
+  <text x="410.0" y="414.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Link PC+4 into RD; Jump to PC+imm_j or RS1+imm_i</text>
+  <polyline points="190.0,197.0 215.0,197.0 215.0,402.0 240.0,402.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="630.0" y="80.0" width="190.0" height="365.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="640.0" y="94.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Datapath Target Dispatch</text>
+  <rect x="640.0" y="105.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="121.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Integer ALU Pipeline</text>
+  <text x="725.0" y="133.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Latency: 1 Cycle | Single-cycle ADD/Logic</text>
+  <polyline points="580.0,127.0 640.0,127.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="640.0" y="160.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="176.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Radix-4 Multiplier</text>
+  <text x="725.0" y="188.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Latency: 3 Cycles | Pipelined Mul Unit</text>
+  <polyline points="580.0,182.0 640.0,182.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="640.0" y="215.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="231.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Restoring Divider</text>
+  <text x="725.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Latency: 64 Cycles | Iterative Sub-Shift</text>
+  <polyline points="580.0,237.0 640.0,237.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="640.0" y="270.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="286.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Load/Store Unit</text>
+  <text x="725.0" y="298.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Latency: 2-3 Cycles (Hit) / AXI Bus (Miss)</text>
+  <polyline points="580.0,292.0 640.0,292.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="640.0" y="325.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="341.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Branch Target Engine</text>
+  <text x="725.0" y="353.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Flushes IF/ID if mispredicted (2 Bubbles)</text>
+  <polyline points="580.0,347.0 640.0,347.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="640.0" y="380.0" width="170.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="725.0" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">CSR &amp; Trap Engine</text>
+  <text x="725.0" y="408.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Updates `mcause`, `mepc`, Privilege Mode</text>
+  <polyline points="580.0,402.0 640.0,402.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Illegal opcodes immediately trigger an Illegal Instruction Exception (MCAUSE = 0x2) and branch to MTVEC.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. System instructions (7'b1110011: ECALL, EBREAK, MRET, WFI) serialize the pipeline and flush prior stages.</text>
+</svg>

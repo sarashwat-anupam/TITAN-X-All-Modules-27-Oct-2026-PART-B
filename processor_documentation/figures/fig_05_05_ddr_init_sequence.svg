@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X DRAM Subsystem Architecture</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">DDR4 Initialization Flow (`ddr_ctrl_top.v`, `ddr_phy_if.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 5-5. JEDEC JESD79-4B Power-Up, Clock Stabilization, Mode Register Programming (MR0-MR6), and ZQ Calibration FSM</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">JEDEC DDR4 Initialization &amp; Self-Calibration Sequence State Machine</text>
+  <rect x="30.0" y="90.0" width="120.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="90.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_PWR_ON</text>
+  <text x="90.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Power Rails Stable
+RESET_N = 0</text>
+  <rect x="175.0" y="88.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="240.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_WAIT_200US</text>
+  <text x="240.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Wait tINIT (200 us)
+CKE = 0, DFI Stable</text>
+  <rect x="345.0" y="88.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="410.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_RESET_HIGH</text>
+  <text x="410.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">De-assert RESET_N
+Wait 500 us (tPW)</text>
+  <rect x="515.0" y="88.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="580.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_CKE_HIGH</text>
+  <text x="580.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Assert CKE = 1
+Issue NOP / Deselect</text>
+  <rect x="675.0" y="88.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="740.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_LOAD_MRS</text>
+  <text x="740.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Program MR0..MR6
+tMOD / tMRD Timing</text>
+  <rect x="675.0" y="218.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="740.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_ZQCL</text>
+  <text x="740.0" y="256.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ZQ Long Calibration
+tZQinit = 1024 Clocks</text>
+  <rect x="515.0" y="218.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="580.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_PHY_TRAIN</text>
+  <text x="580.0" y="256.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">DQS Gate / Write Lev
+Bit Deskew Calib</text>
+  <rect x="345.0" y="218.0" width="130.0" height="64.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="410.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR_READY</text>
+  <text x="410.0" y="256.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Normal Read / Write
+Periodic Refresh Active</text>
+  <polyline points="150.0,120.0 175.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="130.4" y="99.0" width="63.2" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="162.0" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">VDD/VDDQ OK</text>
+  <polyline points="305.0,120.0 345.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="296.0" y="99.0" width="58.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="325.0" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">tINIT Done</text>
+  <polyline points="475.0,120.0 515.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="471.2" y="99.0" width="47.6" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="495.0" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">tPW Done</text>
+  <polyline points="645.0,120.0 675.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="638.8" y="99.0" width="42.4" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="660.0" y="104.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">CKE = 1</text>
+  <polyline points="740.0,152.0 740.0,218.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="716.2" y="174.0" width="47.6" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="740.0" y="179.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR6 Done</text>
+  <polyline points="675.0,250.0 645.0,250.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="625.8" y="229.0" width="68.4" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="660.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">tZQinit Done</text>
+  <polyline points="515.0,250.0 475.0,250.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="460.8" y="229.0" width="68.4" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="495.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Eye Centered</text>
+  <rect x="35.0" y="325.0" width="790.0" height="120.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="339.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DDR4 Mode Register Programming Table (JEDEC Compliant)</text>
+  <rect x="45.0" y="345.0" width="145.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="117.5" y="369.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR0 (CAS Latency)</text>
+  <text x="117.5" y="379.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">CL = 16 (DDR4-2400)</text>
+  <text x="117.5" y="390.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Burst Length = 8 (BL8)</text>
+  <text x="117.5" y="400.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">DLL Reset = 1'b1</text>
+  <rect x="200.0" y="345.0" width="145.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="272.5" y="369.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR1 (DLL &amp; ODT)</text>
+  <text x="272.5" y="379.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">DLL Enable = 1'b1</text>
+  <text x="272.5" y="390.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Output Driver = 34 Ohm</text>
+  <text x="272.5" y="400.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RTT_NOM = RZQ/6</text>
+  <rect x="355.0" y="345.0" width="145.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="427.5" y="369.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR2 (CWL &amp; Vref)</text>
+  <text x="427.5" y="379.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">CAS Write Latency = 14</text>
+  <text x="427.5" y="390.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RTT_WR = RZQ/2</text>
+  <text x="427.5" y="400.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Low-Power Array Off</text>
+  <rect x="510.0" y="345.0" width="145.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="582.5" y="369.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR3 (Fine Refresh)</text>
+  <text x="582.5" y="379.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fine Granularity = 1x</text>
+  <text x="582.5" y="390.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Command Address Latency</text>
+  <text x="582.5" y="400.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">CRC Read/Write Enable</text>
+  <rect x="665.0" y="345.0" width="145.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="737.5" y="369.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MR4..MR6 (Calib)</text>
+  <text x="737.5" y="379.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Internal Vref Range</text>
+  <text x="737.5" y="390.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tCCD_L = 5 Clocks</text>
+  <text x="737.5" y="400.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Per DRAM Addressability</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Initialization strictly follows JEDEC Standard JESD79-4B timing parameters verified in `tb_ddr_ctrl_top.vcd`.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. DQS gate training automatically adjusts DLL tap delays across temperature and voltage drift in hardware.</text>
+</svg>

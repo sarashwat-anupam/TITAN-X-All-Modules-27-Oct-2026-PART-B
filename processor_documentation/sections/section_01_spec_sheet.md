@@ -260,6 +260,19 @@ This technical handbook is designed to support readers across multiple engineeri
 > **Inside the hardware:** Address comparator logic in <code>common/axi4_crossbar/axi4_crossbar.v:145-210</code>, routing to Slaves S0 through S8.
 > **Evidence:** Verified in UVM address-sweep testbenches (<code>tb_integ_memory_hierarchy.vcd</code>) and formal Z3 SMT2 proofs.
 
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Visualize the complete physical address space layout of the TITAN-X SoC, identifying memory-mapped apertures, target slave ports (S0..S8), access attributes (cacheable, executable, MMIO), and hardware DECERR trap boundaries.</div>
+  <img src="figures/fig_01_01_address_map.svg" alt="Figure 1-1 Physical Address Map and Aperture Layout" />
+  <div class="cad-caption"><strong>Figure 1-1.</strong> SMVDU TITAN-X Physical Memory Map and Aperture Allocation (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Vertical Address Axis:</strong> Addresses scale from <code>0x0000_0000</code> at the bottom to <code>0xFFFF_FFFF</code> at the top.
+  2. <strong>Low Memory (0x0000_0000 - 0x0007_FFFF):</strong> Maps the 512 KB Shared L2 SRAM Cache for fast scratchpad and snooping.
+  3. <strong>Boot & MMIO (0x1000_0000 - 0x4003_FFFF):</strong> Encapsulates the 64 KB BootROM and APB peripheral control registers (PLIC, UART0, Security Enclave, RTC).
+  4. <strong>High Memory (0x8000_0000 - 0x8FFF_FFFF):</strong> Allocated to the 256 MB DDR4 SDRAM space via Slave 0 (S0).
+  5. <strong>Unmapped Regions:</strong> Any transaction hitting outside these defined apertures is intercepted by the central crossbar DECERR responder, returning error code <code>2b11</code>.
+  </div>
+</div>
+
 <table>
     <thead>
         <tr>

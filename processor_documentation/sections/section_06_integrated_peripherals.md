@@ -28,6 +28,18 @@
   - Offset `0x10`: `MCR` (Modem Control Register, R/W)
   - Offset `0x14`: `LSR` (Line Status Register, R/O)
 
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Understand the internal structure of the industrial 16550 UART controller, tracing the APB register interface, 16-byte TX/RX FIFO buffers, baud rate divisor generator, and transmitter/receiver shift registers.</div>
+  <img src="figures/fig_06_03_uart_functional.svg" alt="Figure 8-1b UART 16550 Functional Block Diagram" />
+  <div class="cad-caption"><strong>Figure 8-1b.</strong> Industrial 16550 UART Controller Functional Block Diagram (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>Bus Interface & Registers (Left):</strong> Connects to APB peripheral bus; decodes RBR, THR, IER, IIR, FCR, LCR, MCR, LSR, and divisor latches DLL/DLM.
+  2. <strong>Baud Rate Generator (Top Center):</strong> Divides 100 MHz clock by $16 \times (\text{DLM} \cdot 256 + \text{DLL})$ to generate the $16\times$ sampling clock.
+  3. <strong>16-Byte TX & RX FIFOs (Center):</strong> Decouples CPU read/write throughput from serial transfer timing, generating threshold interrupts at 1, 4, 8, or 14 bytes.
+  4. <strong>Serial Shift Engines (Right):</strong> Transmitter parallel-to-serial shift register appends Start, Parity, and Stop bits; Receiver detects start transitions with $16\times$ oversampling.
+  </div>
+</div>
+
 ### 2. CAN 2.0B Fieldbus Controllers (`u_can0`, `u_can1`)
 - **Aperture & Mapping**:
   - `u_can0`: Base `0x4000_5000` (Channel 0, PLIC IRQ 25) `[RTL-confirmed]`
@@ -52,6 +64,36 @@
 | **Gigabit Ethernet** (`u_gem`) | `M10` | `0x4002_0000` | GMII / MII (125/25 MHz) | Scatter-Gather Ring Buffer DMA `[RTL-confirmed]` |
 | **PCI Express 2.0** (`u_pcie`) | `M11` | `0x4003_0000` | Intel PIPE 2.0 (125/250 MHz) | Host Memory Window Direct DMA `[RTL-confirmed]` |
 | **USB 2.0 OTG** (`u_usb`) | `M12` | `0x4004_0000` | UTMI+ Low-Pin (ULPI 60 MHz) | Endpoint FIFO Buffer DMA `[RTL-confirmed]` |
+
+### 2. Scatter-Gather DMA Controller Architecture & FSM
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the scatter-gather DMA engine state machine, descriptor fetching loop, crossbar AXI4 burst arbitration, and interrupt notification.</div>
+  <img src="figures/fig_06_04_dma_fsm.svg" alt="Figure 8-1c Scatter-Gather DMA Architecture & FSM" />
+  <div class="cad-caption"><strong>Figure 8-1c.</strong> Scatter-Gather DMA Engine Architecture & Operational FSM (TI Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>IDLE State:</strong> Awaits DMA channel trigger or software enable bit in control register.
+  2. <strong>DESC_FETCH:</strong> Issues AXI4 read to retrieve the next 32-byte Linked-List Descriptor (source, destination, byte length, link pointer, flags).
+  3. <strong>BURST_READ / BURST_WRITE:</strong> Streams multi-beat bursts between source memory/peripheral FIFO and destination buffer.
+  4. <strong>DESC_UPDATE:</strong> Updates descriptor status flags in memory; transitions to next descriptor in link chain or asserts transfer completion interrupt.
+  </div>
+</div>
+
+#### Scatter-Gather DMA Controller FSM State Transition Table
+| Current State | Transition Condition / Trigger | Next State | Asserted AXI4 / Hardware Outputs | Functional Operation / Datapath Action |
+| :---: | :--- | :---: | :--- | :--- |
+| **`DMA_IDLE`** (`3b000`) | `!dma_enable` | `DMA_IDLE` | `dma_busy=0`, `dma_done_irq=0` | Channel quiescent; descriptor pointers idle. |
+| **`DMA_IDLE`** (`3b000`) | `dma_enable && !pause` | `DMA_FETCH`| `dma_busy=1`, `arvalid=1`, `araddr=desc_ptr` | Initiate AXI4 burst read to fetch 32-byte descriptor from memory. |
+| **`DMA_FETCH`** (`3b001`)| `!rvalid` | `DMA_FETCH`| `arvalid=0`, `rready=1` | Awaiting descriptor read return from DDR4 controller. |
+| **`DMA_FETCH`** (`3b001`)| `rvalid && rlast` | `DMA_READ` | `src_addr=desc.src`, `dst_addr=desc.dst`, `len=desc.len` | Latch source/destination addresses, transfer length, and control attributes. |
+| **`DMA_READ`** (`3b010`) | `fifo_space < burst_len` | `DMA_READ` | `arvalid=0` | Internal FIFO throttling; wait for buffer storage to clear. |
+| **`DMA_READ`** (`3b010`) | `fifo_space >= burst_len && (len > 0)` | `DMA_WAIT_R`| `arvalid=1`, `araddr=src_addr`, `arlen=min(len, 16)` | Initiate AXI4 memory burst read from source buffer. |
+| **`DMA_WAIT_R`** (`3b011`)| `rvalid && wready` | `DMA_WRITE`| `fifo_push=1`, `awvalid=1`, `awaddr=dst_addr` | Stream read beats into FIFO; issue write address handshake to destination. |
+| **`DMA_WRITE`** (`3b100`)| `wready && (bytes_xfer < burst_len)` | `DMA_WRITE`| `wvalid=1`, `wdata=fifo_pop`, `wlast=(count==burst_len-1)` | Stream write data beats across crossbar to destination slave. |
+| **`DMA_WRITE`** (`3b100`)| `bvalid && (remaining_len > 0)` | `DMA_READ` | `src_addr += burst_len`, `dst_addr += burst_len`, `len -= burst_len` | Burst completed; advance pointers and initiate next burst. |
+| **`DMA_WRITE`** (`3b100`)| `bvalid && (remaining_len == 0)`| `DMA_UPDATE`| `awvalid=1`, `awaddr=desc_ptr+status_offset` | Block complete; initiate descriptor status writeback. |
+| **`DMA_UPDATE`** (`3b101`)| `bvalid && desc.has_next` | `DMA_FETCH`| `desc_ptr = desc.next_ptr` | Advance descriptor head to next link in chain. |
+| **`DMA_UPDATE`** (`3b101`)| `bvalid && !desc.has_next` | `DMA_IDLE` | `dma_busy=0`, `dma_done_irq=1` | Entire transfer complete; assert interrupt into PLIC gateway line 33. |
 
 ---
 
@@ -100,6 +142,33 @@
   4. <strong>Secure Boot Controller:</strong> Evaluates firmware signature against public key hashes stored in electronic fuses.
   </div>
 </div>
+
+### 1. Hardware AES-256 Symmetric Encryption 14-Round FSM
+
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the 14-round hardware state machine executing NIST FIPS PUB 197 AES-256 symmetric encryption, observing round key expansion, SubBytes S-Box substitutions, ShiftRows permutations, and MixColumns Galois-field arithmetic.</div>
+  <img src="figures/fig_06_05_aes_fsm.svg" alt="Figure 8-2b AES-256 14-Round Encryption FSM" />
+  <div class="cad-caption"><strong>Figure 8-2b.</strong> Hardware AES-256 Symmetric Encryption 14-Round State Machine (Texas Instruments Standard)</div>
+  <div class="post-guide"><strong>How to Read This Diagram:</strong>
+  1. <strong>IDLE State:</strong> Awaits 256-bit key programming and 128-bit plaintext block write over APB.
+  2. <strong>KEY_EXPAND:</strong> Computes the 14-round key schedule ($15 \times 128$-bit round keys) using Rijndael key schedule recurrence with Rcon constants.
+  3. <strong>ROUND_0 (Pre-Round):</strong> Performs initial <code>AddRoundKey</code> XOR between plaintext and Key 0 in 1 cycle.
+  4. <strong>ROUNDS 1..13 (Standard Rounds):</strong> Iterates through SubBytes (16 parallel S-Boxes), ShiftRows cyclic shifts, MixColumns GF($2^8$) matrix multiplication, and AddRoundKey.
+  5. <strong>ROUND_14 (Final Round):</strong> Executes SubBytes, ShiftRows, and AddRoundKey (omitting MixColumns per standard); asserts <code>aes_done = 1</code> and latches ciphertext into output registers.
+  </div>
+</div>
+
+#### AES-256 14-Round Encryption FSM State Transition Table
+| State Name | State Code | Condition / Trigger | Next State | Asserted Hardware Outputs | Microarchitectural Transformation |
+| :---: | :---: | :--- | :---: | :--- | :--- |
+| **`AES_IDLE`** | `4b0000` | `!aes_start` | `AES_IDLE` | `aes_busy=0`, `aes_done=0` | Quiescent state; cipher registers hold previous results. |
+| **`AES_IDLE`** | `4b0000` | `aes_start && (key_len == 256)` | `AES_EXPAND`| `aes_busy=1`, `key_sched_en=1` | Latch 256-bit key and 128-bit plaintext; trigger key expansion engine. |
+| **`AES_EXPAND`** | `4b0001` | `key_sched_done` | `AES_ROUND_0`| `round_cnt=0` | 15 round keys generated ($K_0 \dots K_{14}$) and buffered in key RAM. |
+| **`AES_ROUND_0`**| `4b0010` | 1 Cycle Execution | `AES_ROUNDS` | `state_reg = plaintext ^ K[0]` | Pre-round transformation: Bitwise XOR AddRoundKey with Initial Key $K_0$. |
+| **`AES_ROUNDS`** | `4b0011` | `round_cnt < 13` | `AES_ROUNDS` | `round_cnt = round_cnt + 1` | Standard Round: $\text{AddRoundKey}\Big(\text{MixColumns}\big(\text{ShiftRows}(\text{SubBytes}(\text{State}))\big), K_r\Big)$. |
+| **`AES_ROUNDS`** | `4b0011` | `round_cnt == 13` | `AES_FINAL` | `round_cnt = 14` | 13 standard rounds complete; transition to terminal round. |
+| **`AES_FINAL`** | `4b0100` | 1 Cycle Execution | `AES_DONE` | `state_reg = ShiftRows(SubBytes) ^ K[14]` | Final Round: MixColumns bypassed; $\text{AddRoundKey}\Big(\text{ShiftRows}(\text{SubBytes}(\text{State})), K_{14}\Big)$. |
+| **`AES_DONE`** | `4b0101` | Unconditional | `AES_IDLE` | `aes_busy=0`, `aes_done=1`, `irq=1` | Ciphertext valid in output registers; assert completion interrupt into PLIC line 34. |
 
 ---
 

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Peripheral Subsystem</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">16550-Compatible UART Architecture (`uart_16550.v`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-3. 16-Byte TX/RX FIFOs, Programmable Baud Rate Generator, Line Control, and Interrupt Identification Logic</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">16550 UART Controller Microarchitecture</text>
+  <rect x="35.0" y="120.0" width="130.0" height="80.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="165.0,140.0 161.0,160.0 165.0,180.0" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="100.0" y="141.6" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB Slave Interface</text>
+  <text x="100.0" y="150.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PCLK (50 MHz)</text>
+  <text x="100.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PADDR[4:0]</text>
+  <text x="100.0" y="169.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PWDATA / PRDATA</text>
+  <text x="100.0" y="178.4" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PENABLE / PSEL</text>
+  <rect x="195.0" y="85.0" width="210.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="205.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Register File (Base 0x4000_0000)</text>
+  <rect x="205.0" y="110.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="125.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RBR / THR / DLL (Offset 0x00)</text>
+  <rect x="205.0" y="145.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">IER / DLM (Offset 0x04)</text>
+  <rect x="205.0" y="180.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="195.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">IIR / FCR (Offset 0x08)</text>
+  <rect x="205.0" y="215.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="230.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">LCR: Line Control (0x0C)</text>
+  <rect x="205.0" y="250.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="265.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MCR: Modem Control (0x10)</text>
+  <rect x="205.0" y="285.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">LSR: Line Status (0x14)</text>
+  <rect x="205.0" y="320.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="335.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MSR: Modem Status (0x18)</text>
+  <rect x="205.0" y="355.0" width="190.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="300.0" y="370.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">SCR: Scratch Register (0x1C)</text>
+  <polyline points="165.0,160.0 195.0,160.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="435.0" y="85.0" width="230.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="445.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">FIFOs &amp; Baud Rate Prescaler</text>
+  <rect x="445.0" y="115.0" width="210.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="550.0" y="128.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Baud Rate Generator</text>
+  <text x="550.0" y="140.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Divisor = PCLK / (16 x Baud)</text>
+  <text x="550.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">16-Bit Divisor Latch (DLM:DLL)</text>
+  <rect x="445.0" y="180.0" width="210.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="550.0" y="191.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Transmitter 16-Byte FIFO</text>
+  <text x="550.0" y="202.2" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Empty / Half / Full Flags</text>
+  <text x="550.0" y="212.8" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Shift Reg (PISO: Par-to-Ser)</text>
+  <text x="550.0" y="223.2" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Parity &amp; Stop Bit Gen</text>
+  <polyline points="395.0,130.0 445.0,130.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="445.0" y="250.0" width="210.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="550.0" y="256.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Receiver 16-Byte FIFO</text>
+  <text x="550.0" y="267.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 16x Oversampling Clock</text>
+  <text x="550.0" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Start Bit Noise Filter</text>
+  <text x="550.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Shift Reg (SIPO: Ser-to-Par)</text>
+  <text x="550.0" y="298.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Framing &amp; Parity Check</text>
+  <rect x="445.0" y="320.0" width="210.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="550.0" y="331.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Interrupt Arbitrator &amp; IIR</text>
+  <text x="550.0" y="342.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Priority 1: Overrun/Parity/Frame</text>
+  <text x="550.0" y="352.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Priority 2: RX Data Available</text>
+  <text x="550.0" y="363.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Priority 3: RX FIFO Timeout (4 char)</text>
+  <text x="550.0" y="373.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Priority 4: TX FIFO Empty</text>
+  <rect x="695.0" y="85.0" width="130.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="705.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Physical Pads</text>
+  <rect x="705.0" y="180.0" width="110.0" height="55.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="705.0,193.8 709.0,207.5 705.0,221.2" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="760.0" y="198.3" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">UART TX Pad</text>
+  <text x="760.0" y="207.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`uart_txd`)</text>
+  <text x="760.0" y="216.7" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Serial Bit Stream</text>
+  <polyline points="655.0,207.0 705.0,207.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="705.0" y="250.0" width="110.0" height="55.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="815.0,263.8 811.0,277.5 815.0,291.2" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="760.0" y="268.3" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">UART RX Pad</text>
+  <text x="760.0" y="277.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`uart_rxd`)</text>
+  <text x="760.0" y="286.7" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Serial In with Filter</text>
+  <polyline points="705.0,277.0 655.0,277.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="705.0" y="330.0" width="110.0" height="50.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="705.0,342.5 709.0,355.0 705.0,367.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="760.0" y="345.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Interrupt Line</text>
+  <text x="760.0" y="355.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">(`uart_irq`)</text>
+  <text x="760.0" y="364.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">To PLIC (ID 13)</text>
+  <polyline points="655.0,355.0 705.0,355.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. FIFOs support programmable interrupt trigger watermarks: 1, 4, 8, or 14 bytes via FIFO Control Register (FCR).</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Receiver utilizes 16x oversampling clock with 3-sample majority voting to eliminate line noise glitches.</text>
+</svg>

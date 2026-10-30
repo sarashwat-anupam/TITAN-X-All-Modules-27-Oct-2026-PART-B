@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860" height="520">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X High-Throughput Direct Memory Access Subsystem</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Scatter-Gather DMA Architecture (`vdma.v`, `peripherals/`)</text>
+  <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 6-4. Descriptor Chain Processing, AXI Burst Channels, Internal FIFO Buffering, and Transfer State Machine</text>
+  <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scatter-Gather DMA Controller Microarchitecture &amp; State Machine</text>
+  <rect x="35.0" y="85.0" width="230.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Descriptor Processing FSM</text>
+  <rect x="90.0" y="94.0" width="120.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="150.0" y="114.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DMA_IDLE</text>
+  <text x="150.0" y="126.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Wait dma_start</text>
+  <rect x="85.0" y="154.0" width="130.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="150.0" y="174.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">FETCH_DESC</text>
+  <text x="150.0" y="186.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Read Next Pointer</text>
+  <rect x="85.0" y="214.0" width="130.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="150.0" y="234.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">BURST_READ</text>
+  <text x="150.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI AR/R Channel</text>
+  <rect x="85.0" y="274.0" width="130.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="150.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">BURST_WRITE</text>
+  <text x="150.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">AXI AW/W Channel</text>
+  <rect x="85.0" y="334.0" width="130.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="150.0" y="354.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">UPDATE_STATUS</text>
+  <text x="150.0" y="366.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Write Back Status</text>
+  <polyline points="150.0,146.0 150.0,154.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="150.0,206.0 150.0,214.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="150.0,266.0 150.0,274.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="150.0,326.0 150.0,334.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <polyline points="150.0,386.0 150.0,400.0 60.0,400.0 60.0,120.0 90.0,120.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="295.0" y="85.0" width="250.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="305.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DMA Data Buffering &amp; Alignment</text>
+  <rect x="305.0" y="115.0" width="230.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="420.0" y="119.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Descriptor Register Cache</text>
+  <text x="420.0" y="129.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Source Addr: `src_addr[63:0]`</text>
+  <text x="420.0" y="140.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Dest Addr: `dst_addr[63:0]`</text>
+  <text x="420.0" y="150.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Length: `len_bytes[31:0]`</text>
+  <text x="420.0" y="161.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Next Descriptor: `next_desc[63:0]`</text>
+  <rect x="305.0" y="180.0" width="230.0" height="65.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="420.0" y="191.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2 KB Dual-Clock FIFO Buffer</text>
+  <text x="420.0" y="202.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Decouples Read &amp; Write Clocks</text>
+  <text x="420.0" y="212.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Burst Assembly: Up to 256 beats</text>
+  <text x="420.0" y="223.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Flow Control Watermarks</text>
+  <text x="420.0" y="233.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Automatic Width Conversion</text>
+  <rect x="305.0" y="260.0" width="230.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="420.0" y="269.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Byte Align &amp; Stride Engine</text>
+  <text x="420.0" y="279.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 2D Block Strides (Video Frames)</text>
+  <text x="420.0" y="290.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Unaligned Source/Dest Shifts</text>
+  <text x="420.0" y="300.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Zero Padding Support</text>
+  <rect x="305.0" y="325.0" width="230.0" height="60.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="420.0" y="339.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Completion &amp; IRQ Engine</text>
+  <text x="420.0" y="349.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Generates DMA Complete IRQ</text>
+  <text x="420.0" y="360.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Error Detection: Bus DECERR</text>
+  <text x="420.0" y="370.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Descriptor Halt on Last Link</text>
+  <rect x="575.0" y="85.0" width="250.0" height="320.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="585.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">AXI4 Master &amp; APB Slave</text>
+  <rect x="585.0" y="115.0" width="230.0" height="60.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="585.0,130.0 589.0,145.0 585.0,160.0" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="700.0" y="135.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Master Read Port (AR/R)</text>
+  <text x="700.0" y="145.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Direct Memory Read Channel</text>
+  <text x="700.0" y="154.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Burst Length: INCR 16..256</text>
+  <polyline points="535.0,145.0 585.0,145.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="585.0" y="195.0" width="230.0" height="60.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="585.0,210.0 589.0,225.0 585.0,240.0" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="700.0" y="215.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Master Write Port (AW/W/B)</text>
+  <text x="700.0" y="225.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Direct Memory Write Channel</text>
+  <text x="700.0" y="234.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Supports Cache-Line Flush</text>
+  <polyline points="535.0,225.0 585.0,225.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="585.0" y="275.0" width="230.0" height="50.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="815.0,287.5 811.0,300.0 815.0,312.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="700.0" y="290.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">APB Slave Configuration</text>
+  <text x="700.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Registers at 0x4005_0000</text>
+  <text x="700.0" y="309.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Channel Start / Stop / Status</text>
+  <polyline points="585.0,300.0 535.0,300.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="585.0" y="340.0" width="230.0" height="45.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="585.0,351.2 589.0,362.5 585.0,373.8" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="700.0" y="357.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DMA Completion Interrupt</text>
+  <text x="700.0" y="368.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Line to PLIC (ID 18)</text>
+  <polyline points="535.0,360.0 585.0,360.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Scatter-gather chaining allows arbitrary fragmentation without CPU intervention during memory-to-memory transfers.</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Hardware automatically detects null pointer (64'h0) in next descriptor field to terminate transmission sequence.</text>
+</svg>
