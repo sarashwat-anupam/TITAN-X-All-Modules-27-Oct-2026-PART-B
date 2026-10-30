@@ -69,6 +69,14 @@ class CadCanvas:
             f'<polygon points="{pts_str}" fill="{fill}" stroke="{stroke}" stroke-width="{stroke_width}" />'
         )
 
+    def image(self, x, y, w, h, href):
+        self.elements.append(
+            f'<image x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" href="{href}" />'
+        )
+
+    def raw_svg(self, svg_str):
+        self.elements.append(svg_str)
+
     # ---------------- Higher-Level CAD Components ----------------
 
     def draw_chip_frame(self, x, y, w, h, chip_label="TITAN-X SoC", sublabel="64-Bit RISC-V Multi-Core Processor"):

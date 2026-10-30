@@ -7,23 +7,11 @@
 
 @page {
     size: A4 portrait;
-    margin: 18mm 14mm 18mm 14mm;
-    @bottom-center {
-        content: "Page " counter(page);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 8pt;
-        color: #64748b;
-    }
+    margin: 28mm 12mm 20mm 12mm;
 }
 @page landscape-section {
     size: A4 landscape;
-    margin: 10mm 10mm 10mm 10mm;
-    @bottom-center {
-        content: "Page " counter(page);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 8pt;
-        color: #64748b;
-    }
+    margin: 24mm 10mm 16mm 10mm;
 }
 .landscape-page {
     page: landscape-section;
@@ -31,10 +19,35 @@
     page-break-after: always;
     width: 100%;
 }
+.landscape-page .cad-figure {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin: 0 auto;
+}
 .landscape-page .cad-figure img {
     max-width: 100% !important;
-    width: 100% !important;
+    max-height: 114mm !important;
+    width: auto !important;
     height: auto !important;
+    object-fit: contain;
+    margin: 0 auto;
+    display: block;
+}
+.landscape-page .pre-guide {
+    font-size: 7.2pt;
+    line-height: 1.25;
+    margin: 2px 0 4px 0;
+    padding: 3px 6px;
+}
+.landscape-page .cad-caption {
+    font-size: 7.8pt;
+    margin: 3px 0;
+}
+.landscape-page .post-guide {
+    font-size: 6.8pt;
+    line-height: 1.2;
+    margin: 3px 0 0 0;
+    padding: 3px 6px;
 }
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -48,8 +61,8 @@ body {
 h1 {
     font-size: 15pt;
     font-weight: 700;
-    color: #0f172a;
-    border-bottom: 2px solid #0284c7;
+    color: #04562e;
+    border-bottom: 2.5px solid #fd720d;
     padding-bottom: 4px;
     margin-top: 22pt;
     margin-bottom: 8pt;
@@ -62,8 +75,8 @@ h1:first-of-type {
 h2 {
     font-size: 11.5pt;
     font-weight: 600;
-    color: #0369a1;
-    border-bottom: 1px solid #e2e8f0;
+    color: #04562e;
+    border-bottom: 1px solid #d1fae5;
     padding-bottom: 3px;
     margin-top: 13pt;
     margin-bottom: 5pt;
@@ -72,7 +85,7 @@ h2 {
 h3 {
     font-size: 9.5pt;
     font-weight: 600;
-    color: #334155;
+    color: #1e3a29;
     margin-top: 9pt;
     margin-bottom: 3pt;
     page-break-after: avoid;
@@ -108,7 +121,7 @@ th, td {
     vertical-align: top;
 }
 th {
-    background-color: #0f172a;
+    background-color: #04562e;
     color: #ffffff;
     font-weight: 600;
 }
@@ -133,11 +146,11 @@ code {
     background-color: #f1f5f9;
     padding: 1pt 3pt;
     border-radius: 3px;
-    color: #0369a1;
+    color: #04562e;
 }
 blockquote {
-    border-left: 3.5px solid #0284c7;
-    background: #f8fafc;
+    border-left: 3.5px solid #fd720d;
+    background: #fffcf8;
     margin: 6pt 0;
     padding: 5pt 9pt;
     font-size: 8pt;
@@ -150,7 +163,7 @@ blockquote p {
     margin: 2.5pt 0;
 }
 blockquote strong {
-    color: #0f172a;
+    color: #04562e;
 }
 .pre-guide, .post-guide {
     font-size: 7.6pt;
@@ -163,7 +176,7 @@ blockquote strong {
     text-align: left;
 }
 .pre-guide strong, .post-guide strong {
-    color: #0f172a;
+    color: #04562e;
 }
 .cad-figure {
     text-align: center;
@@ -191,7 +204,7 @@ blockquote strong {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 .cad-caption strong {
-    color: #0f172a;
+    color: #04562e;
 }
 hr {
     border: 0;
@@ -200,7 +213,7 @@ hr {
     margin: 12pt 0;
 }
 a {
-    color: #0284c7;
+    color: #04562e;
     text-decoration: none;
 }
 
@@ -221,9 +234,14 @@ MathJax = {
 <h2 id="evidence-based-architecture-reconstruction-rtl-implementation-verification-evidence-subsystem-integration-manual">Evidence-Based Architecture Reconstruction, RTL Implementation, Verification Evidence &amp; Subsystem Integration Manual</h2>
 <hr />
 <p><strong>Document ID:</strong> SMVDU-TITAN-X-TRM-2026-REV5<br />
-<strong>Classification:</strong> Engineering Technical Reference Manual &amp; Pedagogical Architecture Handbook<br />
-<strong>Author:</strong> Shri Mata Vaishno Devi University (SMVDU) SoC Design &amp; Verification Engineering Team<br />
-<strong>RTL Baseline:</strong> <code>TITAN-X-All-Modules-27-Oct-2026-PART-B</code> (Branch <code>main</code>, Commit <code>ae61f2c</code>) &amp; <code>SMVDU_TITAN_X_RTL_to_GDS</code><br />
+<strong>Institution:</strong> School of Electronics &amp; Communication, Shri Mata Vaishno Devi University, Katra<br />
+<strong>Microprocessor:</strong> SMVDU TITAN X / 5-Core • 64-bit Microprocessor<br />
+<strong>Document Title:</strong> Technical Handbook — Evidence-Based Architecture Reconstruction, RTL Implementation, Verification Evidence &amp; Subsystem Integration Manual<br />
+<strong>Student Engineering Team:</strong><br />
+- Anupam Sarashwat (23BEC014)<br />
+- Harsh Mishra (23BEC027)<br />
+- Om Kumar (23BEC038)<br />
+<strong>RTL Baseline:</strong> <code>TITAN-X-All-Modules-27-Oct-2026-PART-B</code> (Branch <code>main</code>, Commit <code>5cb7910</code>) &amp; <code>SMVDU_TITAN_X_RTL_to_GDS</code><br />
 <strong>Publication Date:</strong> October 30, 2026<br />
 <strong>Document Status:</strong> Rebuilt from Ground-Truth Synthesizable RTL &amp; Verification Telemetry  </p>
 <hr />
@@ -289,15 +307,15 @@ MathJax = {
 
 <hr />
 <h3 id="eight-level-engineering-verification-taxonomy">Eight-Level Engineering Verification Taxonomy</h3>
-<p>Every specification, frequency, register, and bus port in this manual is classified according to the following authoritative taxonomy:
-- <strong>[RTL-confirmed]</strong>: Directly verified against synthesizable Verilog source code in the repository.
-- <strong>[Verification-confirmed]</strong>: Directly proven through simulation waveforms, regression logs, formal proofs, or UVM scoreboards.
-- <strong>[Tool-reported]</strong>: Derived from EDA tool execution (e.g., Yosys synthesis logs, Verilator coverage reports).
-- <strong>[Documented external IP]</strong>: Sourced from vendor IP datasheet (e.g., standard cells).
-- <strong>[Target or assumption]</strong>: Architectural goal, target clock envelope, or simulation testbench model parameter.
-- <strong>[Unverified]</strong>: Implemented in RTL but lacking complete verification coverage closure or formal proofs.
-- <strong>[Not implemented]</strong>: Standalone IP or architectural feature not integrated into the top-level SoC baseline.
-- <strong>[Unavailable for inspection]</strong>: Files or reports missing from the working directory.</p>
+<p>Every specification, frequency, register, bus port, and architectural block in this manual is audited and categorized according to the following 8 explicit evidence classifications:
+- <strong><code>[RTL-confirmed]</code></strong>: Directly verified against synthesizable Verilog source code in the repository (<code>titan_x_top.v</code>, <code>rv_core_top.v</code>, <code>axi4_crossbar.v</code>, <code>ddr_ctrl_top.v</code>).
+- <strong><code>[Elaboration-confirmed]</code></strong>: Port mapping, parameter resolution, and hierarchy connectivity verified in top-level netlist instantiation.
+- <strong><code>[Verif-confirmed]</code></strong>: Formally verified or simulated with passing testbench regression logs, VCD telemetry waveforms, or GTKWave captures.
+- <strong><code>[Tool-reported]</code></strong>: Derived from automated EDA tool analysis (Yosys synthesis area reports, Verilator lint checks, STA reports).
+- <strong><code>[Externally documented]</code></strong>: Sourced from documented industry datasheets, standard cell specifications, or protocol manuals.
+- <strong><code>[Target / Assump.]</code></strong>: Architectural target parameter, design assumption, or testbench simulation model parameter.
+- <strong><code>[Unverified]</code></strong>: Synthesizable RTL exists in the repository, but lacks regression testbench coverage or is unintegrated into top-level datapath.
+- <strong><code>[Contradicted]</code></strong>: Architectural claim contradicted or superseded by the frozen synthesizable RTL baseline.</p>
 <hr />
 <h3 id="executive-summary">Executive Summary</h3>
 <p>The <strong>SMVDU TITAN-X SoC</strong> is a 64-bit multi-core heterogeneous RISC-V system-on-chip architected for embedded industrial control, edge communications, and vision processing. Designed at Shri Mata Vaishno Devi University (SMVDU), the processor combines general-purpose application cores with dedicated cryptographic security hardware, an in-tree DDR4 SDRAM memory controller, and comprehensive on-chip peripheral connectivity.</p>
@@ -392,7 +410,7 @@ MathJax = {
 <blockquote>
 <p><strong>In one sentence:</strong> The TITAN-X God's-Eye Master Blueprint provides an implementation-accurate, full-page landscape architectural diagram of the complete SoC, capturing all 13 integrated functional subsystems, 15 master and 9 slave interconnect routes, memory hierarchy, and 160 package I/O pins.
 <strong>Why it matters:</strong> Silicon architects, board designers, and system integrators require a single, unified reference drawing that captures the exact physical boundary, clock domains, bus topologies, and peripheral mapping without having to piece together dozens of disparate module schematics.
-<strong>How it works:</strong> The central 15-Master $\times$ 9-Slave AXI4 crossbar backbone acts as the primary switched central resource. Quad RV64IMAFDCX application cores and the supervisory monitor core drive direct uncached AXI4 transactions to main memory (2GB DDR4) and peripheral bridges. Auxiliary high-speed DMA masters (Gigabit Ethernet, PCIe, USB OTG) arbitrate concurrently for main memory access.
+<strong>How it works:</strong> The central 15-Master $\times$ 9-Slave AXI4 crossbar backbone acts as the primary switched central resource. Quad RV64IM+Zicsr application cores and the supervisory monitor core drive direct uncached AXI4 transactions to main memory (2GB DDR4) and peripheral bridges. Auxiliary high-speed DMA masters (Gigabit Ethernet, PCIe, USB OTG) arbitrate concurrently for main memory access.
 <strong>Inside the hardware:</strong> Synthesizable top-level netlist in <code>top/titan_x_top/titan_x_top.v</code>, integrating the <code>u_crossbar</code> switch matrix, <code>u_ddr_ctrl</code> memory controller, <code>u_axi2ahb</code> APB bridge, <code>u_plic</code> interrupt gateway, <code>u_rtc</code> timer subsystem, security blocks, and communication peripherals.
 <strong>Evidence:</strong> Verified against frozen RTL codebase (<code>titan_x_top.v:1-571</code>, <code>axi4_crossbar.v:1-268</code>) with zero discrepancy against gate-level synthesis netlists.</p>
 </blockquote>
@@ -2999,8 +3017,8 @@ Any transaction directed to an unassigned physical address window terminates det
   </div>
 </div>
 
-<div class="alert" style="border-left: 4px solid #d97706; background-color: #fffbeb; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
-<strong style="color: #92400e; font-size: 8.5pt;">[IMPORTANT]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
+<div class="alert" style="border-left: 4px solid #fd720d; background-color: #fffbeb; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
+<strong style="color: #b45309; font-size: 8.5pt;">[IMPORTANT]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
 **Integration Architecture Note**:
 As documented in Section 3.3 and the Discrepancy Register (DEF-02), while `l2_cache_top.v` is fully verified in isolation, it is instantiated in the top-level SoC (`titan_x_top.v:342-344`) with only `.clk` and `.rst_n` connected, and crossbar Slave 3 routes to a DECERR responder. The application cores issue memory transactions directly over uncached AXI4 buses. Full physical binding requires routing core master buses through the L2 cache slave ports before interfacing to the crossbar.
@@ -3289,8 +3307,8 @@ As documented in Section 3.3 and the Discrepancy Register (DEF-02), while `l2_ca
   </div>
 </div>
 
-<div class="alert" style="border-left: 4px solid #0284c7; background-color: #f0f9ff; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
-<strong style="color: #0369a1; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
+<div class="alert" style="border-left: 4px solid #04562e; background-color: #f0fdf4; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
+<strong style="color: #04562e; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
 **Architectural Status**:
 As classified in Section 3.3 and the Module Inventory (DEF-03), the Sv39 MMU IP is verified in unit testbenches but bypassed in the current `rv_core_top` baseline. Application cores issue physical addresses directly to memory. Full OS support with paging requires wiring `rv_mmu` between the core Execute stage and the memory bus.
@@ -3832,8 +3850,8 @@ assign core_rst_n = rst_sync_q2;
   </div>
 </div>
 
-<div class="alert" style="border-left: 4px solid #0284c7; background-color: #f0f9ff; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
-<strong style="color: #0369a1; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
+<div class="alert" style="border-left: 4px solid #04562e; background-color: #f0fdf4; padding: 10px 14px; margin: 12px 0; border-radius: 4px; page-break-inside: avoid;">
+<strong style="color: #04562e; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
 **Video Stream Boundary Disclosure**:
 In [`top/titan_x_top/titan_x_top.v:548-568`](top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (`vdma.v`) exists as a verified standalone IP module and is documented in Section 8.6.

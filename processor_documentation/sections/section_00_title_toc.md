@@ -4,9 +4,14 @@
 ---
 
 **Document ID:** SMVDU-TITAN-X-TRM-2026-REV5  
-**Classification:** Engineering Technical Reference Manual & Pedagogical Architecture Handbook  
-**Author:** Shri Mata Vaishno Devi University (SMVDU) SoC Design & Verification Engineering Team  
-**RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit `ae61f2c`) & `SMVDU_TITAN_X_RTL_to_GDS`  
+**Institution:** School of Electronics & Communication, Shri Mata Vaishno Devi University, Katra  
+**Microprocessor:** SMVDU TITAN X / 5-Core • 64-bit Microprocessor  
+**Document Title:** Technical Handbook — Evidence-Based Architecture Reconstruction, RTL Implementation, Verification Evidence & Subsystem Integration Manual  
+**Student Engineering Team:**  
+- Anupam Sarashwat (23BEC014)  
+- Harsh Mishra (23BEC027)  
+- Om Kumar (23BEC038)  
+**RTL Baseline:** `TITAN-X-All-Modules-27-Oct-2026-PART-B` (Branch `main`, Commit `5cb7910`) & `SMVDU_TITAN_X_RTL_to_GDS`  
 **Publication Date:** October 30, 2026  
 **Document Status:** Rebuilt from Ground-Truth Synthesizable RTL & Verification Telemetry  
 
@@ -80,15 +85,15 @@ To achieve commercial-grade rigor and visual clarity, this Technical Reference M
 
 ### Eight-Level Engineering Verification Taxonomy
 
-Every specification, frequency, register, and bus port in this manual is classified according to the following authoritative taxonomy:
-- **[RTL-confirmed]**: Directly verified against synthesizable Verilog source code in the repository.
-- **[Verification-confirmed]**: Directly proven through simulation waveforms, regression logs, formal proofs, or UVM scoreboards.
-- **[Tool-reported]**: Derived from EDA tool execution (e.g., Yosys synthesis logs, Verilator coverage reports).
-- **[Documented external IP]**: Sourced from vendor IP datasheet (e.g., standard cells).
-- **[Target or assumption]**: Architectural goal, target clock envelope, or simulation testbench model parameter.
-- **[Unverified]**: Implemented in RTL but lacking complete verification coverage closure or formal proofs.
-- **[Not implemented]**: Standalone IP or architectural feature not integrated into the top-level SoC baseline.
-- **[Unavailable for inspection]**: Files or reports missing from the working directory.
+Every specification, frequency, register, bus port, and architectural block in this manual is audited and categorized according to the following 8 explicit evidence classifications:
+- **`[RTL-confirmed]`**: Directly verified against synthesizable Verilog source code in the repository (`titan_x_top.v`, `rv_core_top.v`, `axi4_crossbar.v`, `ddr_ctrl_top.v`).
+- **`[Elaboration-confirmed]`**: Port mapping, parameter resolution, and hierarchy connectivity verified in top-level netlist instantiation.
+- **`[Verif-confirmed]`**: Formally verified or simulated with passing testbench regression logs, VCD telemetry waveforms, or GTKWave captures.
+- **`[Tool-reported]`**: Derived from automated EDA tool analysis (Yosys synthesis area reports, Verilator lint checks, STA reports).
+- **`[Externally documented]`**: Sourced from documented industry datasheets, standard cell specifications, or protocol manuals.
+- **`[Target / Assump.]`**: Architectural target parameter, design assumption, or testbench simulation model parameter.
+- **`[Unverified]`**: Synthesizable RTL exists in the repository, but lacks regression testbench coverage or is unintegrated into top-level datapath.
+- **`[Contradicted]`**: Architectural claim contradicted or superseded by the frozen synthesizable RTL baseline.
 
 ---
 

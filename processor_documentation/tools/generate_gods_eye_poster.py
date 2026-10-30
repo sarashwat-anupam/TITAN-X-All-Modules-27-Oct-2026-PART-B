@@ -12,6 +12,7 @@ Outputs:
 
 import os
 import sys
+import base64
 import subprocess
 from cad_engine import CadCanvas
 
@@ -20,23 +21,59 @@ def gen_fig_01_00(out_dir):
     W, H = 2380, 1680
     c = CadCanvas(W, H, title="Figure 1-0: SMVDU TITAN-X Microprocessor God's-Eye Master Architecture Poster")
 
+    # Load institutional emblem and IC badge
+    assets_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+    emblem_path = os.path.join(assets_dir, "smvdu_emblem.png")
+    badge_path = os.path.join(assets_dir, "titan_x_ic_badge.png")
+    emblem_href = ""
+    badge_href = ""
+    if os.path.exists(emblem_path):
+        with open(emblem_path, "rb") as ef:
+            emblem_href = f"data:image/png;base64,{base64.b64encode(ef.read()).decode()}"
+    if os.path.exists(badge_path):
+        with open(badge_path, "rb") as bf:
+            badge_href = f"data:image/png;base64,{base64.b64encode(bf.read()).decode()}"
+
     # ==============================================================================
-    # 1. TOP HEADER & DRAWING BANNER (TI TMS320C6454 Standard)
+    # 1. TOP HEADER & DRAWING BANNER (Official SMVDU Institutional Identity)
     # ==============================================================================
-    c.text(40, 24, "SMVDU TITAN-X MICROPROCESSOR — IMPLEMENTATION MASTER BLUEPRINT", 
-           font_size=13.0, font_weight="bold", text_anchor="start")
-    c.text(W/2, 24, "64-BIT HETEROGENEOUS APPLICATION PROCESSOR ARCHITECTURE", 
-           font_size=11.0, font_weight="bold", text_anchor="middle")
-    c.text(W - 40, 24, "TI TMS320C6454 SCHEMATIC SPECIFICATION | SHEET 1 OF 1", 
-           font_size=10.0, font_weight="bold", text_anchor="end")
-    c.line(40, 34, W - 40, 34, stroke_width=1.5)
-    c.text(40, 48, "Figure 1-0. God's-Eye Master Architecture Blueprint: Quad-Core RV64IMAFDCX Cluster, 15x9 AXI4 Crossbar Backbone, 2GB DDR4 Memory Subsystem, APB Matrix, and Package I/O Interface",
-           font_size=9.0, font_weight="bold", text_anchor="start")
+    # Left Emblem
+    if emblem_href:
+        c.image(40, 8, 44, 40, emblem_href)
+    c.line(95, 8, 95, 48, stroke="#fd720d", stroke_width=2.0)
+
+    # Title & Institutional Information
+    c.text(105, 18, "SMVDU TITAN-X MICROPROCESSOR — IMPLEMENTATION MASTER BLUEPRINT", 
+           font_size=12.5, font_weight="bold", fill="#04562e", text_anchor="start")
+    c.text(105, 31, "School of Electronics & Communication, Shri Mata Vaishno Devi University, Katra — 5-Core • 64-bit Microprocessor", 
+           font_size=8.5, font_weight="bold", fill="#334155", text_anchor="start")
+    c.text(105, 43, "Team: Anupam Sarashwat (23BEC014) | Harsh Mishra (23BEC027) | Om Kumar (23BEC038)", 
+           font_size=8.0, font_weight="bold", fill="#fd720d", text_anchor="start")
+
+    # Right IC Badge & Metadata
+    if badge_href:
+        c.image(W - 90, 8, 48, 38, badge_href)
+    c.line(W - 100, 8, W - 100, 48, stroke="#fd720d", stroke_width=2.0)
+
+    c.text(W - 110, 18, "A1 LANDSCAPE MASTER BLUEPRINT", 
+           font_size=10.0, font_weight="bold", fill="#04562e", text_anchor="end")
+    c.text(W - 110, 31, "DOC NO: SMVDU-TITAN-X-TRM-2026-REV5", 
+           font_size=8.0, font_weight="bold", fill="#475569", text_anchor="end")
+    c.text(W - 110, 43, "TI TMS320C6454 SCHEMATIC SPECIFICATION | SHEET 1 OF 1", 
+           font_size=7.5, font_weight="bold", fill="#0284c7", text_anchor="end")
+
+    # Header Bottom Dual-Tone Divider Rule with Angled Transition
+    c.polygon([(40, 52), (380, 52), (372, 55), (40, 55)], fill="#fd720d", stroke="#fd720d", stroke_width=0.5)
+    c.polygon([(380, 52), (W - 40, 52), (W - 40, 55), (372, 55)], fill="#04562e", stroke="#04562e", stroke_width=0.5)
+
+    # Subtitle Caption
+    c.text(40, 64, "Figure 1-0. God's-Eye Master Architecture Blueprint: Quad-Core RV64IM+Zicsr Application Cluster, Hart 4 RV64IMAC Monitor Core, 15x9 AXI4 Crossbar, 2GB DDR4 Memory Subsystem, APB Matrix, and Package I/O Interface",
+           font_size=8.0, font_weight="bold", text_anchor="start")
 
     # ==============================================================================
     # 2. OUTER CHIP BOUNDARY & PACKAGE I/O FRAME
     # ==============================================================================
-    chip_x, chip_y, chip_w, chip_h = 160, 65, 2060, 1485
+    chip_x, chip_y, chip_w, chip_h = 160, 78, 2060, 1472
     c.draw_chip_frame(chip_x, chip_y, chip_w, chip_h, 
                       chip_label="TITAN-X SoC (FCBGA-1156 Package)", 
                       sublabel="SMVDU VLSI Design Labs | 28nm HPM CMOS | 100 MHz Core / 1.2 GHz DDR4")
@@ -334,26 +371,26 @@ def gen_fig_01_00(out_dir):
 
     # Texas Instruments Style Blueprint Title Block (Bottom Right Corner)
     tb_x, tb_y, tb_w, tb_h = 1680, 1375, 510, 155
-    c.rect(tb_x, tb_y, tb_w, tb_h, fill="#ffffff", stroke="#000000", stroke_width=1.5)
-    c.line(tb_x, tb_y + 30, tb_x + tb_w, tb_y + 30, stroke_width=1.0)
-    c.line(tb_x, tb_y + 60, tb_x + tb_w, tb_y + 60, stroke_width=1.0)
-    c.line(tb_x, tb_y + 90, tb_x + tb_w, tb_y + 90, stroke_width=1.0)
-    c.line(tb_x + 250, tb_y + 90, tb_x + 250, tb_y + tb_h, stroke_width=1.0)
+    c.rect(tb_x, tb_y, tb_w, tb_h, fill="#ffffff", stroke="#04562e", stroke_width=2.0)
+    c.line(tb_x, tb_y + 30, tb_x + tb_w, tb_y + 30, stroke="#fd720d", stroke_width=1.5)
+    c.line(tb_x, tb_y + 60, tb_x + tb_w, tb_y + 60, stroke="#cbd5e1", stroke_width=1.0)
+    c.line(tb_x, tb_y + 90, tb_x + tb_w, tb_y + 90, stroke="#cbd5e1", stroke_width=1.0)
+    c.line(tb_x + 250, tb_y + 90, tb_x + 250, tb_y + tb_h, stroke="#cbd5e1", stroke_width=1.0)
 
-    c.text(tb_x + tb_w/2, tb_y + 15, "SHRI MATA VAISHNO DEVI UNIVERSITY — VLSI DESIGN LABS", 
-           font_size=8.5, font_weight="bold")
-    c.text(tb_x + tb_w/2, tb_y + 45, "TITAN-X 64-BIT HETEROGENEOUS APPLICATION SOC", 
-           font_size=9.5, font_weight="bold", fill="#0369a1")
-    c.text(tb_x + tb_w/2, tb_y + 75, "GOD'S-EYE ARCHITECTURAL MASTER BLUEPRINT & INTERCONNECT TOPOLOGY", 
-           font_size=7.6, font_weight="bold")
+    c.text(tb_x + tb_w/2, tb_y + 15, "SHRI MATA VAISHNO DEVI UNIVERSITY — SCHOOL OF ELECTRONICS & COMMUNICATION", 
+           font_size=8.0, font_weight="bold", fill="#04562e")
+    c.text(tb_x + tb_w/2, tb_y + 45, "SMVDU TITAN-X 64-BIT HETEROGENEOUS APPLICATION SOC", 
+           font_size=9.5, font_weight="bold", fill="#04562e")
+    c.text(tb_x + tb_w/2, tb_y + 75, "Team: Anupam Sarashwat (23BEC014) | Harsh Mishra (23BEC027) | Om Kumar (23BEC038)", 
+           font_size=7.6, font_weight="bold", fill="#fd720d")
 
-    c.text(tb_x + 10, tb_y + 105, "DOC NO: TITAN-X-ARCH-REV5", font_size=7.0, font_weight="bold", text_anchor="start")
+    c.text(tb_x + 10, tb_y + 105, "DOC NO: SMVDU-TITAN-X-TRM-2026-REV5", font_size=7.0, font_weight="bold", text_anchor="start")
     c.text(tb_x + 10, tb_y + 122, "DATE: OCTOBER 2026", font_size=6.8, text_anchor="start")
     c.text(tb_x + 10, tb_y + 139, "STATUS: GROUND-TRUTH RTL AUDITED", font_size=6.8, font_weight="bold", fill="#16a34a", text_anchor="start")
 
     c.text(tb_x + 260, tb_y + 105, "SHEET: 1 OF 1 (A1 LANDSCAPE)", font_size=7.0, font_weight="bold", text_anchor="start")
     c.text(tb_x + 260, tb_y + 122, "SCALE: 1:1 VECTOR DRAFTING", font_size=6.8, text_anchor="start")
-    c.text(tb_x + 260, tb_y + 139, "VERIFICATION: 100% COLLISION-FREE", font_size=6.8, font_weight="bold", fill="#0284c7", text_anchor="start")
+    c.text(tb_x + 260, tb_y + 139, "VERIFICATION: 100% COLLISION-FREE", font_size=6.8, font_weight="bold", fill="#04562e", text_anchor="start")
 
     out_path = os.path.join(out_dir, "fig_01_00_gods_eye_poster.svg")
     c.save(out_path)

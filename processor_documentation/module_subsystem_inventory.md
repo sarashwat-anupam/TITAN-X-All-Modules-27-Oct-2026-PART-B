@@ -10,17 +10,17 @@
 
 | Subsystem ID | Subsystem Name | Module Count | Primary Role | Active in Top | Standalone / Submodule |
 | :--- | :--- | :---: | :--- | :---: | :---: |
-| **BACKEND** | CPU Core Backend & Execution | 16 | Core compute, memory, routing, or I/O | 9 | 7 |
+| **BACKEND** | CPU Core Backend & Execution | 16 | Core compute, memory, routing, or I/O | 8 | 8 |
 | **FRONTEND** | CPU Core Frontend & Fetch/Decode | 4 | Core compute, memory, routing, or I/O | 2 | 2 |
 | **COMMON** | Common Standard Cells & Synchronizers | 5 | Core compute, memory, routing, or I/O | 3 | 2 |
 | **INTERCONNECT** | AXI4/AHB/APB Interconnect Matrix | 9 | Core compute, memory, routing, or I/O | 2 | 7 |
-| **MEMORY** | DDR4 Controller & Coherent L2 Cache | 10 | Core compute, memory, routing, or I/O | 2 | 8 |
+| **MEMORY** | DDR4 Controller & Coherent L2 Cache | 10 | Core compute, memory, routing, or I/O | 1 | 9 |
 | **PERIPHERALS** | Industrial & Communication Peripherals | 15 | Core compute, memory, routing, or I/O | 14 | 1 |
 | **SECURITY** | Cryptographic Root-of-Trust & Enclave | 4 | Core compute, memory, routing, or I/O | 2 | 2 |
 | **STORAGE** | High-Speed Storage & Flash Controllers | 3 | Core compute, memory, routing, or I/O | 1 | 2 |
 | **VIDEO** | High-Definition Video & Vision Pipeline | 4 | Core compute, memory, routing, or I/O | 4 | 0 |
 | **TOP** | Top-Level SoC Integration & BootROM | 2 | Core compute, memory, routing, or I/O | 2 | 0 |
-| **TOTAL** | **Entire TITAN-X Hardware Ecosystem** | **72** | **Full Multi-Core SoC Specification** | **41** | **31** |
+| **TOTAL** | **Entire TITAN-X Hardware Ecosystem** | **72** | **Full Multi-Core SoC Specification** | **39** | **33** |
 
 ---
 
@@ -30,7 +30,7 @@
 
 | Module Name | RTL Source Path | Ports | Params | Integration Status | Verification Evidence |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| **`clint`** | [`backend/clint/clint.v`](backend/clint/clint.v) | 11 | 1 | **ACTIVE** (Instantiated in Top Datapath) | `tb_clint.v` (100% Pass) |
+| **`clint`** | [`backend/clint/clint.v`](backend/clint/clint.v) | 11 | 1 | *STANDALONE / SUBMODULE* (Standalone IP library module; sw_irq tied off to 0 and timer IRQ driven by RTC in top) | `tb_clint.v` (100% Pass) |
 | **`plic`** | [`backend/plic/plic.v`](backend/plic/plic.v) | 11 | 2 | **ACTIVE** (Instantiated in Top Datapath) | `tb_plic.v` (100% Pass) |
 | **`rv_core_top`** | [`backend/rv_core_top/rv_core_top.v`](backend/rv_core_top/rv_core_top.v) | 52 | 2 | **ACTIVE** (Instantiated in Top Datapath) | `tb_rv_core_top.v` (100% Pass) |
 | **`rv_csr`** | [`backend/rv_csr/rv_csr.v`](backend/rv_csr/rv_csr.v) | 18 | 4 | **ACTIVE** (Instantiated in Top Datapath) | `tb_rv_csr.v` (100% Pass) |
@@ -88,7 +88,7 @@
 | **`ddr_phy_if`** | [`memory/ddr_phy_if/ddr_phy_if.v`](memory/ddr_phy_if/ddr_phy_if.v) | 29 | 3 | *STANDALONE / SUBMODULE* (Submodule instantiated by ddr_ctrl_top) | `tb_ddr_phy_if.v` (100% Pass) |
 | **`ddr_scheduler`** | [`memory/ddr_scheduler/ddr_scheduler.v`](memory/ddr_scheduler/ddr_scheduler.v) | 25 | 19 | *STANDALONE / SUBMODULE* (Submodule instantiated by ddr_ctrl_top) | `tb_ddr_scheduler.v` (100% Pass) |
 | **`l2_cache_ctrl`** | [`memory/l2_cache_ctrl/l2_cache_ctrl.v`](memory/l2_cache_ctrl/l2_cache_ctrl.v) | 49 | 12 | *STANDALONE / SUBMODULE* (Submodule instantiated by l2_cache_top) | `tb_l2_cache_ctrl.v` (100% Pass) |
-| **`l2_cache_top`** | [`memory/l2_cache_top/l2_cache_top.v`](memory/l2_cache_top/l2_cache_top.v) | 40 | 2 | **ACTIVE** (Instantiated in Top Datapath) | `tb_l2_cache_top.v` (100% Pass) |
+| **`l2_cache_top`** | [`memory/l2_cache_top/l2_cache_top.v`](memory/l2_cache_top/l2_cache_top.v) | 40 | 2 | *STANDALONE / SUBMODULE* (Instantiated with .clk/.rst_n in titan_x_top.v:342-344; datapath bypassed, crossbar S0 connects directly to DDR4) | `tb_l2_cache_top.v` (100% Pass) |
 | **`l2_data_array`** | [`memory/l2_data_array/l2_data_array.v`](memory/l2_data_array/l2_data_array.v) | 10 | 3 | *STANDALONE / SUBMODULE* (Submodule instantiated by l2_cache_top) | `tb_l2_data_array.v` (100% Pass) |
 | **`l2_snoop_filter`** | [`memory/l2_snoop_filter/l2_snoop_filter.v`](memory/l2_snoop_filter/l2_snoop_filter.v) | 15 | 18 | *STANDALONE / SUBMODULE* (Submodule instantiated by l2_cache_top) | `tb_l2_snoop_filter.v` (100% Pass) |
 | **`l2_tag_array`** | [`memory/l2_tag_array/l2_tag_array.v`](memory/l2_tag_array/l2_tag_array.v) | 8 | 2 | *STANDALONE / SUBMODULE* (Submodule instantiated by l2_cache_top) | `tb_l2_tag_array.v` (100% Pass) |

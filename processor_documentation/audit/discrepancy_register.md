@@ -29,7 +29,7 @@
   2. Redraw **Figure 2-2** (`fig_02_02_core_cluster.svg`) to show Core Master ports (M0..M9) routing directly to the AXI4 crossbar bus bar.
   3. Update Chapter 3 (Section 3.2, 3.3) and Chapter 6 (Section 6.5) narrative to explicitly clarify this integration status.
 - **Verification Criteria**: RTL line numbers cited (`titan_x_top.v:342-363`); Figure 2-1 and 2-2 correctly depict the direct crossbar path; linter passes with 0 defects.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -45,7 +45,7 @@
   1. Redraw **Figure 4-0** (`fig_03_07_cpu_functional_block.svg`) to highlight the active 5-stage pipeline spine with solid CAD lines, and place BPU, Caches, MMU, PMP, and FPU in a clearly delineated "Standalone Subsystem IP Library (Bypassed in Core Spine)" dashed container.
   2. Update Chapter 4 text to document the architectural boundary between the retirement spine and standalone coprocessors.
 - **Verification Criteria**: Diagram strictly matches `rv_core_top.v:14-20`; linter passes.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -61,7 +61,7 @@
   - Update `processor_documentation/tools/figures_functional_timing.py` and section diagram generators so that the string rendered by `draw_header()` in every SVG exactly matches its official Chapter figure number (e.g., `Figure 4-0.`, `Figure 4-1.`, `Figure 5-1.`, etc.).
   - Regenerate all 40 SVGs via `generate_all_figures.py`.
 - **Verification Criteria**: Script automated scan confirms 40/40 SVG internal titles match chapter figure captions 100%.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -82,7 +82,7 @@
     - Hart 4 Implemented ISA: **RV64IMAC** `[RTL-confirmed]`.
     - FPU / D-extension: Standalone IP in `backend/rv_fpu/`.
 - **Verification Criteria**: Verified against `backend/rv_csr/rv_csr.v:69-72` and `rv_core_top.v:220`.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -100,7 +100,7 @@
 - **Resolution Plan**:
   - Clarify in Chapter 7 that the active SoC top routes core timer interrupts directly from `u_rtc`, while `clint.v` is maintained in the repository as a standalone core-local interruptor IP.
 - **Verification Criteria**: Verified against `titan_x_top.v:62, 530`.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -115,7 +115,7 @@
 - **Resolution Plan**:
   - Enhance Section 3.3 (Active vs Standalone Matrix) and Section 8.6 (Standalone IP Catalog) to explicitly list every unintegrated module with its exact repository path, unit verification status, and reason for standalone status.
 - **Verification Criteria**: Verified against `titan_x_top.v` module instantiations.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -128,7 +128,7 @@
 - **Resolution Plan**:
   - Add explicit environmental condition bullet points to the "How to Read This Diagram" guides for all 6 timing figures.
 - **Verification Criteria**: All timing figures contain explicit clock edge, clock domain, and handshake invariant parameters.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
 
 ---
 
@@ -141,4 +141,4 @@
 - **Resolution Plan**:
   - Systematically implement the 9-part pedagogical sequence: (1) Purpose, (2) Position, (3) Inputs/Outputs, (4) Internal Organization, (5) Operation, (6) Control, (7) Timing, (8) Example Walkthrough, (9) Evidence Reference.
 - **Verification Criteria**: Verified across all 10 chapters.
-- **Status**: **RESOLVED IN PLAN / IMPLEMENTATION PENDING**
+- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
