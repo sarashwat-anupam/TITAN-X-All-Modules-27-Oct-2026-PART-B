@@ -18,9 +18,9 @@
   
   <!-- CAD Diagram Content -->
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Pipeline Execution &amp; Hazard Timing</text>
-  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Provenance: [RTL-derived] (`rv_core_top.v:295-310`)</text>
+  <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Provenance: [RTL-derived] (`rv_core_top.v:295-310`, `rv_mem.v:55`)</text>
   <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 5-1b. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-10. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush</text>
   <rect x="25.0" y="50.0" width="810.0" height="408.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
   <text x="45.0" y="78.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">`clk` (100 MHz)</text>
   <text x="162.0" y="66.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">C0</text>
@@ -84,7 +84,7 @@
   <polygon points="472.0,160.0 475.0,154.0 519.0,154.0 522.0,160.0 519.0,166.0 475.0,166.0" fill="#f8fafc" stroke="#000000" stroke-width="1.0" />
   <text x="497.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">WB</text>
   <rect x="35.0" y="184.0" width="790.0" height="74.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="45.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario B: RAW Data Hazard with Forwarding Bypass (0 Stalls, Data Forwarded EX/MEM -&gt; EX)</text>
+  <text x="45.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario B: RAW Data Hazard with Forwarding Bypass (0 Stalls, Data Forwarded EX/MEM -&gt; EX via fwd_ex_valid)</text>
   <text x="45.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">I1: add x1, x2, x3</text>
   <text x="45.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">I2: sub x4, x1, x5</text>
   <polygon points="160.0,214.0 163.0,208.0 207.0,208.0 210.0,214.0 207.0,220.0 163.0,220.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
@@ -110,7 +110,7 @@
   <polyline points="304.0,220.0 304.0,228.0 326.0,228.0 326.0,236.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="319.0" y="227.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Forward EX-&gt;EX</text>
   <rect x="35.0" y="264.0" width="790.0" height="78.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="45.0" y="278.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario C: Load-Use Hazard (Hardware Inserts 1-Cycle Stall Bubble via rv_core_top.v:295-310)</text>
+  <text x="45.0" y="278.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario C: Load-Use Hazard (Hardware Inserts 1-Cycle Stall Bubble via mem_stall at rv_mem.v:55)</text>
   <text x="45.0" y="296.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">I1: ld x1, 0(x2)</text>
   <text x="45.0" y="324.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">I2: add x3, x1, x4</text>
   <polygon points="264.0,296.0 267.0,290.0 311.0,290.0 314.0,296.0 311.0,302.0 267.0,302.0" fill="#f1f5f9" stroke="#000000" stroke-width="1.0" />
@@ -128,7 +128,7 @@
   <polygon points="368.0,324.0 371.0,318.0 415.0,318.0 418.0,324.0 415.0,330.0 371.0,330.0" fill="#fef3c7" stroke="#000000" stroke-width="1.0" />
   <text x="393.0" y="324.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ID (Stall)</text>
   <polygon points="420.0,324.0 423.0,318.0 467.0,318.0 470.0,324.0 467.0,330.0 423.0,330.0" fill="#fee2e2" stroke="#000000" stroke-width="1.0" />
-  <text x="445.0" y="324.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">BUBBLE</text>
+  <text x="445.0" y="324.0" font-family="Arial, Helvetica, sans-serif" font-size="5.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">BUBBLE (mem_stall)</text>
   <polygon points="472.0,324.0 475.0,318.0 519.0,318.0 522.0,324.0 519.0,330.0 475.0,330.0" fill="#e0f2fe" stroke="#000000" stroke-width="1.0" />
   <text x="497.0" y="324.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">EX</text>
   <polygon points="524.0,324.0 527.0,318.0 571.0,318.0 574.0,324.0 571.0,330.0 527.0,330.0" fill="#f8fafc" stroke="#000000" stroke-width="1.0" />
@@ -138,7 +138,7 @@
   <polyline points="460.0,302.0 460.0,310.0 482.0,310.0 482.0,318.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
   <text x="475.0" y="309.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Forward MEM-&gt;EX</text>
   <rect x="35.0" y="348.0" width="790.0" height="98.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="45.0" y="362.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario D: Control Hazard (Branch Taken Misprediction Flushes 2 Pipeline Stages in EX)</text>
+  <text x="45.0" y="362.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Scenario D: Control Hazard (Branch Taken Misprediction Flushes 2 Pipeline Stages via flush_raw)</text>
   <text x="45.0" y="376.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">I1: beq (Taken)</text>
   <text x="45.0" y="396.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#dc2626">I2, I3 (Flushed)</text>
   <text x="45.0" y="416.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Target: sub</text>
@@ -151,7 +151,7 @@
   <polygon points="472.0,395.5 475.0,390.0 519.0,390.0 522.0,395.5 519.0,401.0 475.0,401.0" fill="#f8fafc" stroke="#000000" stroke-width="1.0" />
   <text x="497.0" y="395.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">I2 (IF)</text>
   <polygon points="524.0,395.5 527.0,390.0 571.0,390.0 574.0,395.5 571.0,401.0 527.0,401.0" fill="#fee2e2" stroke="#000000" stroke-width="1.0" />
-  <text x="549.0" y="395.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">FLUSH</text>
+  <text x="549.0" y="395.5" font-family="Arial, Helvetica, sans-serif" font-size="5.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">FLUSH (flush_raw)</text>
   <polygon points="524.0,415.5 527.0,410.0 571.0,410.0 574.0,415.5 571.0,421.0 527.0,421.0" fill="#fee2e2" stroke="#000000" stroke-width="1.0" />
   <text x="549.0" y="415.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">I3 (IF)</text>
   <polygon points="576.0,415.5 579.0,410.0 623.0,410.0 626.0,415.5 623.0,421.0 579.0,421.0" fill="#e0f2fe" stroke="#000000" stroke-width="1.0" />
@@ -160,6 +160,7 @@
   <text x="653.0" y="415.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">ID</text>
   <polygon points="680.0,415.5 683.0,410.0 727.0,410.0 730.0,415.5 727.0,421.0 683.0,421.0" fill="#f8fafc" stroke="#000000" stroke-width="1.0" />
   <text x="705.0" y="415.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">EX</text>
-  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Waveform provenance: Grounded directly in synthesizable hazard forward multiplexers at rv_core_top.v:295-310.</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Waveform provenance: Grounded directly in synthesizable hazard forward multiplexers at rv_core_top.v:295-310 and mem_stall at rv_mem.v:55.</text>
   <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Forwarding bypass path reduces RAW data stall overhead to exactly zero cycles for integer ALU instructions.</text>
+  <text x="35.0" y="495.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. Control hazard asserts flush_raw = branch_taken || exception in EX stage, clearing IF/ID and ID/EX in 2 clock cycles.</text>
 </svg>

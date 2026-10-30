@@ -73,20 +73,17 @@ def gen_fig_02_01(out_dir):
     # 4. Megamodule: Heterogeneous Multi-Core Compute Cluster (Right side dashed box)
     c.draw_subsystem_boundary(385, 92, 415, 405, label="Heterogeneous Multi-Core Processing Megamodule (Harts 0..4)", note_ref="C")
 
-    # Connect AXI4 Backbone to Megamodule
+    # Connect AXI4 Backbone to Megamodule (Active Master Ports M0..M9)
     c.draw_manhattan_bus([(320, 145), (385, 145)], arrow="both", slash=True, bus_width="64", label="M0..M9")
-    c.draw_manhattan_bus([(320, 255), (385, 255)], arrow="both", slash=True, bus_width="64", label="L2 Snoop")
 
-    # Shared L2 Cache & Security Enclave inside Megamodule
-    c.draw_block(400, 115, 220, 30, "Shared L2 Cache Subsystem", subtitle="512KB Standalone IP [Bypassed in Top]", font_size=7.2)
-    c.draw_block(630, 115, 155, 30, "Security Enclave", subtitle="AES-256 / DRBG / TRNG / ROM", font_size=7.2)
+    # Segregated Standalone IP Library Enclosure (Unintegrated / Direct AXI Bypass)
+    c.draw_subsystem_boundary(395, 110, 395, 46, label="Modular Standalone IP Library (Bypassed in Active Datapath)")
+    c.draw_block(405, 122, 185, 26, "2MB Shared L2 Cache", subtitle="16-Way (4x 512KB Banks) [E]", font_size=6.8)
+    c.draw_block(598, 122, 182, 26, "Modular L1 Caches & MMU", subtitle="32KB I/D Caches & Sv39 MMU", font_size=6.8)
 
-    # L1 Caches & MMU (Standalone IP demarcation)
-    c.draw_block(400, 150, 185, 26, "L1 I/D Caches (32KB)", subtitle="[Standalone IP Library]", font_size=7.0)
-    c.draw_block(400, 182, 185, 26, "Sv39 MMU & FPU", subtitle="[Standalone IP Library]", font_size=7.0)
-
-    # PLIC & CLINT Interrupt Controllers
-    c.draw_block(595, 150, 190, 58, "PLIC & Interrupt Gateway", subtitle="186 Sources | 10 Execution Contexts\nRTC 5-Hart Timer & CLINT IP", font_size=7.2)
+    # PLIC & CLINT Interrupt Controllers and Security Enclave
+    c.draw_block(400, 164, 215, 44, "PLIC & Interrupt Gateway", subtitle="186 Sources | 10 Execution Contexts\nRTC 5-Hart Timer & CLINT IP", font_size=7.0)
+    c.draw_block(625, 164, 160, 44, "Security Enclave", subtitle="AES-256 / DRBG / TRNG / ROM", font_size=7.0)
 
     # CPU Core Sub-Complex (Inner dashed box)
     c.draw_subsystem_boundary(400, 218, 385, 262, label="64-Bit RISC-V Core Execution Complex (`rv_core_top`)")
@@ -124,7 +121,7 @@ def gen_fig_02_01(out_dir):
         ("B", "AXI4 Crossbar implements non-blocking 5-channel matrix (AW, W, B, AR, R) routing 15 masters to 9 slaves with DECERR decoding."),
         ("C", "Hart 0 boots immediately from 0x1000_0000 BootROM; Harts 1..4 are hardware parked in low-power WFI state awaiting software IPI."),
         ("D", "APB Bridge decouples low-speed industrial peripherals (UART, CAN, RTC, GPIO) onto a synchronous 50 MHz APB domain."),
-        ("E", "L2 cache module is validated standalone; monolithic top couples cores directly to crossbar and DDR4 controller.")
+        ("E", "L2 cache (2MB, 16-way) and L1 caches are standalone IP library modules. The active monolithic top couples cores directly to crossbar via uncached AXI4.")
     ]
     c.draw_footnotes(35, 600, notes)
 

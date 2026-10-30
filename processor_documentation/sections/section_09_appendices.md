@@ -276,12 +276,13 @@ Every individual module and submodule in the repository has been analyzed, simul
 
 ---
 
-## 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)
+## 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)
 
-This Technical Reference Manual integrates 39 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 2 through 9:
+This Technical Reference Manual integrates 40 publication-grade Texas Instruments standard pure monochrome CAD vector diagrams and cycle-accurate waveform traces, completely embedded directly into Chapters 1 through 9:
 
 | Fig # | Schematic Title & Microarchitectural Scope | Primary Chapter | CAD Vector File | Evidence & Provenance |
 | :---: | :--- | :---: | :--- | :---: |
+| **1-0** | SMVDU TITAN-X Microprocessor God's-Eye Master Architectural Blueprint (A1 Landscape) | Chapter 1 | `figures/fig_01_00_gods_eye_poster.svg` | `[RTL-confirmed]` |
 | **1-1** | SMVDU TITAN-X Physical Memory Map and Aperture Allocation | Chapter 2 | `figures/fig_01_01_address_map.svg` | `[RTL-confirmed]` |
 | **2-1** | SMVDU TITAN-X Monolithic SoC Functional Block Diagram | Chapter 3 | `figures/fig_02_01_top_level_soc.svg` | `[RTL-confirmed]` |
 | **2-2** | Multi-Core Cluster Interconnect, Interrupt Distribution & Cache | Chapter 3 | `figures/fig_02_02_core_cluster.svg` | `[RTL-confirmed]` |
@@ -292,7 +293,7 @@ This Technical Reference Manual integrates 39 publication-grade Texas Instrument
 | **4-2** | Instruction Decode, Register File & Immediate Extraction | Chapter 4 | `figures/fig_03_03_decode_regfile.svg` | `[RTL-confirmed]` |
 | **4-2b**| Instruction Flow & Subsystem Routing Decision Tree | Chapter 4 | `figures/fig_03_08_instruction_flow.svg` | `[RTL-confirmed]` |
 | **4-3** | 64-Bit Integer ALU Datapath & Sub-Execution Units | Chapter 4 | `figures/fig_03_04_alu_datapath.svg` | `[RTL-confirmed]` |
-| **4-4** | Load/Store Unit Execution State Machine & AXI4 Handshake | Chapter 4 | `figures/fig_03_09_load_store_fsm.svg` | `[RTL-confirmed]` |
+| **4-4** | Load/Store Unit Synthesizable 2-State FSM & AXI4 Handshake | Chapter 4 | `figures/fig_03_09_load_store_fsm.svg` | `[RTL-confirmed]` |
 | **5-1** | Five-Stage Pipeline Organization & Forwarding Feedback Paths | Chapter 5 | `figures/fig_03_01_pipeline_5stage.svg` | `[RTL-confirmed]` |
 | **5-1b**| Clock-Accurate 5-Stage Pipeline Timing Waveform Trace | Chapter 5 | `figures/fig_03_10_pipeline_timing.svg` | `[RTL-derived]` |
 | **5-2** | Radix-4 Multiplier Tree & 64-Cycle Restoring Divider | Chapter 5 | `figures/fig_03_05_mult_div_datapath.svg` | `[RTL-confirmed]` |
@@ -302,7 +303,7 @@ This Technical Reference Manual integrates 39 publication-grade Texas Instrument
 | **6-1** | Crossbar Matrix Architecture, 5-Channel Routing & Arbiters | Chapter 6 | `figures/fig_05_01_axi4_crossbar.svg` | `[RTL-confirmed]` |
 | **6-1b**| AXI4 5-Channel Interleaved Read/Write Burst Timing Trace | Chapter 6 | `figures/fig_05_04_axi_handshake_timing.svg`| `[RTL-derived]` |
 | **6-1c**| Interconnect Master-Slave Dependency Graph & Deadlock Proof | Chapter 6 | `figures/fig_05_06_dependency_graph.svg` | `[Formal SMT2]` |
-| **6-2** | 512KB 4-Way Set-Associative L2 Cache & Snoop Filter | Chapter 6 | `figures/fig_05_03_l2_cache.svg` | `[RTL-confirmed]` |
+| **6-2** | 2MB 16-Way Set-Associative Shared L2 Cache (4x 512KB Banks) | Chapter 6 | `figures/fig_05_03_l2_cache.svg` | `[Standalone IP]` |
 | **6-2b**| Shared L2 Directory MESI Coherence State Machine & Snoop | Chapter 6 | `figures/fig_05_07_mesi_fsm.svg` | `[RTL-confirmed]` |
 | **6-3** | DDR4 Command Scheduler, Bank Conflict Predictor & DFI PHY | Chapter 6 | `figures/fig_05_02_ddr4_controller.svg` | `[RTL-confirmed]` |
 | **6-3b**| DDR4 Memory Controller Initialization & PHY Training Flow | Chapter 6 | `figures/fig_05_05_ddr_init_sequence.svg` | `[RTL-confirmed]` |
@@ -321,4 +322,19 @@ This Technical Reference Manual integrates 39 publication-grade Texas Instrument
 | **9-1b**| Universal Verification Methodology (UVM) Layered Testbench | Chapter 9 | `figures/fig_08_03_uvm_arch.svg` | `[Verif-confirmed]` |
 | **9-2** | Cycle-Accurate Multi-Core Boot Benchmark Timeline | Chapter 9 | `figures/fig_08_02_boot_benchmark.svg` | `[Simulation-derived]`|
 | **9-2b**| Multi-Core Boot Waveform Telemetry & Bus Activity | Chapter 9 | `figures/fig_08_04_boot_waveform.svg` | `[Simulation-derived]`|
+
+---
+
+## 10.8 Prioritized Architectural Discrepancy & Resolution Register (REV5 Audit)
+
+The following register formally documents the 6 high-priority architectural discrepancies audited against the frozen RTL ground truth and reconciled in the REV5 Technical Reference Manual:
+
+| Discrepancy ID | Architectural Domain | Previous Documentation Error | Frozen RTL Ground Truth | Root Cause Analysis | REV5 Resolution & Audit Evidence |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| **DISC-01** | **Memory Map & DDR4 Aperture** | DDR4 main memory stated as 256 MiB (`0x8000_0000 - 0x8FFF_FFFF`). | `axi4_crossbar.v:111` decodes `addr[39:31] == 9'h001` &rarr; `0x8000_0000` to `0xFFFF_FFFF`, defining a full 2 GB (2 GiB) aperture. | Early testbench draft legacy limit; RTL decoder maps all 2 GB to Slave 0 (`ddr_ctrl_top.v`). | Corrected throughout text, Table 2-1, Table 6-1, and Figure 1-1 to 2 GB (`0x8000_0000`–`0xFFFF_FFFF`). |
+| **DISC-02** | **Crossbar Routing & Slave Mapping** | Conflicting slave assignments (S1 claimed as L2 Cache; APB and BootROM misassigned). | `axi4_crossbar.v` & `titan_x_top.v`: S0 = DDR4 (2GB), S1 = APB Bridge (256MB), S2 = BootROM (256MB / 64KB code), S3 = L2 aperture (routed to DECERR responder `gen_unused_axis[3]`), S4..S8 = DECERR responders. | Confusion between modular repository IP apertures and active top-level port wiring. | Reconciled all figures (1-0, 1-1, 2-1, 6-1) and tables to reflect exact RTL decode mapping and active DECERR responders. |
+| **DISC-03** | **Cache Hierarchy & Capacity** | L2 Cache claimed as 512 KB 4-way integrated cache; unintegrated L1s shown on active pipeline bus. | `memory/l2_cache_top/l2_cache_top.v:2-48` is a 2 MB 16-way set-associative cache ($4 \times 512$ KB banks). Active baseline SoC operates in direct uncached AXI4 single-beat mode. | Mixing standalone repository cache IP with active monolithic SoC top-level wiring. | Designated 2MB L2 Cache and 32KB L1s as Standalone IP Library in segregated enclosures in Figs 1-0, 2-1, 2-2, 6-2; documented direct uncached AXI4 mode in core baseline. |
+| **DISC-04** | **Top-Level Architectural Boundaries** | Fictitious "L2 Snoop" bus and unintegrated IP shown directly wired into active datapath. | `rv_core_top.v:307-309` ties off snoop signals (`snoop_ack=0`, `snoop_data=0`). Top-level does not instantiate L1/L2 in active execution path. | Over-optimistic conceptual diagrams showing unintegrated IP as physically wired. | Removed fake datapath wires and fake snoop arrows; enclosed standalone IP in dedicated library boxes with clear boundary annotations. |
+| **DISC-05** | **Load/Store Unit FSM & Handshake** | Documented fictitious 4-state or multi-phase FSM (`LOAD_ADDR`, `LOAD_WAIT`, etc.) with conceptual tags. | `backend/rv_mem/rv_mem.v:47-193` implements an exact synthesizable 2-state FSM (`MS_IDLE = 2'd0`, `MS_DATA = 2'd2`), steering `wdata << {addr[2:0], 3'b0}`, `wstrb << addr[2:0]`, `extend_load`, `mem_stall`, and `fwd_mem_valid` guard. | Previous documentation drafted from generic textbook RISC-V instead of actual Verilog source. | Replaced Figure 4-4 and Table 4-x with exact RTL 2-state synthesizable FSM, byte alignment, `mem_stall`, and forwarding suppression guard. |
+| **DISC-06** | **Pipeline Timing & Signal Verification** | Waveform trace listed generic names (`stall_pc`, `flush_if`) not present in Verilog source. | `backend/rv_core_top/rv_core_top.v:100,303` implements `mem_stall = mem_active && (mstate != MS_DONE)` and `flush_raw = branch_taken || exception` (buffered via `BUFX4`). | Generic textbook labels rather than authentic RTL net names. | Reconciled Figure 3-10 / 5-1b waveform trace and Table 5-x with verified RTL signals (`mem_stall`, `flush_raw`), demonstrating exact load-use stall and branch flush mechanisms. |
 

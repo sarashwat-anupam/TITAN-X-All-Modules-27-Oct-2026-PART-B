@@ -20,67 +20,56 @@
   <text x="25.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="10pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X Memory Management Architecture</text>
   <text x="835.0" y="22.0" font-family="Arial, Helvetica, sans-serif" font-size="9pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">Load/Store Unit FSM (`backend/rv_mem/rv_mem.v`)</text>
   <line x1="25.0" y1="30.0" x2="835.0" y2="30.0" stroke="#000000" stroke-width="1.0" />
-  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 4-4. Finite State Machine for Cache Access, AXI Burst Fallback, Write Strobe Assembly, and Read Alignment</text>
+  <text x="25.0" y="44.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 3-9. Synthesizable 2-State AXI4 Memory FSM, Byte Strobe Assembly, Read Shift Alignment, and Stall Guard</text>
   <rect x="25.0" y="55.0" width="810.0" height="405.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Load/Store Unit Multi-Cycle Memory Access State Machine</text>
-  <rect x="40.0" y="185.0" width="120.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="100.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_IDLE</text>
-  <text x="100.0" y="226.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Wait for mem_valid
-Stall pipeline=0</text>
-  <rect x="210.0" y="105.0" width="140.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="280.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_ADDR_CALC</text>
-  <text x="280.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">EA = RS1 + imm
-PMP/PMA Check</text>
-  <rect x="410.0" y="105.0" width="140.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="480.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_CACHE_TAG</text>
-  <text x="480.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Check L1 DCache
-Hit -&gt; Return data</text>
-  <rect x="410.0" y="265.0" width="140.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="480.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_AXI_REQ</text>
-  <text x="480.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Cache Miss Fallback
-Assert AR/AW VALID</text>
-  <rect x="610.0" y="265.0" width="140.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="680.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_AXI_WAIT</text>
-  <text x="680.0" y="306.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Wait RVALID/BVALID
-Refill Cache Line</text>
-  <rect x="610.0" y="105.0" width="140.0" height="70.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
-  <text x="680.0" y="134.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MEM_COMPLETE</text>
-  <text x="680.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Align/Sign-Extend
-Assert mem_ready</text>
-  <polyline points="100.0,185.0 100.0,140.0 210.0,140.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="145.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">mem_valid = 1</text>
-  <polyline points="350.0,140.0 410.0,140.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="380.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PMP Pass</text>
-  <polyline points="280.0,175.0 280.0,240.0 160.0,240.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="225.0" y="230.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#dc2626">Fault: Trap</text>
-  <polyline points="550.0,140.0 610.0,140.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="580.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Cache Hit (1 cyc)</text>
-  <polyline points="480.0,175.0 480.0,265.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="495.0" y="220.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Miss: MissLine</text>
-  <polyline points="550.0,300.0 610.0,300.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="580.0" y="290.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AR/AW READY = 1</text>
-  <polyline points="680.0,265.0 680.0,175.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="695.0" y="220.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">R/B VALID = 1</text>
-  <polyline points="680.0,105.0 680.0,80.0 100.0,80.0 100.0,185.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
-  <text x="390.0" y="70.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Data latched; pipeline resume (mem_ready asserted)</text>
-  <rect x="35.0" y="365.0" width="790.0" height="80.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
-  <text x="45.0" y="379.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">LSU State Operation Rules &amp; Handshake Controls</text>
-  <rect x="45.0" y="385.0" width="240.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="165.0" y="389.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Load Sign Extension Matrix:</text>
-  <text x="165.0" y="399.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- LB/LBU: Byte mask [7:0]</text>
-  <text x="165.0" y="410.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- LH/LHU: Halfword mask [15:0]</text>
-  <text x="165.0" y="420.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- LW/LWU: Word mask [31:0]</text>
-  <text x="165.0" y="431.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- LD: 64-Bit Direct Transfer</text>
-  <rect x="305.0" y="385.0" width="240.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="425.0" y="394.2" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Store Byte Strobe Assembly:</text>
-  <text x="425.0" y="404.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">`wstrb[7:0]` generated from `addr[2:0]`</text>
-  <text x="425.0" y="415.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">and transfer size (SB: 1b, SH: 2b,</text>
-  <text x="425.0" y="425.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">SW: 4b, SD: 8b). Atomic line merge.</text>
-  <rect x="565.0" y="385.0" width="250.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
-  <text x="690.0" y="394.2" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Pipeline Stall Control:</text>
-  <text x="690.0" y="404.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">LSU holds `stall_mem = 1` during</text>
-  <text x="690.0" y="415.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">cache miss or multi-cycle unaligned</text>
-  <text x="690.0" y="425.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">access, releasing once valid.</text>
-  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Unaligned memory accesses trigger a multi-cycle split transfer via hardware without requiring software intervention.</text>
-  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Device non-cached accesses bypass L1 DCache entirely and initiate single-beat AXI4 transactions.</text>
+  <text x="35.0" y="69.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Load/Store Unit Synthesizable AXI4 State Machine (`rv_mem.v`)</text>
+  <rect x="90.0" y="152.0" width="170.0" height="76.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="175.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MS_IDLE (2'd0)</text>
+  <text x="175.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Quiescent / Non-Mem
+mem_active=0 | mem_stall=0
+fwd_mem_valid = valid_out</text>
+  <rect x="560.0" y="152.0" width="170.0" height="76.0" fill="#ffffff" stroke="#000000" stroke-width="1.3" rx="8" ry="8" />
+  <text x="645.0" y="184.0" font-family="Arial, Helvetica, sans-serif" font-size="7.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MS_DATA (2'd2)</text>
+  <text x="645.0" y="196.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">In-Flight AXI4 Transfer
+mem_active=1 | mem_stall=1
+fwd_mem_valid = 0 (Guarded)</text>
+  <polyline points="80.0,190.0 135.0,190.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="95.0" y="178.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#dc2626">!rst_n || flush</text>
+  <polyline points="175.0,152.0 175.0,105.0 645.0,105.0 645.0,152.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="410.0" y="95.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Store Request: valid_in &amp;&amp; mem_write</text>
+  <text x="410.0" y="116.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Assert: awvalid=1, wvalid=1, bready=1, mem_active=1, valid_out=0</text>
+  <text x="410.0" y="127.0" font-family="monospace" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Lane shift: wdata &lt;= rs2 &lt;&lt; {addr[2:0], 3'b0}; wstrb &lt;= f3_mask &lt;&lt; addr[2:0]</text>
+  <polyline points="260.0,190.0 560.0,190.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="410.0" y="178.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0284c7">Read Request: valid_in &amp;&amp; mem_read</text>
+  <text x="410.0" y="198.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Assert: arvalid=1, araddr=alu_result, rready=1, mem_active=1, valid_out=0</text>
+  <polyline points="645.0,228.0 645.0,290.0 175.0,290.0 175.0,228.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="410.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#16a34a">Transfer Retirement -&gt; Return to MS_IDLE</text>
+  <text x="410.0" y="302.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Store Ack: bvalid == 1 -&gt; bready&lt;=0, valid_out&lt;=1, mem_active&lt;=0</text>
+  <text x="410.0" y="314.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Read Return: rvalid == 1 -&gt; rready&lt;=0, valid_out&lt;=1, mem_active&lt;=0, result&lt;=extend_load(rdata&gt;&gt;shift, funct3)</text>
+  <polyline points="680.0,152.0 710.0,130.0 740.0,152.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="760.0" y="138.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">awready -&gt; awvalid&lt;=0
+wready  -&gt; wvalid&lt;=0
+arready -&gt; arvalid&lt;=0</text>
+  <rect x="35.0" y="355.0" width="790.0" height="88.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="45.0" y="369.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">LSU Synthesizable Hardware Datapath Details (`rv_mem.v:45-195`)</text>
+  <rect x="45.0" y="372.0" width="245.0" height="62.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="167.5" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dynamic Store Alignment (rv_mem.v:126-137):</text>
+  <text x="167.5" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Address lane alignment: {alu_result[2:0], 3'b000}</text>
+  <text x="167.5" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- wdata: `rs2_data &lt;&lt; {alu_result[2:0], 3'b000}`</text>
+  <text x="167.5" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- wstrb: `wstrb_from_f3(funct3) &lt;&lt; alu_result[2:0]`</text>
+  <text x="167.5" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Eliminates non-zero offset store misalignment</text>
+  <rect x="305.0" y="372.0" width="245.0" height="62.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="427.5" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dynamic Read Alignment (rv_mem.v:178-184):</text>
+  <text x="427.5" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Reads 64-bit aligned doubleword from bus</text>
+  <text x="427.5" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Shift: `dmem_rdata &gt;&gt; {araddr[2:0], 3'b000}`</text>
+  <text x="427.5" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Extend: `extend_load(shifted, funct3)`</text>
+  <text x="427.5" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Supports LB, LH, LW, LD, LBU, LHU, LWU</text>
+  <rect x="565.0" y="372.0" width="250.0" height="62.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="690.0" y="382.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hazard &amp; Pipeline Interlocks (rv_mem.v:55-62):</text>
+  <text x="690.0" y="392.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- `mem_stall = mem_active &amp;&amp; (mstate != MS_DONE)`</text>
+  <text x="690.0" y="403.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Freezes Fetch, Decode, Execute during transfer</text>
+  <text x="690.0" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- `fwd_mem_valid = valid_out &amp;&amp; reg_write_out &amp;&amp; !mem_active`</text>
+  <text x="690.0" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Prevents forwarding stale data during in-flight read</text>
+  <text x="35.0" y="470.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. Synthesizable RTL in backend/rv_mem/rv_mem.v implements a 2-state active FSM (MS_IDLE and MS_DATA).</text>
+  <text x="35.0" y="482.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Ghost writeback guard: valid_out is explicitly held at 1'b0 while transactions fly to prevent premature WB latching.</text>
 </svg>

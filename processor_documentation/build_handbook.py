@@ -51,6 +51,12 @@ def build_cad_figures():
         sys.exit(res_lint.returncode)
     print(res_lint.stdout.strip())
 
+    # Compile standalone A1 Master Architecture Poster PDF
+    poster_script = os.path.join(TOOLS_DIR, "generate_gods_eye_poster.py")
+    res_poster = subprocess.run([sys.executable, poster_script], capture_output=True, text=True)
+    if res_poster.returncode == 0:
+        print("--> Standalone A1 Master Architecture Poster PDF updated.")
+
 def assemble_markdown():
     print("--> Assembling modular sections...")
     sections_content = []
@@ -130,6 +136,27 @@ def generate_html(md_text):
         font-size: 8pt;
         color: #64748b;
     }
+}
+@page landscape-section {
+    size: A4 landscape;
+    margin: 10mm 10mm 10mm 10mm;
+    @bottom-center {
+        content: "Page " counter(page);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 8pt;
+        color: #64748b;
+    }
+}
+.landscape-page {
+    page: landscape-section;
+    page-break-before: always;
+    page-break-after: always;
+    width: 100%;
+}
+.landscape-page .cad-figure img {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
 }
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;

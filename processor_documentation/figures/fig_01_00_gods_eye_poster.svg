@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2380 1680" width="2380" height="1680">
+  <defs>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="arrow-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#000000" />
+    </marker>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4">
+      <circle cx="5" cy="5" r="4" fill="#000000" />
+    </marker>
+
+  </defs>
+  <!-- Background -->
+  <rect x="0" y="0" width="2380" height="1680" fill="#ffffff" />
+  
+  <!-- CAD Diagram Content -->
+  <text x="40.0" y="24.0" font-family="Arial, Helvetica, sans-serif" font-size="13.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SMVDU TITAN-X MICROPROCESSOR — IMPLEMENTATION MASTER BLUEPRINT</text>
+  <text x="1190.0" y="24.0" font-family="Arial, Helvetica, sans-serif" font-size="11.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">64-BIT HETEROGENEOUS APPLICATION PROCESSOR ARCHITECTURE</text>
+  <text x="2340.0" y="24.0" font-family="Arial, Helvetica, sans-serif" font-size="10.0pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">TI TMS320C6454 SCHEMATIC SPECIFICATION | SHEET 1 OF 1</text>
+  <line x1="40.0" y1="34.0" x2="2340.0" y2="34.0" stroke="#000000" stroke-width="1.5" />
+  <text x="40.0" y="48.0" font-family="Arial, Helvetica, sans-serif" font-size="9.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Figure 1-0. God's-Eye Master Architecture Blueprint: Quad-Core RV64IMAFDCX Cluster, 15x9 AXI4 Crossbar Backbone, 2GB DDR4 Memory Subsystem, APB Matrix, and Package I/O Interface</text>
+  <rect x="160.0" y="65.0" width="2060.0" height="1485.0" fill="#ffffff" stroke="#000000" stroke-width="2.0" />
+  <text x="2206.0" y="80.0" font-family="Arial, Helvetica, sans-serif" font-size="10.0pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">TITAN-X SoC (FCBGA-1156 Package)</text>
+  <text x="2206.0" y="92.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#334155">SMVDU VLSI Design Labs | 28nm HPM CMOS | 100 MHz Core / 1.2 GHz DDR4</text>
+  <rect x="25.0" y="85.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="140.0,96.5 136.0,108.0 140.0,119.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="82.5" y="98.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR4 DQ/DQS</text>
+  <text x="82.5" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64b DQ + 8x Diff DQS</text>
+  <text x="82.5" y="117.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2400 MT/s Single-Rank</text>
+  <polyline points="140.0,108.0 160.0,108.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="146.0" y="103.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="146.5" y1="112.5" x2="153.5" y2="103.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="139.8" y="95.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="150.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/72</text>
+  <rect x="25.0" y="145.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="140.0,156.5 136.0,168.0 140.0,179.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="82.5" y="158.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DDR4 ADDR/CMD</text>
+  <text x="82.5" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ADDR[15:0], BA[2:0], BG[1:0]</text>
+  <text x="82.5" y="177.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RAS/CAS/WE/CK/CKE/CS/ODT</text>
+  <polyline points="140.0,168.0 160.0,168.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="146.0" y="163.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="146.5" y1="172.5" x2="153.5" y2="163.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="139.8" y="155.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="150.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/28</text>
+  <rect x="25.0" y="205.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="140.0,216.5 136.0,228.0 140.0,239.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="82.5" y="218.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">System Clocks</text>
+  <text x="82.5" y="228.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">clk (100MHz), rtc_clk (32kHz)</text>
+  <text x="82.5" y="237.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">pipe_clk (250M), eth_clk (125M)</text>
+  <polyline points="140.0,228.0 160.0,228.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="146.0" y="223.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="146.5" y1="232.5" x2="153.5" y2="223.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="139.8" y="215.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="150.0" y="220.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/10</text>
+  <rect x="25.0" y="265.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="140.0,276.5 136.0,288.0 140.0,299.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="82.5" y="278.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Reset Tree</text>
+  <text x="82.5" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">rst_n (Async Global Active-Low)</text>
+  <text x="82.5" y="297.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2-FF Deassertion Tree</text>
+  <polyline points="140.0,288.0 160.0,288.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="146.0" y="283.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="146.5" y1="292.5" x2="153.5" y2="283.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="142.5" y="275.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="150.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/2</text>
+  <rect x="25.0" y="325.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="140.0,336.5 136.0,348.0 140.0,359.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="82.5" y="338.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">JTAG IEEE 1149.1</text>
+  <text x="82.5" y="348.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">TCK, TMS, TDI, TDO, TRST_n</text>
+  <text x="82.5" y="357.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Boundary Scan TAP</text>
+  <polyline points="140.0,348.0 160.0,348.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="146.0" y="343.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="146.5" y1="352.5" x2="153.5" y2="343.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="142.5" y="335.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="150.0" y="340.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/5</text>
+  <rect x="2240.0" y="85.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="2240.0,96.5 2244.0,108.0 2240.0,119.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="2297.5" y="98.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">HDMI 1.4b Sink</text>
+  <text x="2297.5" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">4x Diff TMDS Lanes (8 Pins)</text>
+  <text x="2297.5" y="117.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">1080p60 Pixel Pipeline</text>
+  <polyline points="2220.0,108.0 2240.0,108.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="2226.0" y="103.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2226.5" y1="112.5" x2="2233.5" y2="103.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="2222.5" y="95.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2230.0" y="100.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/8</text>
+  <rect x="2240.0" y="145.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="2240.0,156.5 2244.0,168.0 2240.0,179.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="2297.5" y="158.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MIPI CSI-2 Camera</text>
+  <text x="2297.5" y="168.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2-Lane D-PHY RX (6 Pins)</text>
+  <text x="2297.5" y="177.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">1.2 Gbps/Lane Sensor Ingest</text>
+  <polyline points="2220.0,168.0 2240.0,168.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="2226.0" y="163.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2226.5" y1="172.5" x2="2233.5" y2="163.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="2222.5" y="155.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2230.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/6</text>
+  <rect x="2240.0" y="205.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="2240.0,216.5 2244.0,228.0 2240.0,239.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="2297.5" y="218.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PCIe Gen3 x1 PHY</text>
+  <text x="2297.5" y="228.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">1x Diff TX/RX Pairs (4 Pins)</text>
+  <text x="2297.5" y="237.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">5.0 / 8.0 GT/s Root Complex</text>
+  <polyline points="2220.0,228.0 2240.0,228.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="2226.0" y="223.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2226.5" y1="232.5" x2="2233.5" y2="223.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="2222.5" y="215.0" width="15.0" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2230.0" y="220.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/4</text>
+  <rect x="2240.0" y="265.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="2240.0,276.5 2244.0,288.0 2240.0,299.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="2297.5" y="278.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">RGMII Ethernet</text>
+  <text x="2297.5" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">12 Pins TX/RX Data &amp; Clocks</text>
+  <text x="2297.5" y="297.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">1000BASE-T Gigabit PHY</text>
+  <polyline points="2220.0,288.0 2240.0,288.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="2226.0" y="283.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2226.5" y1="292.5" x2="2233.5" y2="283.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="2219.8" y="275.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2230.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/12</text>
+  <rect x="2240.0" y="325.0" width="115.0" height="46.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <polyline points="2240.0,336.5 2244.0,348.0 2240.0,359.5" fill="none" stroke="#000000" stroke-width="1.0" />
+  <text x="2297.5" y="338.8" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">USB 2.0 ULPI PHY</text>
+  <text x="2297.5" y="348.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">12-Pin UTMI+ Low-Pin Interface</text>
+  <text x="2297.5" y="357.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">480 Mbps High-Speed OTG</text>
+  <polyline points="2220.0,348.0 2240.0,348.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="2226.0" y="343.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2226.5" y1="352.5" x2="2233.5" y2="343.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="2219.8" y="335.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2230.0" y="340.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/12</text>
+  <rect x="280.0" y="1570.0" width="160.0" height="44.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="360.0" y="1582.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5x 16550 UART</text>
+  <text x="360.0" y="1592.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">uart_tx[4:0] / uart_rx[4:0]</text>
+  <text x="360.0" y="1601.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RS-232/485 Drivers</text>
+  <polyline points="360.0,1550.0 360.0,1570.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="580.0" y="1570.0" width="160.0" height="44.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="660.0" y="1582.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2x CAN 2.0B</text>
+  <text x="660.0" y="1592.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">can_tx[1:0] / can_rx[1:0]</text>
+  <text x="660.0" y="1601.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ISO 11898 Transceivers</text>
+  <polyline points="660.0,1550.0 660.0,1570.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="880.0" y="1570.0" width="160.0" height="44.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="960.0" y="1582.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">SPI / I2C Bus</text>
+  <text x="960.0" y="1592.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Master/Slave Sensor Header</text>
+  <text x="960.0" y="1601.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">100 kHz / 400 kHz / 20 MHz</text>
+  <polyline points="960.0,1550.0 960.0,1570.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="1180.0" y="1570.0" width="160.0" height="44.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="1260.0" y="1582.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">32-Bit GPIO Bank</text>
+  <text x="1260.0" y="1592.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Configurable Pull-Up/Down</text>
+  <text x="1260.0" y="1601.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Level-Shifter Buffers</text>
+  <polyline points="1260.0,1550.0 1260.0,1570.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="1480.0" y="1570.0" width="160.0" height="44.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="1560.0" y="1582.8" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">System Timers</text>
+  <text x="1560.0" y="1592.0" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">5x Hart Timer IRQ Lines</text>
+  <text x="1560.0" y="1601.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RTC 32.768 kHz Reference</text>
+  <polyline points="1560.0,1550.0 1560.0,1570.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" marker-start="url(#arrow-rev)" />
+  <rect x="180.0" y="85.0" width="450.0" height="280.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="190.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">MODULAR STANDALONE IP LIBRARY [Bypassed in Active Datapath]</text>
+  <text x="195.0" y="112.0" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#475569">Verified Standalone Blocks (Synthesized for silicon area &amp; gate validation):</text>
+  <rect x="195.0" y="125.0" width="420.0" height="95.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="195.0" y1="171.0" x2="615.0" y2="171.0" stroke="#000000" stroke-width="1.0" />
+  <text x="405.0" y="137.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Shared L2 Cache Subsystem (`l2_cache_top.v`)</text>
+  <text x="405.0" y="147.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Geometry: 2MB Total Capacity | 16-Way Set-Associative | 64-Byte Cache Line</text>
+  <text x="405.0" y="156.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Architecture: 2048 Sets | 4x 512KB Independent SRAM Banks | 4 L1 Snoop Filters</text>
+  <text x="405.0" y="166.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Coherence: Full Hardware MESI Coherence Directory with Back-Invalidation</text>
+  <rect x="205.0" y="178.0" width="95.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="252.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Bank 0 (512KB)</text>
+  <text x="252.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">sram_512kx8</text>
+  <rect x="308.0" y="178.0" width="95.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="355.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Bank 1 (512KB)</text>
+  <text x="355.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">sram_512kx8</text>
+  <rect x="411.0" y="178.0" width="95.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="458.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Bank 2 (512KB)</text>
+  <text x="458.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">sram_512kx8</text>
+  <rect x="514.0" y="178.0" width="95.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="561.5" y="189.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Bank 3 (512KB)</text>
+  <text x="561.5" y="201.0" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">sram_512kx8</text>
+  <rect x="195.0" y="230.0" width="205.0" height="54.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="297.5" y="241.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">L1 Modular Caches (32KB)</text>
+  <text x="297.5" y="251.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 32KB 4-Way I-Cache (64B lines)</text>
+  <text x="297.5" y="262.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 32KB 4-Way D-Cache (Write-Back)</text>
+  <text x="297.5" y="272.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">[rv_icache.v, rv_dcache.v]</text>
+  <rect x="410.0" y="230.0" width="205.0" height="54.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="512.5" y="241.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Sv39 MMU &amp; RV64 FPU</text>
+  <text x="512.5" y="251.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 3-Level Hardware Page Walker</text>
+  <text x="512.5" y="262.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 64-Entry Fully-Assoc TLB</text>
+  <text x="512.5" y="272.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- IEEE 754-2008 Double FPU</text>
+  <rect x="195.0" y="294.0" width="420.0" height="58.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="307.2" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Architectural Demarcation &amp; Integration Notice:</text>
+  <text x="405.0" y="317.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">In active synthesizable baseline (titan_x_top.v), cores connect directly to AXI4 Master ports</text>
+  <text x="405.0" y="328.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M0..M9 in uncached single-beat mode. The L2 cache is instantiated for gate validation with clk/rst only.</text>
+  <text x="405.0" y="338.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">No functional AXI snoop or crossbar datapath wires connect to L2 in active mode.</text>
+  <rect x="660.0" y="85.0" width="1530.0" height="485.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="670.0" y="99.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">HETEROGENEOUS MULTI-CORE PROCESSING CLUSTER (`titan_x_top.v`)</text>
+  <rect x="680.0" y="110.0" width="1490.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="680.0" y1="136.0" x2="2170.0" y2="136.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1425.0" y="122.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Platform-Level Interrupt Controller (PLIC) &amp; Core-Local Interruptor (CLINT)</text>
+  <text x="1425.0" y="132.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">186 External Gateway Sources | 10 Context Targets (M/S Mode per Core) | 5x Hardware Timer Compare Channels (`timer_irq[0..4]`)</text>
+  <rect x="680.0" y="168.0" width="280.0" height="385.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="680.0" y1="214.0" x2="960.0" y2="214.0" stroke="#000000" stroke-width="1.0" />
+  <text x="820.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hart 0 (Core 0)</text>
+  <text x="820.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RV64IMAFDCX App Master</text>
+  <text x="820.0" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M0: Fetch | M4: Data (Active)</text>
+  <text x="820.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Reset PC: 0x1000_0000</text>
+  <rect x="690.0" y="222.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 1: Instruction Fetch (`rv_fetch.v`)</text>
+  <text x="820.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC Gen | 32-bit Fetch Buffer | Direct AXI4-M</text>
+  <rect x="690.0" y="262.0" width="260.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 2: Decode &amp; RegFile (`rv_decode.v`)</text>
+  <text x="820.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32x 64-bit GPRs (x0..x31) | Imm Gen (R,I,S,B,U,J)</text>
+  <rect x="690.0" y="308.0" width="260.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 3: Execute Complex (`rv_execute.v`)</text>
+  <text x="820.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-bit ALU | Radix-4 Mult (3-cyc) | Restoring Div (64-cyc)</text>
+  <text x="820.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Branch Evaluation -&gt; flush_raw Flush Trigger</text>
+  <rect x="690.0" y="362.0" width="260.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="371.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 4: Memory Unit (`rv_mem.v`)</text>
+  <text x="820.0" y="381.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesizable 2-State AXI4 FSM (MS_IDLE, MS_DATA)</text>
+  <text x="820.0" y="392.2" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">wstrb Byte Strobe Shift | extend_load Dynamic Alignment</text>
+  <text x="820.0" y="402.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stall Generation: `mem_stall` -&gt; Pipeline Freeze</text>
+  <rect x="690.0" y="418.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 5: Write-Back Commit</text>
+  <text x="820.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Register File Write Mux | CSR Update | Exception Latch</text>
+  <rect x="690.0" y="458.0" width="260.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="820.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Bus Ports:</text>
+  <text x="820.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fetch: Master Port M0 | Data: Master Port M4</text>
+  <polyline points="740.0,488.0 740.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="736.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="736.5" y1="551.0" x2="743.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="746.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="748.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="736.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M0</text>
+  <polyline points="880.0,488.0 880.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="876.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="876.5" y1="551.0" x2="883.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="886.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="888.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="884.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M4</text>
+  <rect x="980.0" y="168.0" width="280.0" height="385.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="980.0" y1="214.0" x2="1260.0" y2="214.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1120.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hart 1 (Core 1)</text>
+  <text x="1120.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RV64IM Compute Hart</text>
+  <text x="1120.0" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M1: Fetch | M5: Data (Active)</text>
+  <text x="1120.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">WFI Parked at Boot</text>
+  <rect x="990.0" y="222.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 1: Instruction Fetch (`rv_fetch.v`)</text>
+  <text x="1120.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC Gen | 32-bit Fetch Buffer | Direct AXI4-M</text>
+  <rect x="990.0" y="262.0" width="260.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 2: Decode &amp; RegFile (`rv_decode.v`)</text>
+  <text x="1120.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32x 64-bit GPRs (x0..x31) | Imm Gen (R,I,S,B,U,J)</text>
+  <rect x="990.0" y="308.0" width="260.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 3: Execute Complex (`rv_execute.v`)</text>
+  <text x="1120.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-bit ALU | Radix-4 Mult (3-cyc) | Restoring Div (64-cyc)</text>
+  <text x="1120.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Branch Evaluation -&gt; flush_raw Flush Trigger</text>
+  <rect x="990.0" y="362.0" width="260.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="371.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 4: Memory Unit (`rv_mem.v`)</text>
+  <text x="1120.0" y="381.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesizable 2-State AXI4 FSM (MS_IDLE, MS_DATA)</text>
+  <text x="1120.0" y="392.2" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">wstrb Byte Strobe Shift | extend_load Dynamic Alignment</text>
+  <text x="1120.0" y="402.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stall Generation: `mem_stall` -&gt; Pipeline Freeze</text>
+  <rect x="990.0" y="418.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 5: Write-Back Commit</text>
+  <text x="1120.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Register File Write Mux | CSR Update | Exception Latch</text>
+  <rect x="990.0" y="458.0" width="260.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1120.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Bus Ports:</text>
+  <text x="1120.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fetch: Master Port M1 | Data: Master Port M5</text>
+  <polyline points="1040.0,488.0 1040.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1036.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1036.5" y1="551.0" x2="1043.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1046.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1048.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1036.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M1</text>
+  <polyline points="1180.0,488.0 1180.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1176.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1176.5" y1="551.0" x2="1183.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1186.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1188.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1184.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M5</text>
+  <rect x="1280.0" y="168.0" width="280.0" height="385.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="1280.0" y1="214.0" x2="1560.0" y2="214.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1420.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hart 2 (Core 2)</text>
+  <text x="1420.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RV64IM Compute Hart</text>
+  <text x="1420.0" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M2: Fetch | M6: Data (Active)</text>
+  <text x="1420.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">WFI Parked at Boot</text>
+  <rect x="1290.0" y="222.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 1: Instruction Fetch (`rv_fetch.v`)</text>
+  <text x="1420.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC Gen | 32-bit Fetch Buffer | Direct AXI4-M</text>
+  <rect x="1290.0" y="262.0" width="260.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 2: Decode &amp; RegFile (`rv_decode.v`)</text>
+  <text x="1420.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32x 64-bit GPRs (x0..x31) | Imm Gen (R,I,S,B,U,J)</text>
+  <rect x="1290.0" y="308.0" width="260.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 3: Execute Complex (`rv_execute.v`)</text>
+  <text x="1420.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-bit ALU | Radix-4 Mult (3-cyc) | Restoring Div (64-cyc)</text>
+  <text x="1420.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Branch Evaluation -&gt; flush_raw Flush Trigger</text>
+  <rect x="1290.0" y="362.0" width="260.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="371.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 4: Memory Unit (`rv_mem.v`)</text>
+  <text x="1420.0" y="381.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesizable 2-State AXI4 FSM (MS_IDLE, MS_DATA)</text>
+  <text x="1420.0" y="392.2" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">wstrb Byte Strobe Shift | extend_load Dynamic Alignment</text>
+  <text x="1420.0" y="402.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stall Generation: `mem_stall` -&gt; Pipeline Freeze</text>
+  <rect x="1290.0" y="418.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 5: Write-Back Commit</text>
+  <text x="1420.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Register File Write Mux | CSR Update | Exception Latch</text>
+  <rect x="1290.0" y="458.0" width="260.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1420.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Bus Ports:</text>
+  <text x="1420.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fetch: Master Port M2 | Data: Master Port M6</text>
+  <polyline points="1340.0,488.0 1340.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1336.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1336.5" y1="551.0" x2="1343.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1346.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1348.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1336.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M2</text>
+  <polyline points="1480.0,488.0 1480.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1476.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1476.5" y1="551.0" x2="1483.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1486.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1488.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1484.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M6</text>
+  <rect x="1580.0" y="168.0" width="280.0" height="385.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="1580.0" y1="214.0" x2="1860.0" y2="214.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1720.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hart 3 (Core 3)</text>
+  <text x="1720.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RV64IM Compute Hart</text>
+  <text x="1720.0" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M3: Fetch | M7: Data (Active)</text>
+  <text x="1720.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">WFI Parked at Boot</text>
+  <rect x="1590.0" y="222.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 1: Instruction Fetch (`rv_fetch.v`)</text>
+  <text x="1720.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC Gen | 32-bit Fetch Buffer | Direct AXI4-M</text>
+  <rect x="1590.0" y="262.0" width="260.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 2: Decode &amp; RegFile (`rv_decode.v`)</text>
+  <text x="1720.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32x 64-bit GPRs (x0..x31) | Imm Gen (R,I,S,B,U,J)</text>
+  <rect x="1590.0" y="308.0" width="260.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 3: Execute Complex (`rv_execute.v`)</text>
+  <text x="1720.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-bit ALU | Radix-4 Mult (3-cyc) | Restoring Div (64-cyc)</text>
+  <text x="1720.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Branch Evaluation -&gt; flush_raw Flush Trigger</text>
+  <rect x="1590.0" y="362.0" width="260.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="371.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 4: Memory Unit (`rv_mem.v`)</text>
+  <text x="1720.0" y="381.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesizable 2-State AXI4 FSM (MS_IDLE, MS_DATA)</text>
+  <text x="1720.0" y="392.2" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">wstrb Byte Strobe Shift | extend_load Dynamic Alignment</text>
+  <text x="1720.0" y="402.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stall Generation: `mem_stall` -&gt; Pipeline Freeze</text>
+  <rect x="1590.0" y="418.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 5: Write-Back Commit</text>
+  <text x="1720.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Register File Write Mux | CSR Update | Exception Latch</text>
+  <rect x="1590.0" y="458.0" width="260.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1720.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Bus Ports:</text>
+  <text x="1720.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fetch: Master Port M3 | Data: Master Port M7</text>
+  <polyline points="1640.0,488.0 1640.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1636.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1636.5" y1="551.0" x2="1643.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1646.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1648.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1636.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M3</text>
+  <polyline points="1780.0,488.0 1780.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1776.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1776.5" y1="551.0" x2="1783.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1786.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1788.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1784.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M7</text>
+  <rect x="1880.0" y="168.0" width="280.0" height="385.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="1880.0" y1="214.0" x2="2160.0" y2="214.0" stroke="#000000" stroke-width="1.0" />
+  <text x="2020.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Hart 4 (Core 4)</text>
+  <text x="2020.0" y="190.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">RV64IMAC Supervisory Monitor</text>
+  <text x="2020.0" y="199.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">M8: Fetch | M9: Data (Active)</text>
+  <text x="2020.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Real-Time Telemetry &amp; Safety</text>
+  <rect x="1890.0" y="222.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="233.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 1: Instruction Fetch (`rv_fetch.v`)</text>
+  <text x="2020.0" y="245.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">PC Gen | 32-bit Fetch Buffer | Direct AXI4-M</text>
+  <rect x="1890.0" y="262.0" width="260.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 2: Decode &amp; RegFile (`rv_decode.v`)</text>
+  <text x="2020.0" y="288.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">32x 64-bit GPRs (x0..x31) | Imm Gen (R,I,S,B,U,J)</text>
+  <rect x="1890.0" y="308.0" width="260.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="320.0" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 3: Execute Complex (`rv_execute.v`)</text>
+  <text x="2020.0" y="332.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-bit ALU | Radix-4 Mult (3-cyc) | Restoring Div (64-cyc)</text>
+  <text x="2020.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Branch Evaluation -&gt; flush_raw Flush Trigger</text>
+  <rect x="1890.0" y="362.0" width="260.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="371.2" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 4: Memory Unit (`rv_mem.v`)</text>
+  <text x="2020.0" y="381.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Synthesizable 2-State AXI4 FSM (MS_IDLE, MS_DATA)</text>
+  <text x="2020.0" y="392.2" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">wstrb Byte Strobe Shift | extend_load Dynamic Alignment</text>
+  <text x="2020.0" y="402.8" font-family="Arial, Helvetica, sans-serif" font-size="5.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Stall Generation: `mem_stall` -&gt; Pipeline Freeze</text>
+  <rect x="1890.0" y="418.0" width="260.0" height="34.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="429.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Stage 5: Write-Back Commit</text>
+  <text x="2020.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Register File Write Mux | CSR Update | Exception Latch</text>
+  <rect x="1890.0" y="458.0" width="260.0" height="30.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2020.0" y="467.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Dual AXI4 Master Bus Ports:</text>
+  <text x="2020.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Fetch: Master Port M8 | Data: Master Port M9</text>
+  <polyline points="1940.0,488.0 1940.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1936.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1936.5" y1="551.0" x2="1943.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="1946.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1948.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1936.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="end" dominant-baseline="middle" fill="#000000">M8</text>
+  <polyline points="2080.0,488.0 2080.0,605.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="2076.0" y="541.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="2076.5" y1="551.0" x2="2083.5" y2="542.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="2086.0" y="541.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="2088.0" y="546.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="2084.0" y="580.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M9</text>
+  <rect x="660.0" y="605.0" width="1530.0" height="160.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="670.0" y="619.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">PRIMARY SWITCHED CENTRAL RESOURCE: AXI4 15M x 9S CROSSBAR INTERCONNECT (`axi4_crossbar.v`)</text>
+  <rect x="680.0" y="635.0" width="380.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="870.0" y="666.2" font-family="Arial, Helvetica, sans-serif" font-size="7.2pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 5-Channel Non-Blocking Matrix</text>
+  <text x="870.0" y="676.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Write Address Channel (AW)</text>
+  <text x="870.0" y="687.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Write Data Channel (W)</text>
+  <text x="870.0" y="697.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Write Response Channel (B)</text>
+  <text x="870.0" y="708.2" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read Address Channel (AR)</text>
+  <text x="870.0" y="718.8" font-family="Arial, Helvetica, sans-serif" font-size="6.0pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Read Data Channel (R)</text>
+  <rect x="1080.0" y="635.0" width="360.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1260.0" y="671.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Arbitration &amp; Flow Control Engine</text>
+  <text x="1260.0" y="682.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Round-Robin Fair Master Arbitration</text>
+  <text x="1260.0" y="692.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Dynamic Burst Chopping &amp; Serialization</text>
+  <text x="1260.0" y="703.0" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Independent Handshake Channels (VALID/READY)</text>
+  <text x="1260.0" y="713.5" font-family="Arial, Helvetica, sans-serif" font-size="5.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Formally Deadlock-Free Acyclic Dependency Graph</text>
+  <rect x="1460.0" y="635.0" width="420.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1670.0" y="666.2" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">40-Bit Physical Address Decoder Matrix (axi4_crossbar.v:111)</text>
+  <text x="1670.0" y="676.8" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- addr[39:31] == 9'h001 -&gt; Slave 0: DDR4 (2GB, 0x8000_0000 - 0xFFFF_FFFF)</text>
+  <text x="1670.0" y="687.2" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- addr[39:28] == 12'h040 -&gt; Slave 1: APB Bridge (256MB, 0x4000_0000 - 0x4FFF_FFFF)</text>
+  <text x="1670.0" y="697.8" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- addr[39:28] == 12'h010 -&gt; Slave 2: BootROM (256MB window, 0x1000_0000)</text>
+  <text x="1670.0" y="708.2" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- addr[39:28] == 12'h000 -&gt; Slave 3: L2 Aperture / DECERR (0x0000_0000)</text>
+  <text x="1670.0" y="718.8" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Unused / Default       -&gt; Slaves 4..8: DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)</text>
+  <rect x="1900.0" y="635.0" width="270.0" height="115.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="2035.0" y="671.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DECERR Trap Responders [gen_unused_axis]</text>
+  <text x="2035.0" y="682.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Active Slaves: S0 (DDR4), S1 (APB), S2 (ROM)</text>
+  <text x="2035.0" y="692.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Trapping Slaves: S3, S4, S5, S6, S7, S8</text>
+  <text x="2035.0" y="703.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Responds with AXI DECERR (2'b11) in 1 cycle</text>
+  <text x="2035.0" y="713.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Clean termination prevents interconnect lockup</text>
+  <polyline points="810.0,765.0 810.0,790.0 420.0,790.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="806.0" y="772.5" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="806.5" y1="782.0" x2="813.5" y2="773.0" stroke="#000000" stroke-width="1.2" />
+  <rect x="816.0" y="772.5" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="818.0" y="777.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="814.0" y="782.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Slave 0: DDR4 Controller (2GB Aperture: 0x8000_0000 to 0xFFFF_FFFF)</text>
+  <polyline points="1460.0,765.0 1460.0,835.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1456.0" y="795.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1456.5" y1="804.5" x2="1463.5" y2="795.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="1466.0" y="795.0" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1468.0" y="800.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1464.0" y="805.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Slave 1: AXI4-to-AHB/APB Bridge (0x4000_0000)</text>
+  <polyline points="1110.0,765.0 1110.0,815.0 420.0,815.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="1106.0" y="785.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="1106.5" y1="794.5" x2="1113.5" y2="785.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="1116.0" y="785.0" width="20.5" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="1118.0" y="790.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="1114.0" y="810.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">Slave 2: On-Chip BootROM (0x1000_0000)</text>
+  <rect x="180.0" y="395.0" width="450.0" height="685.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="190.0" y="409.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">2GB DDR4 SDRAM MEMORY SUBSYSTEM &amp; PHY (`ddr_ctrl_top.v`)</text>
+  <rect x="195.0" y="430.0" width="420.0" height="46.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="441.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4 Slave Interface &amp; Front-End Converter</text>
+  <text x="405.0" y="453.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Accepts 64-Bit Crossbar Slave 0 Transactions (0x8000_0000 - 0xFFFF_FFFF)</text>
+  <text x="405.0" y="465.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Single-Beat &amp; Incremental Burst Serialization (BL8 Support)</text>
+  <rect x="195.0" y="488.0" width="420.0" height="110.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="195.0" y1="534.0" x2="615.0" y2="534.0" stroke="#000000" stroke-width="1.0" />
+  <text x="405.0" y="500.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">32-Entry Command Scheduler (`ddr_scheduler.v`)</text>
+  <text x="405.0" y="510.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">16-Entry Read Command Queue | 16-Entry Write Command Queue</text>
+  <text x="405.0" y="519.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Read-Over-Write Priority Scheduling | Anti-Starvation Aging Counters</text>
+  <text x="405.0" y="529.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Out-of-Order Execution Window Maximizes DRAM Row-Buffer Hit Rates</text>
+  <rect x="210.0" y="542.0" width="185.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="302.5" y="558.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">16-Entry Read Queue</text>
+  <text x="302.5" y="570.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Critical-Word-First Dispatch</text>
+  <rect x="415.0" y="542.0" width="185.0" height="44.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="507.5" y="558.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">16-Entry Write Queue</text>
+  <text x="507.5" y="570.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Automatic Write Merging Engine</text>
+  <rect x="195.0" y="610.0" width="420.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="622.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">16-Bank State Tracker &amp; Page-Hit Conflict Predictor</text>
+  <text x="405.0" y="634.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Open-Page Optimization Policy | Bank Conflict Resolution Logic</text>
+  <text x="405.0" y="646.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Auto-Precharge Timing Generation | Active Row State Caching</text>
+  <rect x="195.0" y="670.0" width="420.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="680.2" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">JEDEC Timing Parameter Enforcement Engine (`ddr_timing_engine.v`)</text>
+  <text x="405.0" y="690.8" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tRCD = 13.75 ns (Row-to-Column) | tRP = 13.75 ns (Row Precharge)</text>
+  <text x="405.0" y="701.2" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tRAS = 32.00 ns (Row Active Time) | tCL = 13.75 ns (CAS Read Latency)</text>
+  <text x="405.0" y="711.8" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tREFI = 7.8 us Periodic Refresh Counters | tRFC = 350 ns Recovery</text>
+  <rect x="195.0" y="734.0" width="420.0" height="50.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="747.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">DFI 4.0 Physical Interface Layer (Command/Address/Data Phase Alignment)</text>
+  <text x="405.0" y="759.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">64-Bit SDR to 32-Bit DDR Serialization / De-Serialization</text>
+  <text x="405.0" y="771.0" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">ZQ Calibration &amp; Automatic Impedance Tuning Engine</text>
+  <rect x="195.0" y="796.0" width="420.0" height="100.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="195.0" y1="836.0" x2="615.0" y2="836.0" stroke="#000000" stroke-width="1.0" />
+  <text x="405.0" y="808.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">On-Chip Hardened DDR4 PHY (JEDEC Compliant)</text>
+  <text x="405.0" y="818.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Digital Delay-Locked Loops (DLL) | Read/Write DQS Centering Leveling</text>
+  <text x="405.0" y="827.5" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Programmable On-Die Termination (ODT) | Gate Training Logic</text>
+  <rect x="210.0" y="844.0" width="185.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="302.5" y="858.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Write Leveling Engine</text>
+  <text x="302.5" y="870.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tWLO Phase Adjustment</text>
+  <rect x="415.0" y="844.0" width="185.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="507.5" y="858.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Read DQS Centering Engine</text>
+  <text x="507.5" y="870.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">tDQSCK Strobe Alignment</text>
+  <rect x="195.0" y="915.0" width="420.0" height="45.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="925.5" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">On-Chip BootROM Module (`axi_rom.v`)</text>
+  <text x="405.0" y="937.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">256MB Window (0x1000_0000 - 0x1FFF_FFFF) | 64KB Hardened Mask ROM</text>
+  <text x="405.0" y="949.5" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Hart 0 Reset Entry Point: 0x1000_0000 | Firmware Execution &amp; Memory Init</text>
+  <rect x="195.0" y="975.0" width="420.0" height="85.0" fill="#f8fafc" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1003.7" font-family="Arial, Helvetica, sans-serif" font-size="7.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Off-Chip DDR4 SDRAM Physical Memory (2GB / 2 GiB Capacity)</text>
+  <text x="405.0" y="1012.9" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Physical Topology: 1x 16-Bit / 32-Bit Channel @ 1200 MHz (2400 MT/s Data Rate)</text>
+  <text x="405.0" y="1022.1" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Peak Theoretical Bandwidth: 9.6 GB/s | Burst Length: BL8 (64-Byte Line Access)</text>
+  <text x="405.0" y="1031.3" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Decoded directly from Crossbar Slave 0 (0x8000_0000 to 0xFFFF_FFFF)</text>
+  <rect x="660.0" y="835.0" width="1530.0" height="450.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="670.0" y="849.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SECONDARY SWITCHED SYSTEM: APB PERIPHERAL MATRIX &amp; SECURITY SUBSYSTEM (`axi4_to_ahb.v`)</text>
+  <rect x="680.0" y="865.0" width="1490.0" height="46.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="680.0" y1="889.0" x2="2170.0" y2="889.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1425.0" y="877.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AXI4-to-AHB Bridge &amp; Synchronous APB Bridge Protocol Converter (`axi4_to_ahb.v`)</text>
+  <text x="1425.0" y="887.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Converts 64-Bit AXI4 Transactions to 32-Bit APB Bus (0x4000_0000 - 0x4FFF_FFFF) | Clock Domain Crossing: 100 MHz AXI4 to 50 MHz APB</text>
+  <rect x="680.0" y="923.0" width="350.0" height="68.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="855.0" y="936.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">5x 16550 Industrial UARTs (`uart_16550.v`)</text>
+  <text x="855.0" y="946.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- UART0 (0x4000_0000) .. UART4 (0x4000_4000)</text>
+  <text x="855.0" y="957.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 16-Byte TX/RX Hardware FIFO Buffers</text>
+  <text x="855.0" y="967.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Programmable Baud Rate Generator &amp; Flow Control</text>
+  <text x="855.0" y="978.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Level-Sensitive Interrupts to PLIC[24:20]</text>
+  <rect x="1055.0" y="923.0" width="350.0" height="68.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1230.0" y="936.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">2x High-Reliability CAN 2.0B Controllers (`can_controller.v`)</text>
+  <text x="1230.0" y="946.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- CAN0 (0x4000_B000) &amp; CAN1 (0x4000_C000)</text>
+  <text x="1230.0" y="957.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 32 Mailbox Message Filters &amp; Priority Arbiter</text>
+  <text x="1230.0" y="967.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ISO 11898-1 Standard Conformance Engine</text>
+  <text x="1230.0" y="978.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Message Receive Interrupts to PLIC[26:25]</text>
+  <rect x="1430.0" y="923.0" width="350.0" height="68.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1605.0" y="936.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Real-Time Clock &amp; Multi-Hart Timers (`rtc.v`)</text>
+  <text x="1605.0" y="946.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Base Address: 0x4001_0000 (32.768 kHz Reference)</text>
+  <text x="1605.0" y="957.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 2-FF CDC Metastability Synchronizer to 100 MHz</text>
+  <text x="1605.0" y="967.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 5 Independent 64-Bit Compare Registers</text>
+  <text x="1605.0" y="978.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Generates Dedicated Hart Interrupts: `timer_irq[0..4]`</text>
+  <rect x="1805.0" y="923.0" width="365.0" height="68.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1987.5" y="936.0" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">System Control &amp; Power Management Units</text>
+  <text x="1987.5" y="946.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Phase-Locked Loops: PLL1 (CPU), PLL2 (DDR), PLL3 (Pix)</text>
+  <text x="1987.5" y="957.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Reset Synchronizer Trees (`rst_sync.v`) with 2-FF Deassertion</text>
+  <text x="1987.5" y="967.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Clock Gating Cells &amp; Dynamic Power Optimization</text>
+  <text x="1987.5" y="978.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Hardware Cold-Boot Sequencer &amp; Multi-Hart Parking Logic</text>
+  <rect x="680.0" y="1005.0" width="1490.0" height="120.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="690.0" y="1019.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">HARDWARE SECURITY ENCLAVE &amp; CRYPTOGRAPHIC ACCELERATORS</text>
+  <rect x="700.0" y="1030.0" width="330.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="865.0" y="1043.8" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">AES-256 Symmetric Encryption Engine (`aes_engine.v`)</text>
+  <text x="865.0" y="1054.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Base: 0x4008_0000 | PLIC IRQ 11</text>
+  <text x="865.0" y="1064.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 14-Round Pipelined Hardware Datapath</text>
+  <text x="865.0" y="1075.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- SubBytes, ShiftRows, MixColumns, AddRoundKey</text>
+  <text x="865.0" y="1085.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Automatic Round Key Expansion Engine</text>
+  <text x="865.0" y="1096.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Throughput: 1.6 Gbps @ 100 MHz Clock</text>
+  <rect x="1055.0" y="1030.0" width="330.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1220.0" y="1043.8" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">NIST SP800-90A DRBG &amp; TRNG (`drbg.v`)</text>
+  <text x="1220.0" y="1054.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Base: 0x4007_0000 | PLIC IRQ 10</text>
+  <text x="1220.0" y="1064.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- CTR_DRBG State Machine with AES Core</text>
+  <text x="1220.0" y="1075.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- 128-Bit TRNG Entropy Seed Harvester</text>
+  <text x="1220.0" y="1085.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Prediction Resistance &amp; Periodic Reseed Timer</text>
+  <text x="1220.0" y="1096.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- High-Assurance Cryptographic Randomness</text>
+  <rect x="1410.0" y="1030.0" width="350.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1585.0" y="1049.0" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Embedded Non-Volatile Memory Controller (`envm_ctrl.v`)</text>
+  <text x="1585.0" y="1059.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Base: 0x4009_0000 | 128KB On-Chip eNVM Array</text>
+  <text x="1585.0" y="1070.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Secure Hardware Key Storage &amp; Device ID</text>
+  <text x="1585.0" y="1080.5" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ECC Single-Error-Correct / Double-Error-Detect</text>
+  <text x="1585.0" y="1091.0" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Write-Protection &amp; Zeroization Controls</text>
+  <rect x="1785.0" y="1030.0" width="365.0" height="80.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1967.5" y="1043.8" font-family="Arial, Helvetica, sans-serif" font-size="6.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Autonomous Secure Boot Engine (`secure_boot.v`)</text>
+  <text x="1967.5" y="1054.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Base: 0x400A_0000 | Hardware Boot Sequencer</text>
+  <text x="1967.5" y="1064.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Cryptographic Hash &amp; Signature Verification</text>
+  <text x="1967.5" y="1075.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Enforces Hardware Root-of-Trust (RoT)</text>
+  <text x="1967.5" y="1085.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Generates Global `boot_pass` / `boot_fail` Status</text>
+  <text x="1967.5" y="1096.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Gates Core System Resets (`core_rst_n = rst_n &amp; boot_pass`)</text>
+  <rect x="680.0" y="1140.0" width="350.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="855.0" y="1151.8" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Gigabit Ethernet MAC CSRs (0x4002_0000)</text>
+  <text x="855.0" y="1162.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- DMA Ring Buffer Descriptors &amp; Status Regs</text>
+  <text x="855.0" y="1172.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MDIO Management Interface to External PHY</text>
+  <text x="855.0" y="1183.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PLIC Interrupt Line: `plic_irq[27]`</text>
+  <rect x="1055.0" y="1140.0" width="350.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1230.0" y="1151.8" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">USB 2.0 OTG CSRs (0x4003_0000)</text>
+  <text x="1230.0" y="1162.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Endpoint Configuration (EP0..EP7) &amp; FIFO Watermarks</text>
+  <text x="1230.0" y="1172.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- OTG Session Request (SRP) &amp; Host Negotiation (HNP)</text>
+  <text x="1230.0" y="1183.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PLIC Interrupt Line: `plic_irq[28]`</text>
+  <rect x="1430.0" y="1140.0" width="350.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1605.0" y="1151.8" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MIPI CSI-2 &amp; ISP Pipeline CSRs (0x4004_0000, 0x4005_0000)</text>
+  <text x="1605.0" y="1162.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- D-PHY Lane Calibration &amp; Frame Packet Decoder</text>
+  <text x="1605.0" y="1172.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Bayer Demosaic, Gamma, Color Space Correction CSRs</text>
+  <text x="1605.0" y="1183.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AXI-Stream Video Pipeline Control Regs</text>
+  <rect x="1805.0" y="1140.0" width="365.0" height="55.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1987.5" y="1151.8" font-family="Arial, Helvetica, sans-serif" font-size="6.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">HDMI 1.4b Display CSRs (0x4006_0000)</text>
+  <text x="1987.5" y="1162.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Timing Generator (Hsync, Vsync, Active Video Blanking)</text>
+  <text x="1987.5" y="1172.8" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- TMDS 10:1 Serialization PHY Configuration</text>
+  <text x="1987.5" y="1183.2" font-family="Arial, Helvetica, sans-serif" font-size="5.3999999999999995pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Pixel Clock: 74.25 MHz | TMDS Clock: 371.25 MHz</text>
+  <rect x="680.0" y="1210.0" width="1490.0" height="48.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="1425.0" y="1218.2" font-family="Arial, Helvetica, sans-serif" font-size="6.3pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Summary of APB Slave Aperture Decodes (titan_x_top.v:400-438):</text>
+  <text x="1425.0" y="1228.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">0x4000_0000: UART0 | 0x4000_1000: UART1 | 0x4000_2000: UART2 | 0x4000_3000: UART3 | 0x4000_4000: UART4 | 0x4001_0000: RTC/Timers</text>
+  <text x="1425.0" y="1239.2" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">0x4002_0000: GEM MAC | 0x4003_0000: USB OTG | 0x4004_0000: MIPI RX | 0x4005_0000: ISP Top | 0x4006_0000: HDMI TX | 0x4007_0000: DRBG</text>
+  <text x="1425.0" y="1249.8" font-family="Arial, Helvetica, sans-serif" font-size="5.1pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">0x4008_0000: AES Engine | 0x4009_0000: eNVM Ctrl | 0x400A_0000: Secure Boot | 0x400B_0000: CAN0 | 0x400C_0000: CAN1</text>
+  <rect x="180.0" y="1100.0" width="450.0" height="430.0" fill="#fcfcfc" stroke="#000000" stroke-width="1.2" stroke-dasharray="6,4" />
+  <text x="190.0" y="1114.0" font-family="Arial, Helvetica, sans-serif" font-size="8.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">HIGH-SPEED AUXILIARY &amp; DMA ENGINES</text>
+  <rect x="195.0" y="1130.0" width="420.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1140.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Gigabit Ethernet MAC (`gem_ethernet.v`)</text>
+  <text x="405.0" y="1150.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AXI4 DMA Master M10: Direct Memory Access to DDR4 &amp; SRAM</text>
+  <text x="405.0" y="1161.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Independent TX/RX FIFOs | IEEE 802.3 RGMII PHY Interface</text>
+  <text x="405.0" y="1171.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- MDIO Management Interface | PLIC IRQ 27</text>
+  <polyline points="615.0,1156.0 640.0,1156.0 640.0,680.0 660.0,680.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="623.5" y="1151.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="624.0" y1="1160.5" x2="631.0" y2="1151.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="617.2" y="1143.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="627.5" y="1148.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="645.0" y="1000.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M10: GEM DMA</text>
+  <rect x="195.0" y="1195.0" width="420.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1205.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">PCIe Gen3 x1 Controller (`pcie_top.v`)</text>
+  <text x="405.0" y="1215.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AXI4 DMA Master M11: Scatter-Gather DMA Ingest Engine</text>
+  <text x="405.0" y="1226.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- PIPE 3.0 PHY Interface @ 250 MHz (pipe_clk)</text>
+  <text x="405.0" y="1236.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ECAM Configuration Space &amp; Inbound/Outbound TLPs</text>
+  <polyline points="615.0,1221.0 645.0,1221.0 645.0,695.0 660.0,695.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="626.0" y="1216.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="626.5" y1="1225.5" x2="633.5" y2="1216.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="619.8" y="1208.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="630.0" y="1213.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="650.0" y="1050.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M11: PCIe DMA</text>
+  <rect x="195.0" y="1260.0" width="420.0" height="52.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1270.2" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">USB 2.0 High-Speed OTG Controller (`usb_otg.v`)</text>
+  <text x="405.0" y="1280.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- AXI4 DMA Master M12: Scatter-Gather Descriptor Ingest</text>
+  <text x="405.0" y="1291.2" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- ULPI Interface @ 60 MHz (ulpi_clk) | 480 Mbps High-Speed</text>
+  <text x="405.0" y="1301.8" font-family="Arial, Helvetica, sans-serif" font-size="5.6pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">- Endpoints EP0..EP7 Support | PLIC IRQ 28</text>
+  <polyline points="615.0,1286.0 650.0,1286.0 650.0,710.0 660.0,710.0" fill="none" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)" />
+  <rect x="628.5" y="1281.0" width="8.0" height="10.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <line x1="629.0" y1="1290.5" x2="636.0" y2="1281.5" stroke="#000000" stroke-width="1.2" />
+  <rect x="622.2" y="1273.0" width="20.5" height="9.0" fill="#ffffff" stroke="none" stroke-width="1.2" />
+  <text x="632.5" y="1278.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">/64</text>
+  <text x="655.0" y="1100.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">M12: USB DMA</text>
+  <rect x="195.0" y="1325.0" width="420.0" height="190.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <line x1="195.0" y1="1359.0" x2="615.0" y2="1359.0" stroke="#000000" stroke-width="1.0" />
+  <text x="405.0" y="1337.0" font-family="Arial, Helvetica, sans-serif" font-size="7.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">High-Definition Video Ingest &amp; Display Subsystem</text>
+  <text x="405.0" y="1347.0" font-family="Arial, Helvetica, sans-serif" font-size="6.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Full 1080p60 Hardware Pipeline: MIPI CSI-2 RX -&gt; ISP Pipeline -&gt; HDMI 1.4b TX</text>
+  <rect x="210.0" y="1368.0" width="390.0" height="36.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1380.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">MIPI CSI-2 Receiver (`mipi_csi2_rx.v`)</text>
+  <text x="405.0" y="1392.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">2-Lane D-PHY RX | Packet Unpacker | AXI-Stream Out</text>
+  <rect x="210.0" y="1412.0" width="390.0" height="40.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1426.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">Image Signal Processor (`isp_pipeline.v`)</text>
+  <text x="405.0" y="1438.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">Bayer Demosaic | 2D Spatial Filter | Color Matrix | Auto Exposure</text>
+  <rect x="210.0" y="1460.0" width="390.0" height="42.0" fill="#ffffff" stroke="#000000" stroke-width="1.2" />
+  <text x="405.0" y="1475.0" font-family="Arial, Helvetica, sans-serif" font-size="6.4pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">HDMI 1.4b Serializer (`hdmi_ctrl.v`)</text>
+  <text x="405.0" y="1487.0" font-family="Arial, Helvetica, sans-serif" font-size="5.2pt" font-weight="normal" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#334155">TMDS Encoder (8b/10b) | 10:1 Shift Register | Diff Buffers (8 Pins)</text>
+  <text x="660.0" y="1300.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">A. DDR4 aperture spans exactly 2 GB (0x8000_0000 - 0xFFFF_FFFF), decoded directly by crossbar bit 31 (axi4_crossbar.v:111).</text>
+  <text x="660.0" y="1312.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">B. Crossbar routes Slave 0 to DDR4, Slave 1 to APB Bridge, Slave 2 to BootROM, and Slaves 3-8 to DECERR responders (2'b11).</text>
+  <text x="660.0" y="1325.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">C. In active monolithic baseline (titan_x_top.v), cores connect directly to AXI4 crossbar in uncached single-beat mode.</text>
+  <text x="660.0" y="1337.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">D. L2 Cache (2MB, 16-way set-associative, 4x 512KB banks) and L1 caches exist as verified standalone IP library modules.</text>
+  <text x="660.0" y="1350.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">E. Load/Store Unit implements a synthesizable 2-state active FSM (MS_IDLE, MS_DATA) with dynamic lane shift and mem_stall.</text>
+  <text x="660.0" y="1362.5" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#1e293b">F. Control hazards evaluate in EX stage, asserting flush_raw = branch_taken || exception to flush exactly 2 clock cycles.</text>
+  <rect x="1680.0" y="1375.0" width="510.0" height="155.0" fill="#ffffff" stroke="#000000" stroke-width="1.5" />
+  <line x1="1680.0" y1="1405.0" x2="2190.0" y2="1405.0" stroke="#000000" stroke-width="1.0" />
+  <line x1="1680.0" y1="1435.0" x2="2190.0" y2="1435.0" stroke="#000000" stroke-width="1.0" />
+  <line x1="1680.0" y1="1465.0" x2="2190.0" y2="1465.0" stroke="#000000" stroke-width="1.0" />
+  <line x1="1930.0" y1="1465.0" x2="1930.0" y2="1530.0" stroke="#000000" stroke-width="1.0" />
+  <text x="1935.0" y="1390.0" font-family="Arial, Helvetica, sans-serif" font-size="8.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">SHRI MATA VAISHNO DEVI UNIVERSITY — VLSI DESIGN LABS</text>
+  <text x="1935.0" y="1420.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#0369a1">TITAN-X 64-BIT HETEROGENEOUS APPLICATION SOC</text>
+  <text x="1935.0" y="1450.0" font-family="Arial, Helvetica, sans-serif" font-size="7.6pt" font-weight="bold" font-style="normal" text-anchor="middle" dominant-baseline="middle" fill="#000000">GOD'S-EYE ARCHITECTURAL MASTER BLUEPRINT &amp; INTERCONNECT TOPOLOGY</text>
+  <text x="1690.0" y="1480.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DOC NO: TITAN-X-ARCH-REV5</text>
+  <text x="1690.0" y="1497.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">DATE: OCTOBER 2026</text>
+  <text x="1690.0" y="1514.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#16a34a">STATUS: GROUND-TRUTH RTL AUDITED</text>
+  <text x="1940.0" y="1480.0" font-family="Arial, Helvetica, sans-serif" font-size="7.0pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SHEET: 1 OF 1 (A1 LANDSCAPE)</text>
+  <text x="1940.0" y="1497.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="normal" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#000000">SCALE: 1:1 VECTOR DRAFTING</text>
+  <text x="1940.0" y="1514.0" font-family="Arial, Helvetica, sans-serif" font-size="6.8pt" font-weight="bold" font-style="normal" text-anchor="start" dominant-baseline="middle" fill="#0284c7">VERIFICATION: 100% COLLISION-FREE</text>
+</svg>

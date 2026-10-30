@@ -100,17 +100,18 @@ This Technical Reference Manual documents the actual implemented synthesizable R
 
 The monolithic SoC baseline integrates:
 - **Heterogeneous Compute Cluster**: 4x 64-bit RISC-V application cores (`rv_core_top`) executing the **RV64IM + Zicsr** instruction set, alongside 1x dedicated security and power monitor core (`rv_monitor_core`) executing **RV64IMAC**. Cores interface to the system interconnect as direct, uncached AXI4 masters.
-- **System Interconnect**: A non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix (`axi4_crossbar`), with active address routing to DDR4 SDRAM (`0x8000_0000`), Shared L2 Cache (`0x0000_0000`), APB Peripherals (`0x4000_0000`), and on-chip BootROM (`0x1000_0000`). Unmapped slave slots (Slaves 3–8) are secured by internal hardware DECERR responders returning `2b11` and `64hDEAD_DEAD_DEAD_DEAD`.
+- **System Interconnect**: A non-blocking 15-Master x 9-Slave AXI4 crossbar switch matrix (`axi4_crossbar`), with active address routing to DDR4 SDRAM (2GB, `0x8000_0000`–`0xFFFF_FFFF`), APB Peripherals (`0x4000_0000`–`0x4FFF_FFFF`), and on-chip BootROM (`0x1000_0000`–`0x1FFF_FFFF`). Unused slave slots (Slave 3 L2 aperture and Slaves 4–8) are secured by internal hardware DECERR responders returning `2b11` and `64hDEAD_DEAD_DEAD_DEAD`.
 - **DDR4 Memory Controller**: High-throughput memory controller (`ddr_ctrl_top`) with bank-conflict-aware command scheduling (`ddr_scheduler`) and physical interface (`ddr_phy_if`).
 - **Interrupt Infrastructure**: Platform-Level Interrupt Controller (`plic`) arbitrating 186 external interrupt lines across 10 target contexts (5 harts x Machine & Supervisor modes), with core timer interrupts driven by the Real-Time Clock (`rtc`).
 - **Integrated Peripherals & Accelerators**: 5x 16550 UARTs, 2x Bosch CAN 2.0B controllers, Gigabit Ethernet MAC (`gem_ethernet`), PCI Express Gen2 x1 endpoint (`pcie_top`), USB 2.0 OTG (`usb_otg`), hardware AES cipher engine, DRBG random bit generator, Secure Boot authenticator (`secure_boot`), MIPI CSI-2 RX, ISP pipeline, and HDMI 1.4 TMDS transmitter.
-- **Standalone Subsystem IP Library**: The repository further contains 25 standalone, unit-verified IP modules—including 32KB L1 instruction and data caches, Sv39 virtual memory MMU/TLB/PTW, 16-region PMP, IEEE 754 double-precision FPU, Gshare branch predictor, Core-Local Interruptor (CLINT), Video DMA (VDMA), and storage controllers (QSPI, eMMC)—which are fully verified via self-checking testbenches and documented herein for system integration.
+- **Standalone Subsystem IP Library**: The repository further contains 25 standalone, unit-verified IP modules—including 2MB 16-way shared L2 cache ($4 \times 512$ KB banks), 32KB L1 instruction and data caches, Sv39 virtual memory MMU/TLB/PTW, 16-region PMP, IEEE 754 double-precision FPU, Gshare branch predictor, Core-Local Interruptor (CLINT), Video DMA (VDMA), and storage controllers (QSPI, eMMC)—which are fully verified via self-checking testbenches and documented herein for system integration.
 
 ---
 
 ### Table of Contents
 
 - **Chapter 1: Understanding TITAN-X**
+  - 1.0 God's-Eye Master Architectural Blueprint [FIG 1-0]
   - 1.1 What is the TITAN-X Processor?
   - 1.2 The Heterogeneous Compute Paradigm
   - 1.3 Scope, Design Status & Architectural Boundaries
@@ -148,7 +149,7 @@ The monolithic SoC baseline integrates:
   - 6.2 Independent 5-Channel AXI4 Transaction Lifecycle & Interleaved Burst Timing [FIG 6-1b]
   - 6.3 Crossbar Arbitration, Master-Slave Dependency Graph & Deadlock Proof [FIG 6-1c]
   - 6.4 Synchronous APB Bridge & 17-Peripheral Address Aperture
-  - 6.5 Coherent Shared L2 Cache Subsystem (512KB, 4-Way, MESI FSM) [FIG 6-2, FIG 6-2b]
+  - 6.5 Coherent Shared L2 Cache Subsystem (2MB, 16-Way, MESI FSM) [FIG 6-2, FIG 6-2b]
   - 6.6 Synthesizable DDR4 SDRAM Controller, Bank Scheduler & Init Sequence [FIG 6-3, FIG 6-3b]
   - 6.7 Standalone Virtual Memory Translation (Sv39 MMU, TLB, PTW) [FIG 6-4]
 - **Chapter 7: Boot, Reset, and Power Management**
@@ -180,4 +181,4 @@ The monolithic SoC baseline integrates:
   - 10.4 Reproduction Instructions & Simulation Execution Guide
   - 10.5 Verified Architectural Module Dossiers & CAD Schematics Index (70 Modules)
   - 10.6 Standalone Subsystem Dossiers
-  - 10.7 Master Architectural & Verification Figure Index (39 Publication CAD Figures)
+  - 10.7 Master Architectural & Verification Figure Index (40 Publication CAD Figures)

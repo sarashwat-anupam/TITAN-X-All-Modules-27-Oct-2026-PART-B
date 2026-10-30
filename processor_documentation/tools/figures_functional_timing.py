@@ -94,22 +94,22 @@ def gen_fig_01_01(out_dir):
     c.draw_subsystem_boundary(40, 85, 320, 360, label="Memory Aperture Map Stack")
 
     apertures = [
-        (110, 27, "0x0000_0000 - 0x0FFF_FFFF", "Reserved / Trap Space (256 MB)", "#f1f5f9", "DECERR 2'b11"),
-        (140, 27, "0x1000_0000 - 0x1000_FFFF", "On-Chip BootROM (64 KB)", "#ffffff", "AXI ROM (Cached)"),
-        (170, 27, "0x2000_0000 - 0x2007_FFFF", "Internal SRAM L1 Scratchpad (512 KB)", "#ffffff", "SRAM (Cached)"),
-        (200, 27, "0x4000_0000 - 0x4000_0FFF", "16550 UART Registers (4 KB)", "#ffffff", "APB Peripheral"),
-        (230, 27, "0x4001_0000 - 0x4001_0FFF", "SPI Master Controller (4 KB)", "#ffffff", "APB Peripheral"),
-        (260, 27, "0x4002_0000 - 0x4002_0FFF", "RTC & Timer Counter Registers (4 KB)", "#ffffff", "APB Peripheral"),
-        (290, 27, "0x4003_0000 - 0x4003_0FFF", "Security Enclave CSRs (4 KB)", "#ffffff", "APB Peripheral"),
-        (320, 27, "0x8000_0000 - 0x8FFF_FFFF", "DDR4 SDRAM Main Memory (2 GB)", "#ffffff", "DDR4 PHY (Cached)"),
-        (350, 27, "0x9000_0000 - 0x9FFF_FFFF", "PCIe ECAM & MMIO Window (256 MB)", "#ffffff", "PCIe Root Complex"),
-        (380, 27, "0xA000_0000 - 0xFFFF_FFFF", "Upper Peripheral & Future Apertures", "#f1f5f9", "Unmapped / DECERR"),
+        (110, 27, "0x0000_0000 - 0x0FFF_FFFF", "L2 Decode / DECERR (256 MB)", "#f1f5f9", "Slave 3 (DECERR)"),
+        (140, 27, "0x1000_0000 - 0x1FFF_FFFF", "On-Chip BootROM (256 MB / 64 KB)", "#ffffff", "AXI Slave 2 (axi_rom)"),
+        (170, 27, "0x2000_0000 - 0x3FFF_FFFF", "Reserved / Trap Space (512 MB)", "#f1f5f9", "DECERR 2'b11"),
+        (200, 27, "0x4000_0000 - 0x4FFF_FFFF", "APB Peripherals Bridge (256 MB)", "#ffffff", "AXI Slave 1 (axi4_to_ahb)"),
+        (230, 27, "0x4000_0000 - 0x4000_FFFF", "  - 5x 16550 UARTs & 2x CAN", "#ffffff", "APB Peripheral"),
+        (260, 27, "0x4001_0000 - 0x4002_FFFF", "  - RTC, Timers & Comm Regs", "#ffffff", "APB Peripheral"),
+        (290, 27, "0x4007_0000 - 0x400A_FFFF", "  - Security (AES, DRBG, Boot)", "#ffffff", "Root-of-Trust"),
+        (320, 32, "0x8000_0000 - 0xFFFF_FFFF", "DDR4 SDRAM Main Memory (2 GB / 2 GiB)", "#ffffff", "AXI Slave 0 (ddr_ctrl_top)"),
+        (357, 27, "0x5000_0000 - 0x7FFF_FFFF", "Reserved Extension (768 MB)", "#f1f5f9", "DECERR 2'b11"),
+        (387, 27, "0x1_0000_0000 - 0xFFFF_FFFF_FFFF_FFFF", "Extended 64-Bit Address Space", "#f1f5f9", "Unmapped / DECERR"),
     ]
 
     for y_pos, h_box, addr_range, desc, fill_col, target in apertures:
         c.rect(50, y_pos, 300, h_box, fill=fill_col, stroke="#000000", stroke_width=1.0)
-        c.text(58, y_pos + h_box/2, addr_range, font_size=6.4, font_weight="bold", text_anchor="start")
-        c.text(342, y_pos + h_box/2, target, font_size=6.2, fill="#334155", text_anchor="end")
+        c.text(58, y_pos + h_box/2, addr_range, font_size=6.2, font_weight="bold", text_anchor="start")
+        c.text(342, y_pos + h_box/2, target, font_size=6.1, fill="#334155", text_anchor="end")
 
     # Routing and Attribute Matrix (Right Side)
     c.draw_subsystem_boundary(380, 85, 440, 360, label="Interconnect Routing & Protection Attributes")
@@ -122,16 +122,16 @@ def gen_fig_01_01(out_dir):
     c.text(760, 115, "PMP Access", font_size=6.8, font_weight="bold")
 
     matrix_rows = [
-        ("0x1000_0000", "64 KB",  "AXI Slave 0 (ROM)",    "Read-Only Cached",   "M-Mode (RX)"),
-        ("0x2000_0000", "512 KB", "AXI Slave 1 (SRAM)",   "Write-Back Cached",  "M/S/U (RWX)"),
-        ("0x4000_0000", "4 KB",   "AXI Slave 2 -> APB",   "Device Non-Cached",  "M/S-Mode (RW)"),
-        ("0x4001_0000", "4 KB",   "AXI Slave 2 -> APB",   "Device Non-Cached",  "M/S-Mode (RW)"),
-        ("0x4002_0000", "4 KB",   "AXI Slave 2 -> APB",   "Device Non-Cached",  "M-Mode Only (RW)"),
-        ("0x4003_0000", "4 KB",   "AXI Slave 2 -> APB",   "Device Secure Only", "Root-of-Trust"),
-        ("0x8000_0000", "2 GB",   "AXI Slave 3 (DDR4)",   "Write-Back Cached",  "M/S/U (RWX)"),
-        ("0x9000_0000", "256 MB", "AXI Slave 4 (PCIe)",   "Device Non-Cached",  "M/S-Mode (RW)"),
-        ("0xA000_0000", "128 MB", "AXI Slave 5 (Video)",  "Device Stream",      "M/S-Mode (RW)"),
-        ("Default",     "--",     "DECERR Subsystem",     "Non-Cacheable",      "Bus Error Trap"),
+        ("0x8000_0000", "2 GB",   "AXI Slave 0 (DDR4)",  "Cached / Direct AXI", "M/S/U (RWX)"),
+        ("0x4000_0000", "256 MB", "AXI Slave 1 (APB)",   "Device Non-Cached",   "M/S-Mode (RW)"),
+        ("0x4000_0000", "64 KB",  "APB: UART 0..4",      "Device Non-Cached",   "M/S-Mode (RW)"),
+        ("0x4001_0000", "64 KB",  "APB: Timers / RTC",   "Device Non-Cached",   "M/S-Mode (RW)"),
+        ("0x4007_0000", "64 KB",  "APB: AES / DRBG / ROM","Device Secure Only", "Root-of-Trust"),
+        ("0x400B_0000", "8 KB",   "APB: CAN 0..1",       "Device Non-Cached",   "M/S-Mode (RW)"),
+        ("0x1000_0000", "256 MB", "AXI Slave 2 (BootROM)","Read-Only Executable","M-Mode (RX)"),
+        ("0x0000_0000", "256 MB", "AXI Slave 3 (DECERR)", "DECERR Subsystem",   "Bus Error Trap"),
+        ("Slaves 4..8", "--",     "AXI Slaves 4..8",     "DECERR Subsystem",    "Bus Error Trap"),
+        ("Default",     "--",     "DECERR Responder",    "Non-Cacheable",       "Bus Error Trap"),
     ]
 
     for idx, (b_addr, sz, port, attr, pmp) in enumerate(matrix_rows):
@@ -145,8 +145,8 @@ def gen_fig_01_01(out_dir):
         c.text(760, ry + 13, pmp, font_size=6.3, fill="#0284c7")
 
     notes = [
-        ("A", "Accesses to unmapped regions return AXI DECERR (2'b11) and 64'hDEAD_DEAD_DEAD_DEAD in 1 clock cycle."),
-        ("B", "Physical Memory Protection (PMP) checkers validate privilege, read, write, and execute permissions per hart."),
+        ("A", "DDR4 aperture covers 2 GB (0x8000_0000 - 0xFFFF_FFFF), decoded directly by crossbar bit 31 (axi4_crossbar.v:111)."),
+        ("B", "Crossbar routes Slave 0 to DDR4, Slave 1 to APB bridge, Slave 2 to BootROM, and Slaves 3-8 to DECERR responders."),
     ]
     c.draw_footnotes(40, 470, notes)
 
@@ -439,78 +439,59 @@ def gen_fig_03_08(out_dir):
     return out_path
 
 def gen_fig_03_09(out_dir):
-    """Panel 7: Load/Store Unit Multi-Cycle Memory Access FSM"""
-    c = CadCanvas(860, 520, title="Figure 4-4: Load/Store Unit Multi-Cycle Memory Access FSM")
+    """Panel 7: Load/Store Unit Multi-Cycle Memory Access FSM [RTL-derived]"""
+    c = CadCanvas(860, 520, title="Figure 3-9: Load/Store Unit Multi-Cycle Memory Access FSM [RTL-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Memory Management Architecture", font_size=10, font_weight="bold", text_anchor="start")
     c.text(835, 22, "Load/Store Unit FSM (`backend/rv_mem/rv_mem.v`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 4-4. Finite State Machine for Cache Access, AXI Burst Fallback, Write Strobe Assembly, and Read Alignment",
+    c.text(25, 44, "Figure 3-9. Synthesizable 2-State AXI4 Memory FSM, Byte Strobe Assembly, Read Shift Alignment, and Stall Guard",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
-    c.draw_subsystem_boundary(25, 55, 810, 405, label="Load/Store Unit Multi-Cycle Memory Access State Machine")
+    c.draw_subsystem_boundary(25, 55, 810, 405, label="Load/Store Unit Synthesizable AXI4 State Machine (`rv_mem.v`)")
 
-    # State Bubbles
-    # 1. IDLE (x=80, y=220)
-    draw_state_bubble(c, 100, 220, 60, 35, "MEM_IDLE", "Wait for mem_valid\nStall pipeline=0")
+    # State Bubbles (Exact RTL States: MS_IDLE=2'd0, MS_DATA=2'd2)
+    # 1. MS_IDLE (x=175, y=190)
+    draw_state_bubble(c, 175, 190, 85, 38, "MS_IDLE (2'd0)", "Quiescent / Non-Mem\nmem_active=0 | mem_stall=0\nfwd_mem_valid = valid_out")
 
-    # 2. ADDR_GEN & CHECK (x=260, y=140)
-    draw_state_bubble(c, 280, 140, 70, 35, "MEM_ADDR_CALC", "EA = RS1 + imm\nPMP/PMA Check")
+    # 2. MS_DATA (x=645, y=190)
+    draw_state_bubble(c, 645, 190, 85, 38, "MS_DATA (2'd2)", "In-Flight AXI4 Transfer\nmem_active=1 | mem_stall=1\nfwd_mem_valid = 0 (Guarded)")
 
-    # 3. CACHE_LOOKUP (x=460, y=140)
-    draw_state_bubble(c, 480, 140, 70, 35, "MEM_CACHE_TAG", "Check L1 DCache\nHit -> Return data")
+    # Transitions
+    # Reset / Flush into MS_IDLE
+    c.draw_manhattan_bus([(80, 190), (135, 190)], arrow="end")
+    c.text(95, 178, "!rst_n || flush", font_size=6.2, font_weight="bold", fill="#dc2626")
 
-    # 4. AXI_BUS_REQ (x=480, y=300)
-    draw_state_bubble(c, 480, 300, 70, 35, "MEM_AXI_REQ", "Cache Miss Fallback\nAssert AR/AW VALID")
+    # Store Request: MS_IDLE -> MS_DATA (Top arc)
+    c.draw_manhattan_bus([(175, 152), (175, 105), (645, 105), (645, 152)], arrow="end")
+    c.text(410, 95, "Store Request: valid_in && mem_write", font_size=6.5, font_weight="bold", fill="#0284c7")
+    c.text(410, 116, "Assert: awvalid=1, wvalid=1, bready=1, mem_active=1, valid_out=0", font_size=6.0)
+    c.text(410, 127, "Lane shift: wdata <= rs2 << {addr[2:0], 3'b0}; wstrb <= f3_mask << addr[2:0]", font_size=5.8, font_family="monospace")
 
-    # 5. AXI_WAIT_DATA (x=680, y=300)
-    draw_state_bubble(c, 680, 300, 70, 35, "MEM_AXI_WAIT", "Wait RVALID/BVALID\nRefill Cache Line")
+    # Read Request: MS_IDLE -> MS_DATA (Middle direct path)
+    c.draw_manhattan_bus([(260, 190), (560, 190)], arrow="end")
+    c.text(410, 178, "Read Request: valid_in && mem_read", font_size=6.5, font_weight="bold", fill="#0284c7")
+    c.text(410, 198, "Assert: arvalid=1, araddr=alu_result, rready=1, mem_active=1, valid_out=0", font_size=6.0)
 
-    # 6. MEM_COMPLETE (x=680, y=140)
-    draw_state_bubble(c, 680, 140, 70, 35, "MEM_COMPLETE", "Align/Sign-Extend\nAssert mem_ready")
+    # Return: MS_DATA -> MS_IDLE (Bottom arc)
+    c.draw_manhattan_bus([(645, 228), (645, 290), (175, 290), (175, 228)], arrow="end")
+    c.text(410, 276, "Transfer Retirement -> Return to MS_IDLE", font_size=6.5, font_weight="bold", fill="#16a34a")
+    c.text(410, 302, "Store Ack: bvalid == 1 -> bready<=0, valid_out<=1, mem_active<=0", font_size=6.0)
+    c.text(410, 314, "Read Return: rvalid == 1 -> rready<=0, valid_out<=1, mem_active<=0, result<=extend_load(rdata>>shift, funct3)", font_size=5.8)
 
-    # Transitions with condition labels
-    # IDLE -> ADDR_CALC
-    c.draw_manhattan_bus([(100, 185), (100, 140), (210, 140)], arrow="end")
-    c.text(145, 130, "mem_valid = 1", font_size=6.2, font_weight="bold")
-
-    # ADDR_CALC -> CACHE_TAG
-    c.draw_manhattan_bus([(350, 140), (410, 140)], arrow="end")
-    c.text(380, 130, "PMP Pass", font_size=6.2, font_weight="bold")
-
-    # ADDR_CALC -> IDLE (Trap on fault)
-    c.draw_manhattan_bus([(280, 175), (280, 240), (160, 240)], arrow="end")
-    c.text(225, 230, "Fault: Trap", font_size=6.2, fill="#dc2626")
-
-    # CACHE_TAG -> COMPLETE (Cache Hit)
-    c.draw_manhattan_bus([(550, 140), (610, 140)], arrow="end")
-    c.text(580, 130, "Cache Hit (1 cyc)", font_size=6.2, font_weight="bold", fill="#0284c7")
-
-    # CACHE_TAG -> AXI_REQ (Cache Miss)
-    c.draw_manhattan_bus([(480, 175), (480, 265)], arrow="end")
-    c.text(495, 220, "Miss: MissLine", font_size=6.2, font_weight="bold", text_anchor="start")
-
-    # AXI_REQ -> AXI_WAIT
-    c.draw_manhattan_bus([(550, 300), (610, 300)], arrow="end")
-    c.text(580, 290, "AR/AW READY = 1", font_size=6.2, font_weight="bold")
-
-    # AXI_WAIT -> COMPLETE
-    c.draw_manhattan_bus([(680, 265), (680, 175)], arrow="end")
-    c.text(695, 220, "R/B VALID = 1", font_size=6.2, font_weight="bold", text_anchor="start")
-
-    # COMPLETE -> IDLE
-    c.draw_manhattan_bus([(680, 105), (680, 80), (100, 80), (100, 185)], arrow="end")
-    c.text(390, 70, "Data latched; pipeline resume (mem_ready asserted)", font_size=6.5, font_weight="bold")
+    # Self-loops in MS_DATA (Waiting for ready handshakes)
+    c.draw_manhattan_bus([(680, 152), (710, 130), (740, 152)], arrow="end")
+    c.text(760, 138, "awready -> awvalid<=0\nwready  -> wvalid<=0\narready -> arvalid<=0", font_size=5.6, text_anchor="start")
 
     # Bottom State Machine Summary Box
-    c.draw_subsystem_boundary(35, 365, 790, 80, label="LSU State Operation Rules & Handshake Controls")
-    c.draw_block(45, 385, 240, 50, "Load Sign Extension Matrix:\n- LB/LBU: Byte mask [7:0]\n- LH/LHU: Halfword mask [15:0]\n- LW/LWU: Word mask [31:0]\n- LD: 64-Bit Direct Transfer", font_size=6.5)
-    c.draw_block(305, 385, 240, 50, "Store Byte Strobe Assembly:\n`wstrb[7:0]` generated from `addr[2:0]`\nand transfer size (SB: 1b, SH: 2b,\nSW: 4b, SD: 8b). Atomic line merge.", font_size=6.5)
-    c.draw_block(565, 385, 250, 50, "Pipeline Stall Control:\nLSU holds `stall_mem = 1` during\ncache miss or multi-cycle unaligned\naccess, releasing once valid.", font_size=6.5)
+    c.draw_subsystem_boundary(35, 355, 790, 88, label="LSU Synthesizable Hardware Datapath Details (`rv_mem.v:45-195`)")
+    c.draw_block(45, 372, 245, 62, "Dynamic Store Alignment (rv_mem.v:126-137):\n- Address lane alignment: {alu_result[2:0], 3'b000}\n- wdata: `rs2_data << {alu_result[2:0], 3'b000}`\n- wstrb: `wstrb_from_f3(funct3) << alu_result[2:0]`\n- Eliminates non-zero offset store misalignment", font_size=6.2)
+    c.draw_block(305, 372, 245, 62, "Dynamic Read Alignment (rv_mem.v:178-184):\n- Reads 64-bit aligned doubleword from bus\n- Shift: `dmem_rdata >> {araddr[2:0], 3'b000}`\n- Extend: `extend_load(shifted, funct3)`\n- Supports LB, LH, LW, LD, LBU, LHU, LWU", font_size=6.2)
+    c.draw_block(565, 372, 250, 62, "Hazard & Pipeline Interlocks (rv_mem.v:55-62):\n- `mem_stall = mem_active && (mstate != MS_DONE)`\n- Freezes Fetch, Decode, Execute during transfer\n- `fwd_mem_valid = valid_out && reg_write_out && !mem_active`\n- Prevents forwarding stale data during in-flight read", font_size=6.2)
 
     notes = [
-        ("A", "Unaligned memory accesses trigger a multi-cycle split transfer via hardware without requiring software intervention."),
-        ("B", "Device non-cached accesses bypass L1 DCache entirely and initiate single-beat AXI4 transactions."),
+        ("A", "Synthesizable RTL in backend/rv_mem/rv_mem.v implements a 2-state active FSM (MS_IDLE and MS_DATA)."),
+        ("B", "Ghost writeback guard: valid_out is explicitly held at 1'b0 while transactions fly to prevent premature WB latching."),
     ]
     c.draw_footnotes(35, 470, notes)
 
@@ -520,12 +501,12 @@ def gen_fig_03_09(out_dir):
 
 def gen_fig_03_10(out_dir):
     """Panel 8: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]"""
-    c = CadCanvas(860, 520, title="Figure 5-1b: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]")
+    c = CadCanvas(860, 520, title="Figure 3-10: Clock-Accurate 5-Stage Pipeline Timing Diagram [RTL-derived]")
 
     c.text(25, 22, "SMVDU TITAN-X Pipeline Execution & Hazard Timing", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(835, 22, "Provenance: [RTL-derived] (`rv_core_top.v:295-310`)", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(835, 22, "Provenance: [RTL-derived] (`rv_core_top.v:295-310`, `rv_mem.v:55`)", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 835, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 5-1b. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush",
+    c.text(25, 44, "Figure 3-10. Clock-Accurate Waveforms: Normal Streaming, RAW Forwarding, Load-Use Bubble Stall, and Branch Flush",
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     c.draw_subsystem_boundary(25, 50, 810, 408, label="")
@@ -548,7 +529,7 @@ def gen_fig_03_10(out_dir):
             draw_bus_interval(c, bx1, bx2, iy, 12, stg, fill="#f8fafc", font_size=6.0)
 
     # Scenario B: RAW Data Hazard Forwarding (0-cycle stall)
-    c.draw_subsystem_boundary(35, 184, 790, 74, label="Scenario B: RAW Data Hazard with Forwarding Bypass (0 Stalls, Data Forwarded EX/MEM -> EX)")
+    c.draw_subsystem_boundary(35, 184, 790, 74, label="Scenario B: RAW Data Hazard with Forwarding Bypass (0 Stalls, Data Forwarded EX/MEM -> EX via fwd_ex_valid)")
     c.text(45, 214, "I1: add x1, x2, x3", font_size=6.0, font_weight="bold", text_anchor="start")
     c.text(45, 242, "I2: sub x4, x1, x5", font_size=6.0, font_weight="bold", text_anchor="start")
 
@@ -567,8 +548,8 @@ def gen_fig_03_10(out_dir):
     c.draw_manhattan_bus([(160 + 2*52 + 40, 220), (160 + 2*52 + 40, 228), (160 + 3*52 + 10, 228), (160 + 3*52 + 10, 236)], arrow="end")
     c.text(160 + 2*52 + 55, 227, "Forward EX->EX", font_size=5.8, font_weight="bold", fill="#0284c7")
 
-    # Scenario C: Load-Use Hazard (1-cycle bubble stall)
-    c.draw_subsystem_boundary(35, 264, 790, 78, label="Scenario C: Load-Use Hazard (Hardware Inserts 1-Cycle Stall Bubble via rv_core_top.v:295-310)")
+    # Scenario C: Load-Use Hazard (1-cycle bubble stall via mem_stall)
+    c.draw_subsystem_boundary(35, 264, 790, 78, label="Scenario C: Load-Use Hazard (Hardware Inserts 1-Cycle Stall Bubble via mem_stall at rv_mem.v:55)")
     c.text(45, 296, "I1: ld x1, 0(x2)", font_size=6.0, font_weight="bold", text_anchor="start")
     c.text(45, 324, "I2: add x3, x1, x4", font_size=6.0, font_weight="bold", text_anchor="start")
 
@@ -580,7 +561,7 @@ def gen_fig_03_10(out_dir):
     # I2: add (IF at C3, ID stalled at C4, EX at C6 after bubble)
     draw_bus_interval(c, 160 + 3*52, 160 + 3*52 + 50, 318, 12, "IF", fill="#f8fafc", font_size=6.0)
     draw_bus_interval(c, 160 + 4*52, 160 + 4*52 + 50, 318, 12, "ID (Stall)", fill="#fef3c7", font_size=5.8)
-    draw_bus_interval(c, 160 + 5*52, 160 + 5*52 + 50, 318, 12, "BUBBLE", fill="#fee2e2", font_size=5.8)
+    draw_bus_interval(c, 160 + 5*52, 160 + 5*52 + 50, 318, 12, "BUBBLE (mem_stall)", fill="#fee2e2", font_size=5.4)
     draw_bus_interval(c, 160 + 6*52, 160 + 6*52 + 50, 318, 12, "EX", fill="#e0f2fe", font_size=6.0)
     draw_bus_interval(c, 160 + 7*52, 160 + 7*52 + 50, 318, 12, "MEM", fill="#f8fafc", font_size=6.0)
     draw_bus_interval(c, 160 + 8*52, 160 + 8*52 + 50, 318, 12, "WB", fill="#f8fafc", font_size=6.0)
@@ -589,8 +570,8 @@ def gen_fig_03_10(out_dir):
     c.draw_manhattan_bus([(160 + 5*52 + 40, 302), (160 + 5*52 + 40, 310), (160 + 6*52 + 10, 310), (160 + 6*52 + 10, 318)], arrow="end")
     c.text(160 + 5*52 + 55, 309, "Forward MEM->EX", font_size=5.8, font_weight="bold", fill="#0284c7")
 
-    # Scenario D: Branch Misprediction Flush (2 bubbles)
-    c.draw_subsystem_boundary(35, 348, 790, 98, label="Scenario D: Control Hazard (Branch Taken Misprediction Flushes 2 Pipeline Stages in EX)")
+    # Scenario D: Branch Misprediction Flush (2 bubbles via flush_raw)
+    c.draw_subsystem_boundary(35, 348, 790, 98, label="Scenario D: Control Hazard (Branch Taken Misprediction Flushes 2 Pipeline Stages via flush_raw)")
     c.text(45, 376, "I1: beq (Taken)", font_size=6.0, font_weight="bold", text_anchor="start")
     c.text(45, 396, "I2, I3 (Flushed)", font_size=6.0, font_weight="bold", fill="#dc2626", text_anchor="start")
     c.text(45, 416, "Target: sub", font_size=6.0, font_weight="bold", text_anchor="start")
@@ -602,7 +583,7 @@ def gen_fig_03_10(out_dir):
 
     # I2, I3 flushed
     draw_bus_interval(c, 160 + 6*52, 160 + 6*52 + 50, 390, 11, "I2 (IF)", fill="#f8fafc", font_size=5.8)
-    draw_bus_interval(c, 160 + 7*52, 160 + 7*52 + 50, 390, 11, "FLUSH", fill="#fee2e2", font_size=5.8)
+    draw_bus_interval(c, 160 + 7*52, 160 + 7*52 + 50, 390, 11, "FLUSH (flush_raw)", fill="#fee2e2", font_size=5.4)
     draw_bus_interval(c, 160 + 7*52, 160 + 7*52 + 50, 410, 11, "I3 (IF)", fill="#fee2e2", font_size=5.8)
 
     # Target fetched at C8
@@ -611,8 +592,9 @@ def gen_fig_03_10(out_dir):
     draw_bus_interval(c, 160 + 10*52, 160 + 10*52 + 50, 410, 11, "EX", fill="#f8fafc", font_size=5.8)
 
     notes = [
-        ("A", "Waveform provenance: Grounded directly in synthesizable hazard forward multiplexers at rv_core_top.v:295-310."),
+        ("A", "Waveform provenance: Grounded directly in synthesizable hazard forward multiplexers at rv_core_top.v:295-310 and mem_stall at rv_mem.v:55."),
         ("B", "Forwarding bypass path reduces RAW data stall overhead to exactly zero cycles for integer ALU instructions."),
+        ("C", "Control hazard asserts flush_raw = branch_taken || exception in EX stage, clearing IF/ID and ID/EX in 2 clock cycles."),
     ]
     c.draw_footnotes(35, 470, notes)
 

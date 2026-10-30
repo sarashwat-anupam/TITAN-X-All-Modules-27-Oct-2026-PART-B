@@ -38,10 +38,11 @@
 | **M12**| `m12_usb` | USB 2.0 OTG DMA | Full Space (40-bit) | USB host/device packet buffer DMA initiator `[RTL-confirmed]` |
 | **M13**| `m13_spare`| Unused Master Port 13 | N/A | Hardwired to 0 (AW/AR valid tied low) `[RTL-confirmed]` |
 | **M14**| `m14_spare`| Unused Master Port 14 | N/A | Hardwired to 0 (AW/AR valid tied low) `[RTL-confirmed]` |
-| **S0** | `s0_ddr4` | DDR4 Controller Frontend | `0x8000_0000 - 0x8FFF_FFFF` | High-bandwidth main system memory (256 MB active aperture) `[RTL-confirmed]` |
-| **S1** | `s1_apb` | APB Peripheral Bridge | `0x4000_0000 - 0x4FFF_FFFF` | 17-peripheral register bank window `[RTL-confirmed]` |
-| **S2** | `s2_rom` | On-Chip BootROM | `0x1000_0000 - 0x1000_1FFF` | 8 KB primary system boot code (`axi_rom.v`) `[RTL-confirmed]` |
-| **S3..S8**| `s_decerr`| Unmapped Error Traps | Unmapped Apertures | DECERR error generators returning `2'b11` and poison data `[RTL-confirmed]` |
+| **S0** | `s0_ddr4` | DDR4 Controller Frontend | `0x8000_0000 - 0xFFFF_FFFF` | High-bandwidth main system memory (2 GB / 2 GiB active aperture) `[RTL-confirmed]` |
+| **S1** | `s1_apb` | APB Peripheral Bridge | `0x4000_0000 - 0x4FFF_FFFF` | 17-peripheral register bank window (256 MB aperture) `[RTL-confirmed]` |
+| **S2** | `s2_rom` | On-Chip BootROM | `0x1000_0000 - 0x1FFF_FFFF` | 256 MB aperture, 64 KB populated boot code (`0x1000_0000 - 0x1000_FFFF`, `axi_rom.v`) `[RTL-confirmed]` |
+| **S3** | `s3_decerr`| Reserved L2 Aperture | `0x0000_0000 - 0x0FFF_FFFF` | Reserved L2 Cache aperture (256 MB, connected to DECERR responder `gen_unused_axis[3]`) `[RTL-confirmed]` |
+| **S4..S8**| `s_decerr`| Unmapped Error Traps | Unmapped Apertures | DECERR error generators returning `2'b11` and poison data `64'hDEAD_DEAD_DEAD_DEAD` `[RTL-confirmed]` |
 
 ---
 
@@ -173,23 +174,24 @@ Any transaction directed to an unassigned physical address window terminates det
 
 ---
 
-## 6.5 Coherent Shared L2 Cache Subsystem (512KB, 4-Way, MESI)
+## 6.5 Coherent Shared L2 Cache Subsystem (2MB, 16-Way, 4-Banked, MESI)
 
-> **In one sentence:** The standalone shared L2 cache subsystem provides 512KB of 4-way set-associative unified SRAM storage with MESI hardware directory snooping for inter-core cache coherence.
+> **In one sentence:** The standalone shared L2 cache subsystem provides 2MB of 16-way set-associative unified SRAM storage ($4 \times 512$ KB banks `sram_512kx8_180nm`) with MESI hardware directory snooping for inter-core cache coherence.
 > **Why it matters:** Multi-core processors sharing memory require hardware cache coherence to ensure that writes to shared memory addresses performed by one core are immediately observed by all other cores without manual software flushing.
-> **How it works:** The cache partitions memory requests into Index, Tag, and Offset fields. A 4-way tag comparator identifies cache hits in 1 cycle. For multi-core coherency, a hardware snoop directory tracks whether lines are Modified, Exclusive, Shared, or Invalid (MESI), invalidating or updating remote core copies upon conflicting stores.
-> **Inside the hardware:** Synthesizable IP in <code>common/l2_cache/l2_cache_top.v</code>.
-> **Evidence:** Verified in <code>common/l2_cache/tb_l2_cache_top.v</code> (100% pass) and formally proven in Z3 SMT2 verifying mutual exclusion of write access.
+> **How it works:** The cache geometry comprises 32,768 cache lines organized into 2,048 sets and 16 ways across 4 interleaved banks (512 sets per bank). A 16-way parallel tag comparator identifies cache hits in 1 cycle. For multi-core coherency, a hardware snoop directory tracks whether lines are Modified, Exclusive, Shared, or Invalid (MESI), invalidating or updating remote core copies upon conflicting stores.
+> **Inside the hardware:** Synthesizable standalone IP in <code>memory/l2_cache_top/l2_cache_top.v</code>, integrating <code>l2_cache_ctrl</code>, <code>l2_tag_array</code>, and 4&times; <code>sram_512kx8_180nm</code> data banks.
+> **Evidence:** Verified in <code>memory/l2_cache_top/tb_l2_cache_top.v</code> (100% pass) and formally proven in Z3 SMT2 verifying mutual exclusion of write access.
 
 <div class="cad-figure">
-  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 512KB 4-way set-associative cache array organization, tag comparison datapath, line fill buffers, and MESI snooping coherence logic.</div>
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Inspect the 2MB 16-way set-associative cache array organization, 4-bank interleaved SRAM macro structure, tag comparison datapath, line fill buffers, and MESI snooping coherence logic.</div>
   <img src="figures/fig_05_03_l2_cache.svg" alt="Figure 6-2 Shared L2 Cache Architecture" />
-  <div class="cad-caption"><strong>Figure 6-2.</strong> 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers (Texas Instruments Standard)</div>
+  <div class="cad-caption"><strong>Figure 6-2.</strong> 2MB 16-Way Set-Associative Shared L2 Cache, MESI Coherence Engine, and 4-Bank SRAM Array (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
-  1. <strong>Tag Matching:</strong> Address bits <code>[39:18]</code> are matched simultaneously across 4 ways using parallel equality comparators.
-  2. <strong>MESI State FSM:</strong> Updates line coherence tags between Modified (M), Exclusive (E), Shared (S), and Invalid (I).
-  3. <strong>Snoop Filter:</strong> Monitors bus transactions from adjacent masters to invalidate or flush dirty lines.
-  4. <strong>Fill Buffers:</strong> Non-blocking miss buffers decouple CPU requests from DDR4 memory fill latency.
+  1. <strong>Tag Matching:</strong> Address tag bits are matched simultaneously across 16 ways using parallel equality comparators.
+  2. <strong>4-Bank Interleaving:</strong> 4 independent 512KB SRAM banks (`sram_512kx8_180nm`) provide high parallel throughput and conflict-free line fills.
+  3. <strong>MESI State FSM:</strong> Updates line coherence tags between Modified (M), Exclusive (E), Shared (S), and Invalid (I).
+  4. <strong>Snoop Filter:</strong> Monitors bus transactions from adjacent masters to invalidate or flush dirty lines.
+  5. <strong>Fill Buffers:</strong> Non-blocking miss buffers decouple CPU requests from DDR4 memory fill latency.
   </div>
 </div>
 

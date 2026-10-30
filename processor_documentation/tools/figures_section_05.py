@@ -137,16 +137,16 @@ def gen_fig_05_02(out_dir):
     return out_path
 
 def gen_fig_05_03(out_dir):
-    c = CadCanvas(840, 500, title="Figure 6-2: 512KB 4-Way Shared L2 Cache Subsystem [Standalone Modular IP]")
+    c = CadCanvas(840, 500, title="Figure 5-3: 2MB 16-Way Shared L2 Cache Subsystem [Standalone Modular IP]")
 
     c.text(25, 22, "SMVDU TITAN-X Cache Hierarchy", font_size=10, font_weight="bold", text_anchor="start")
-    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache/l2_cache.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
+    c.text(815, 22, "L2 Cache Architecture (`memory/l2_cache_top/l2_cache_top.v`) [Standalone IP]", font_size=9, font_weight="bold", text_anchor="end")
     c.line(25, 30, 815, 30, stroke_width=1.0)
-    c.text(25, 44, "Figure 6-2. 512KB 4-Way Set-Associative L2 Cache, MESI Coherence Engine, and Line Buffers [Standalone IP]", 
+    c.text(25, 44, "Figure 5-3. 2MB 16-Way Set-Associative L2 Cache (4x 512KB Banks), MESI Coherence, and Line Buffers [Standalone IP]", 
            font_size=8.0, font_weight="bold", text_anchor="start")
 
     # Boundary with ample header clearance
-    c.draw_subsystem_boundary(25, 55, 790, 385, label="512KB Shared L2 Cache Subsystem (`l2_cache.v`, `l2_cache_top.v`) [Standalone Modular IP]")
+    c.draw_subsystem_boundary(25, 55, 790, 385, label="2MB Shared L2 Cache Subsystem (`l2_cache_top.v`: 2048 Sets x 16 Ways x 4 Banks) [Standalone Modular IP]")
 
     # Core Cluster Request Ingest Station (Left edge terminal block)
     c.draw_terminal_block(35, 95, 140, 115, "Core Ingest Station", 
@@ -161,8 +161,8 @@ def gen_fig_05_03(out_dir):
     c.draw_manhattan_bus([(355, 152), (385, 152)], arrow="end")
 
     # Tag & Data Arrays
-    c.draw_block(600, 95, 205, 55, "4-Way Tag Directory Array\n512 Sets x 4 Ways (2048 Lines)\n64-bit Physical Tag Match", font_size=6.8)
-    c.draw_block(600, 155, 205, 55, "SRAM Data Array (512KB)\n4 Banks x 128KB SRAM Macro\n64-Byte Cache Line Access", font_size=6.8)
+    c.draw_block(600, 95, 205, 55, "16-Way Tag Directory Array\n2048 Sets x 16 Ways (32,768 Lines)\n64-bit Physical Tag Match", font_size=6.8)
+    c.draw_block(600, 155, 205, 55, "SRAM Data Array (2MB Total)\n4 Banks x 512KB SRAM Macro\n64-Byte Cache Line Access", font_size=6.8)
     c.draw_manhattan_bus([(570, 122), (600, 122)], arrow="end")
     c.draw_manhattan_bus([(570, 182), (600, 182)], arrow="end")
 
@@ -181,9 +181,9 @@ def gen_fig_05_03(out_dir):
     c.draw_manhattan_bus([(387, 310), (387, 340)], arrow="end")
 
     notes = [
-        ("A", "L2 cache hit latency is 4 cycles for read operations; misses incur an additional 14-cycle DDR4 burst access penalty."),
+        ("A", "L2 cache geometry: 2MB total capacity, 16 ways, 2048 sets, 64-byte lines distributed across 4x 512KB SRAM banks."),
         ("B", "Inclusive directory ensures all lines resident in L1 instruction or data caches are tracked in L2 for hardware snooping."),
-        ("C", "In monolithic top-level integration (`titan_x_top.v`), cores connect directly to DDR4; L2 cache is instantiated with clk/rst only and bypassed.")
+        ("C", "In monolithic top-level integration (`titan_x_top.v`), cores connect directly to crossbar; L2 cache is instantiated for gate validation.")
     ]
     c.draw_footnotes(35, 450, notes)
 

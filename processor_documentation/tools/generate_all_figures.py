@@ -33,6 +33,7 @@ from figures_functional_timing import (
     gen_fig_06_03, gen_fig_06_04, gen_fig_06_05,
     gen_fig_08_03, gen_fig_08_04
 )
+from generate_gods_eye_poster import gen_fig_01_00
 
 def generate_all():
     out_dir = os.path.join(os.path.dirname(TOOLS_DIR), "figures")
@@ -40,6 +41,8 @@ def generate_all():
     print(f"--> Generating all Semiconductor CAD Vector Figures into: {out_dir}")
 
     generators = [
+        # Chapter 1 Master Architecture Poster
+        ("Section 01 - Figure 1-0 (God's-Eye Master Architecture Poster)", gen_fig_01_00),
         # Baseline Figures
         ("Section 02 - Figure 2-1 (Top-Level SoC)", gen_fig_02_01),
         ("Section 02 - Figure 2-2 (Core Cluster)", gen_fig_02_02),

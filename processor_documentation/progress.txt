@@ -67,4 +67,19 @@
   - Phase 7 Master Handbook Rebuild & Visual QA: Recompiled master handbook PDF via build_handbook.py and Headless Google Chrome: exactly 72 pages, 5,297,839 bytes, SHA256 b308f8b5b2859c2322a90e8bdc3292390f99e956415ddaaacb3528ccfc6ca86d.
   - Visual QA confirmed 100% flawless layout, crisp monochrome semiconductor vector styling, zero floating wires, and zero collisions across all 72 pages. Delivered to /home/anupam-sarashwat/Downloads/TITAN_X_Technical_Handbook.pdf.
 
+[2026-10-30 14:20:00] [PASSED] [US-14] TITAN-X REV5 — Critical Consistency, Diagram-Correction Pass & Master Architecture Poster
+  - Reconciled 6 audited discrepancies against frozen RTL ground truth:
+    1. Memory Map & DDR4 Aperture: 2 GB (0x8000_0000–0xFFFF_FFFF) decoded to Slave 0 (ddr_ctrl_top.v) in axi4_crossbar.v:111.
+    2. Crossbar Routing & Slave Mapping: S0=DDR4 (2GB), S1=APB (256MB), S2=BootROM (256MB/64KB code), S3=L2 aperture (routed to DECERR responder), S4..S8=DECERR responders.
+    3. Cache Hierarchy: Monolithic baseline operates in direct uncached AXI4 mode; modular repository contains 32KB L1s and a 2 MB 16-way set-associative L2 cache (4x 512KB banks).
+    4. Top-Level Architecture: Demarcated standalone IP library in segregated enclosure; eliminated fictitious L2 snoop and unintegrated datapath wires.
+    5. Load/Store Unit FSM: Exact synthesizable 2-state active FSM (MS_IDLE=2'd0, MS_DATA=2'd2), dynamic byte shifts, wstrb, extend_load, mem_stall, and fwd_mem_valid guard.
+    6. Pipeline Timing: Waveform trace and trace tables synchronized with verified RTL signals (mem_stall, flush_raw = branch_taken || exception).
+  - God's-Eye Master Architectural Blueprint (Figure 1-0):
+    - Synthesized 2380 x 1680 pt A1 landscape architectural master diagram in processor_documentation/figures/fig_01_00_gods_eye_poster.svg.
+    - Integrated on dedicated landscape page in Chapter 1 with companion complete hierarchy (Table 1-0A) and I/O port index (Table 1-0B).
+    - Compiled standalone vector A1 landscape PDF: /home/anupam-sarashwat/Downloads/TITAN_X_Master_Architecture_Poster_A1.pdf (178,222 bytes, 1 Page).
+  - Automated CAD Linter: 40/40 figures PASSED with 0 errors, 0 warnings, 0 bounding box collisions.
+  - Final Publication Rebuild: Recompiled full handbook PDF via build_handbook.py: 79 pages, 5,636,509 bytes, SHA256 ff7de8505351121c196028440bb56e958fc77402e3ea1ac49a3308c50e656a35. Delivered to /home/anupam-sarashwat/Downloads/TITAN_X_Technical_Handbook.pdf.
+
 

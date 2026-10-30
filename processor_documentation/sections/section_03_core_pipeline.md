@@ -209,31 +209,27 @@ $$
 <div class="cad-figure">
   <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace the finite state machine controlling memory load and store transactions over the AXI4-Lite data master interface (`dmem`), showing address phase arbitration, read/write wait states, byte steering, and pipeline stall generation.</div>
   <img src="figures/fig_03_09_load_store_fsm.svg" alt="Figure 4-4 Load/Store Unit FSM" />
-  <div class="cad-caption"><strong>Figure 4-4.</strong> Load/Store Unit (rv_mem) Execution State Machine & AXI4 Handshake Flow (TI Standard)</div>
+  <div class="cad-caption"><strong>Figure 4-4.</strong> Load/Store Unit (rv_mem) Synthesizable 2-State Execution FSM & AXI4 Handshake Flow (TI Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
-  1. <strong>IDLE State:</strong> Awaits load or store instruction decode from the EX/MEM pipeline stage.
-  2. <strong>Load Branch (Top):</strong> Asserts <code>dmem_arvalid</code>, waits for <code>dmem_arready</code>, then captures read data on <code>dmem_rvalid</code> with pipeline stall active.
-  3. <strong>Store Branch (Bottom):</strong> Drives write address (AW) and write data (W) channels concurrently with calculated <code>dmem_wstrb</code> byte mask, awaiting <code>bvalid</code> response.
-  4. <strong>Completion / Error:</strong> Evaluates response status (<code>2b00</code> OKAY, <code>2b11</code> DECERR) and retires result to Writeback or triggers a Load/Store Access Fault exception.
+  1. <strong>MS_IDLE State (<code>2'd0</code>):</strong> Awaits memory instruction dispatch. On store (<code>valid_in && mem_write</code>), asserts <code>dmem_awvalid</code>, <code>dmem_wvalid</code>, steers write data (<code>rs2_data &lt;&lt; {alu_result[2:0], 3'b000}</code>), shifts byte strobes (<code>wstrb &lt;&lt; alu_result[2:0]</code>), asserts <code>dmem_bready=1</code>, raises <code>mem_active=1</code>, and transitions to <code>MS_DATA</code>. On load (<code>valid_in && mem_read</code>), asserts <code>dmem_arvalid</code>, sets <code>dmem_rready=1</code>, raises <code>mem_active=1</code>, and transitions to <code>MS_DATA</code>. Non-memory instructions retire in 1 cycle without stall.
+  2. <strong>MS_DATA State (<code>2'd2</code>):</strong> Holds pipeline stall active (<code>mem_stall = mem_active && (mstate != MS_DONE)</code>). Clears channel valids as slaves acknowledge (<code>awready</code>, <code>wready</code>, <code>arready</code>).
+  3. <strong>Store Completion:</strong> Upon <code>dmem_bvalid</code>, deasserts <code>dmem_bready</code>, asserts <code>valid_out=1</code>, deasserts <code>mem_active=0</code>, and returns to <code>MS_IDLE</code>.
+  4. <strong>Load Alignment & Sign-Extension:</strong> Upon <code>dmem_rvalid</code>, captures <code>dmem_rdata</code>, right-shifts by byte offset (<code>dmem_rdata &gt;&gt; {dmem_araddr[2:0], 3'b000}</code>), executes <code>extend_load</code> according to <code>funct3</code> (LB, LH, LW, LD, LBU, LHU, LWU), asserts <code>valid_out=1</code>, deasserts <code>mem_active=0</code>, and returns to <code>MS_IDLE</code>.
+  5. <strong>Forwarding Suppression Guard:</strong> <code>fwd_mem_valid = valid_out &amp;&amp; reg_write_out &amp;&amp; !mem_active</code> prevents advertising stale register results while memory transfers are in flight.
   </div>
 </div>
 
-#### Load/Store Execution FSM State Transition Table
+#### Load/Store Execution FSM State Transition Table (`backend/rv_mem/rv_mem.v`)
 | Current State | Evaluation Conditions / Inputs | Next State | Asserted Control Outputs | Architectural Action / Datapath Operation |
 | :---: | :--- | :---: | :--- | :--- |
-| **`IDLE`** (`2b00`) | `!mem_read && !mem_write` | `IDLE` | `dmem_arvalid=0`, `dmem_awvalid=0`, `dmem_wvalid=0`, `mem_stall=0` | Quiescent pipeline flow; non-memory instructions pass without wait states. |
-| **`IDLE`** (`2b00`) | `mem_read && !mem_write` | `LOAD_ADDR` | `dmem_arvalid=1`, `dmem_araddr=alu_result`, `mem_stall=1` | Initiate memory read address handshake; stall pipeline stages IF, ID, EX. |
-| **`IDLE`** (`2b00`) | `!mem_read && mem_write` | `STORE_DATA`| `dmem_awvalid=1`, `dmem_wvalid=1`, `dmem_wstrb=gen_wstrb`, `mem_stall=1` | Initiate memory write address and data handshakes; format byte strobes. |
-| **`LOAD_ADDR`** (`2b01`) | `!dmem_arready` | `LOAD_ADDR` | `dmem_arvalid=1`, `mem_stall=1` | Wait for AXI4 crossbar slave address acknowledgement. |
-| **`LOAD_ADDR`** (`2b01`) | `dmem_arready && !dmem_rvalid` | `LOAD_WAIT` | `dmem_arvalid=0`, `mem_stall=1` | Address accepted; enter wait state for memory read data return. |
-| **`LOAD_ADDR`** (`2b01`) | `dmem_arready && dmem_rvalid` | `IDLE` | `dmem_arvalid=0`, `mem_stall=0`, `wb_load_data=format(dmem_rdata)` | Zero-wait-state fast read return; format and latch load operand. |
-| **`LOAD_WAIT`** (`2b10`) | `!dmem_rvalid` | `LOAD_WAIT` | `mem_stall=1` | Awaiting read data from DDR4 controller or APB peripheral. |
-| **`LOAD_WAIT`** (`2b10`) | `dmem_rvalid && (dmem_rresp == 2b00)` | `IDLE` | `mem_stall=0`, `wb_load_data=format(dmem_rdata)` | Successful load; extract byte/half/word and sign-extend to 64 bits. |
-| **`LOAD_WAIT`** (`2b10`) | `dmem_rvalid && (dmem_rresp == 2b11)` | `IDLE` | `mem_stall=0`, `trap_load_access_fault=1` | DECERR received; trigger Load Access Fault exception (`mcause = 0x5`). |
-| **`STORE_DATA`** (`2b11`)| `!(dmem_awready && dmem_wready)` | `STORE_DATA`| `dmem_awvalid=!aw_done`, `dmem_wvalid=!w_done`, `mem_stall=1` | Wait for address write and data write channel acceptances. |
-| **`STORE_DATA`** (`2b11`)| `aw_done && w_done && !dmem_bvalid` | `STORE_RESP`| `mem_stall=1`, `dmem_bready=1` | Address and data accepted; awaiting write response confirmation. |
-| **`STORE_RESP`** (`2b10`)| `dmem_bvalid && (dmem_bresp == 2b00)` | `IDLE` | `mem_stall=0`, `dmem_bready=1` | Write acknowledged OKAY; release pipeline stall. |
-| **`STORE_RESP`** (`2b10`)| `dmem_bvalid && (dmem_bresp == 2b11)` | `IDLE` | `mem_stall=0`, `trap_store_access_fault=1` | DECERR received; trigger Store Access Fault exception (`mcause = 0x7`). |
+| **`MS_IDLE`** (`2'd0`) | `!mem_read && !mem_write` | `MS_IDLE` | `mem_active=0`, `mem_stall=0`, `valid_out=valid_in` | Quiescent pipeline flow; non-memory instructions pass without wait states. |
+| **`MS_IDLE`** (`2'd0`) | `valid_in && mem_read` | `MS_DATA` | `dmem_arvalid=1`, `dmem_araddr=alu_result[39:0]`, `dmem_rready=1`, `mem_active=1`, `valid_out=0` | Initiate AXI4 memory read handshake; assert `mem_stall=1` to freeze IF, ID, EX. |
+| **`MS_IDLE`** (`2'd0`) | `valid_in && mem_write` | `MS_DATA` | `dmem_awvalid=1`, `dmem_wvalid=1`, `dmem_bready=1`, `mem_active=1`, `valid_out=0` | Initiate AXI4 write; steer `wdata << {addr[2:0], 3'b0}` and `wstrb << addr[2:0]`; assert `mem_stall=1`. |
+| **`MS_DATA`** (`2'd2`) | `dmem_awready` | `MS_DATA` | `dmem_awvalid <= 0` | Address write channel acknowledged by slave; clear `awvalid`. |
+| **`MS_DATA`** (`2'd2`) | `dmem_wready` | `MS_DATA` | `dmem_wvalid <= 0` | Write data channel acknowledged by slave; clear `wvalid`. |
+| **`MS_DATA`** (`2'd2`) | `dmem_arready` | `MS_DATA` | `dmem_arvalid <= 0` | Address read channel acknowledged by slave; clear `arvalid`. |
+| **`MS_DATA`** (`2'd2`) | `dmem_bvalid` (Store Done) | `MS_IDLE` | `dmem_bready <= 0`, `valid_out <= 1`, `mem_active <= 0` | Write acknowledged OKAY; release pipeline stall; instruction commits. |
+| **`MS_DATA`** (`2'd2`) | `dmem_rvalid` (Load Done) | `MS_IDLE` | `result <= extend_load(rdata >> shift, funct3)`, `valid_out <= 1`, `mem_active <= 0` | Read data returns; align by byte offset and sign/zero-extend; release `mem_stall`. |
 
 ---
 
@@ -311,15 +307,15 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 ### 2. Clock-Accurate Pipeline Timing & Hazard Resolution [RTL-derived]
 
 <div class="cad-figure">
-  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the cycle-by-cycle signal propagation through the 5-stage pipeline across 10 discrete clock cycles, observing steady-state streaming, EX-to-EX operand forwarding, load-use stall bubble insertion, and branch flush redirection.</div>
-  <img src="figures/fig_03_10_pipeline_timing.svg" alt="Figure 5-1b Pipeline Timing Diagram" />
-  <div class="cad-caption"><strong>Figure 5-1b.</strong> Clock-Accurate 5-Stage Pipeline Timing Waveform Trace [RTL-derived] (Texas Instruments Standard)</div>
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Analyze the cycle-by-cycle signal propagation through the 5-stage pipeline across 10 discrete clock cycles, observing steady-state streaming, EX-to-EX operand forwarding, load-use stall bubble insertion via `mem_stall`, and branch flush redirection via `flush_raw`.</div>
+  <img src="figures/fig_03_10_pipeline_timing.svg" alt="Figure 3-10 Pipeline Timing Diagram" />
+  <div class="cad-caption"><strong>Figure 3-10.</strong> Clock-Accurate 5-Stage Pipeline Timing Waveform Trace [RTL-derived] (Texas Instruments TMS320C6454 Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Timing Provenance & Parameters:</strong> <code>[RTL-derived]</code> from <code>backend/rv_core_top/rv_core_top.v</code>. Single clock domain <code>clk</code> (100 MHz, 10 ns period), rising-edge active.
-  2. <strong>Cycles 1–4 (Streaming):</strong> Instructions I0–I3 flow through IF, ID, EX, MEM, WB with IPC = 1.0.
-  3. <strong>Cycle 5 (EX-to-EX Bypass):</strong> RAW hazard on register <code>x1</code> is resolved transparently via Distance 1 forwarding without stalling the pipeline.
-  4. <strong>Cycles 6–7 (Load-Use Interlock):</strong> Load instruction at Cycle 6 triggers <code>stall_pc=1</code> and <code>stall_if_id=1</code> while injecting a <code>NOP</code> bubble into EX; data arrives at Cycle 7 and forwards to EX.
-  5. <strong>Cycles 8–9 (Branch Flush):</strong> Taken branch evaluates in EX at Cycle 8, asserting <code>flush_if=1</code> and <code>flush_id=1</code> to purge speculative instructions and redirecting PC to target.
+  2. <strong>Cycles 1–4 (Streaming Execution):</strong> Instructions I0–I3 flow through IF, ID, EX, MEM, WB with IPC = 1.0.
+  3. <strong>Cycle 5 (EX-to-EX RAW Bypass):</strong> RAW data hazard on register <code>x1</code> is resolved transparently via Distance 1 forwarding without stalling the pipeline.
+  4. <strong>Cycles 6–7 (Load-Use Interlock via `mem_stall`):</strong> Load instruction at Cycle 6 triggers <code>mem_stall = mem_active &amp;&amp; (mstate != MS_DONE)</code> in <code>rv_mem.v</code>, which asserts <code>stall = 1</code> in <code>rv_core_top.v:303</code> (freezing Fetch and Decode) while injecting a bubble into EX; data arrives at Cycle 8 and forwards to EX via <code>fwd_mem_data</code>.
+  5. <strong>Cycles 8–10 (Branch Redirection via `flush_raw`):</strong> Taken branch evaluates in EX at Cycle 9, asserting <code>flush_raw = branch_taken || exception</code> in <code>rv_core_top.v:100</code> (buffered via <code>BUFX4</code>) to purge speculative instructions in IF and ID, redirecting PC to target <code>0x2000</code>.
   </div>
 </div>
 
@@ -330,12 +326,12 @@ $$\text{wb\_data} = \begin{cases} \text{mem\_rdata} & \text{if } \text{mem\_to\_
 | **C2** | $\uparrow$ `clk` | `0x1004` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Bubble | Bubble | Decode extracts imm=10, rd=x1; PC advances to `0x1004`. |
 | **C3** | $\uparrow$ `clk` | `0x1008` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Bubble | ALU computes $0 + 10 = 10$; Decode extracts imm=20, rd=x2. |
 | **C4** | $\uparrow$ `clk` | `0x100C` | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | Bubble | Memory stage idle (no load/store); ALU computes $0 + 20 = 20$. |
-| **C5** | $\uparrow$ `clk` | `0x1010` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | **RAW Bypass Active**: `FwdA = 2b01` (EX-to-EX) forwards `x2=20` and `FwdB = 2b10` (MEM-to-EX) forwards `x1=10`. |
-| **C6** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | Decode evaluates `Load_Use_Hazard = 1` for `x5`. |
-| **C7** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | **Stall Injected**: `stall_pc=1`, `stall_if_id=1`, `flush_id_ex=1`. Memory stage issues `dmem_arvalid`. |
-| **C8** | $\uparrow$ `clk` | `0x1018` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | Load data returns; **MEM-to-EX Bypass** forwards `x5` directly to ALU operand A. |
-| **C9** | $\uparrow$ `clk` | `0x101C` | `ANDI x7, x6, 0xF` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | ALU computes `x6`; branch in ID extracts target address. |
-| **C10**| $\uparrow$ `clk` | `0x2000` | `Target Instr`    | **NOP (Flushed)** | **NOP (Flushed)** | `BEQ (Taken)`     | `ADD  x6, x5, x1` | **Branch Taken**: Evaluated in EX; `branch_taken=1`, `flush=1` purges IF and ID; PC updates to `0x2000`. |
+| **C5** | $\uparrow$ `clk` | `0x1010` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `ADDI x1, x0, 10` | **RAW Bypass Active**: Forwarding network routes operands without stalling. |
+| **C6** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | `ADD  x3, x1, x2` | `ADDI x2, x0, 20` | `LD` enters EX; address computed; `MS_IDLE` initiates bus read. |
+| **C7** | $\uparrow$ `clk` | `0x1014` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | `SUB  x4, x3, x1` | **Stall Injected**: `mem_stall=1` freezes IF and ID; `stall=1` in `rv_core_top.v`. `dmem_arvalid` issued. |
+| **C8** | $\uparrow$ `clk` | `0x1018` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | `LD   x5, 0(x4)`  | Load data returns (`dmem_rvalid=1`); `fwd_mem_valid=1` bypasses `x5` directly to ALU operand A. |
+| **C9** | $\uparrow$ `clk` | `0x101C` | `ANDI x7, x6, 0xF` | `BEQ  x6, x0, tgt` | `ADD  x6, x5, x1` | `ADD  x6, x5, x1` | **NOP (Bubble)**  | ALU computes `x6`; branch evaluates in ID/EX. |
+| **C10**| $\uparrow$ `clk` | `0x2000` | `Target Instr`    | **NOP (Flushed)** | **NOP (Flushed)** | `BEQ (Taken)`     | `ADD  x6, x5, x1` | **Branch Taken**: Evaluated in EX; `flush_raw = branch_taken \|\| exception` purges IF and ID; PC updates to `0x2000`. |
 
 ---
 

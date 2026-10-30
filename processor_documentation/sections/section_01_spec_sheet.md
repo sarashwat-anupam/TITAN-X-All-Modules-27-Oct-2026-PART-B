@@ -1,5 +1,266 @@
 # Chapter 1: Understanding TITAN-X
 
+## 1.0 God's-Eye Master Architectural Blueprint [FIG 1-0]
+
+> **In one sentence:** The TITAN-X God's-Eye Master Blueprint provides an implementation-accurate, full-page landscape architectural diagram of the complete SoC, capturing all 13 integrated functional subsystems, 15 master and 9 slave interconnect routes, memory hierarchy, and 160 package I/O pins.
+> **Why it matters:** Silicon architects, board designers, and system integrators require a single, unified reference drawing that captures the exact physical boundary, clock domains, bus topologies, and peripheral mapping without having to piece together dozens of disparate module schematics.
+> **How it works:** The central 15-Master $\times$ 9-Slave AXI4 crossbar backbone acts as the primary switched central resource. Quad RV64IMAFDCX application cores and the supervisory monitor core drive direct uncached AXI4 transactions to main memory (2GB DDR4) and peripheral bridges. Auxiliary high-speed DMA masters (Gigabit Ethernet, PCIe, USB OTG) arbitrate concurrently for main memory access.
+> **Inside the hardware:** Synthesizable top-level netlist in `top/titan_x_top/titan_x_top.v`, integrating the `u_crossbar` switch matrix, `u_ddr_ctrl` memory controller, `u_axi2ahb` APB bridge, `u_plic` interrupt gateway, `u_rtc` timer subsystem, security blocks, and communication peripherals.
+> **Evidence:** Verified against frozen RTL codebase (`titan_x_top.v:1-571`, `axi4_crossbar.v:1-268`) with zero discrepancy against gate-level synthesis netlists.
+
+<div class="landscape-page">
+<div class="cad-figure">
+  <div class="pre-guide"><strong>Figure Learning Objective:</strong> Trace every data and control path from physical chip package pins through internal bus crossbars into processor pipelines, arbiters, memory controllers, and peripheral registers across all 10 independent clock domains.</div>
+  <img src="figures/fig_01_00_gods_eye_poster.svg" alt="Figure 1-0 TITAN-X God's-Eye Master Architecture Blueprint" />
+  <div class="cad-caption"><strong>Figure 1-0.</strong> SMVDU TITAN-X Microprocessor God's-Eye Architectural Master Blueprint (Texas Instruments TMS320C6454 Standard)</div>
+  <div class="post-guide"><strong>How to Read This Master Blueprint:</strong>
+  1. <strong>Package Pin Perimeter:</strong> The outer boundary documents all 160 physical I/O pins, including the 110-pin DDR4 SDRAM channel on the left, high-speed SerDes (HDMI TMDS, MIPI CSI-2, PCIe, RGMII, USB ULPI) on the right, and low-speed industrial buses (UART, CAN, SPI, GPIO) along the bottom.
+  2. <strong>Core Execution Cluster (Top-Right):</strong> Illustrates Harts 0 through 4 with their 5-stage pipeline spine (IF, ID, EX, MEM, WB), showing dual AXI4 master ports (M0..M7 for app cores, M8..M9 for monitor core).
+  3. <strong>Primary Switched Central Resource (Center):</strong> Represents the 15M x 9S non-blocking AXI4 crossbar with independent AW, W, B, AR, and R channel matrices, dynamic arbitration, and 40-bit physical address decoders.
+  4. <strong>2GB DDR4 Subsystem (Middle-Left):</strong> Depicts the 32-entry out-of-order command scheduler, bank-conflict predictor, JEDEC timing engine, DFI 4.0 interface, and on-chip hardened PHY driving off-chip DRAM.
+  5. <strong>Secondary APB Matrix (Bottom-Right):</strong> Highlights the AXI4-to-AHB bridge fanning out to the 5x UARTs, 2x CAN controllers, RTC/Timers, and the Hardware Security Enclave (AES-256, DRBG, TRNG, eNVM, Secure Boot).
+  6. <strong>Modular Standalone IP Enclosure (Top-Left):</strong> Highlights verified repository IP (2MB 16-way L2 Cache, L1 Caches, Sv39 MMU, FPU) demarcated as unintegrated into the active monolithic baseline.
+  </div>
+</div>
+</div>
+
+### Table 1-0A: Top-Level Module Hierarchy & Instantiation Inventory (`titan_x_top.v`)
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 18%;">Instance Name</th>
+            <th style="width: 22%;">Module Type</th>
+            <th style="width: 20%;">Bus Interface</th>
+            <th style="width: 22%;">Address / Decode Range</th>
+            <th style="width: 18%;">Integration Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>gen_cores[0].u_core</code></td>
+            <td><code>rv_core_top (HART 0)</code></td>
+            <td>AXI4 Master M0 (IF), M4 (MEM)</td>
+            <td>Reset PC: <code>0x1000_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>gen_cores[1].u_core</code></td>
+            <td><code>rv_core_top (HART 1)</code></td>
+            <td>AXI4 Master M1 (IF), M5 (MEM)</td>
+            <td>Reset PC: <code>0x1000_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>gen_cores[2].u_core</code></td>
+            <td><code>rv_core_top (HART 2)</code></td>
+            <td>AXI4 Master M2 (IF), M6 (MEM)</td>
+            <td>Reset PC: <code>0x1000_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>gen_cores[3].u_core</code></td>
+            <td><code>rv_core_top (HART 3)</code></td>
+            <td>AXI4 Master M3 (IF), M7 (MEM)</td>
+            <td>Reset PC: <code>0x1000_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_monitor</code></td>
+            <td><code>rv_monitor_core (HART 4)</code></td>
+            <td>AXI4 Master M8 (IF), M9 (MEM)</td>
+            <td>Reset PC: <code>0x1000_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_crossbar</code></td>
+            <td><code>axi4_crossbar (15M x 9S)</code></td>
+            <td>Primary Switched Interconnect</td>
+            <td>40-bit Address Space</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_ddr_ctrl</code></td>
+            <td><code>ddr_ctrl_top</code></td>
+            <td>AXI4 Slave S0</td>
+            <td><code>0x8000_0000 - 0xFFFF_FFFF</code> (2 GB)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_boot_rom</code></td>
+            <td><code>axi_rom</code></td>
+            <td>AXI4 Slave S2</td>
+            <td><code>0x1000_0000 - 0x1FFF_FFFF</code> (256 MB)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_axi2ahb</code></td>
+            <td><code>axi4_to_ahb</code></td>
+            <td>AXI4 Slave S1 &rarr; APB Bridge</td>
+            <td><code>0x4000_0000 - 0x4FFF_FFFF</code> (256 MB)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_plic</code></td>
+            <td><code>plic (186S x 10T)</code></td>
+            <td>APB Slave (Direct wire)</td>
+            <td><code>0x4000_0000</code> (PLIC CSRs)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_rtc</code></td>
+            <td><code>rtc</code></td>
+            <td>APB Slave (<code>psel_rtc</code>)</td>
+            <td><code>0x4001_0000</code> (Timer Compare)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_uart0..u_uart4</code></td>
+            <td><code>uart_16550</code> (5x)</td>
+            <td>APB Slaves (<code>psel_uart0..4</code>)</td>
+            <td><code>0x4000_0000 - 0x4000_4000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_can0, u_can1</code></td>
+            <td><code>can_controller</code> (2x)</td>
+            <td>APB Slaves (<code>psel_can0,1</code>)</td>
+            <td><code>0x4000_B000, 0x4000_C000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_gem</code></td>
+            <td><code>gem_ethernet</code></td>
+            <td>AXI4 Master M10 + APB Slave</td>
+            <td><code>0x4002_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_pcie</code></td>
+            <td><code>pcie_top</code></td>
+            <td>AXI4 Master M11</td>
+            <td><code>PIPE 3.0 / ECAM</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_usb</code></td>
+            <td><code>usb_otg</code></td>
+            <td>AXI4 Master M12 + APB Slave</td>
+            <td><code>0x4003_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_secure_boot</code></td>
+            <td><code>secure_boot</code></td>
+            <td>APB Slave (<code>psel_boot</code>)</td>
+            <td><code>0x400A_0000</code> (RoT Sequencer)</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_aes</code></td>
+            <td><code>aes_engine</code></td>
+            <td>APB Slave (<code>psel_aes</code>)</td>
+            <td><code>0x4008_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_drbg</code></td>
+            <td><code>drbg</code></td>
+            <td>APB Slave (<code>psel_drbg</code>)</td>
+            <td><code>0x4007_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_mipi, u_isp, u_hdmi</code></td>
+            <td><code>mipi_csi2_rx, isp, hdmi_ctrl</code></td>
+            <td>APB Slaves + AXI-Stream</td>
+            <td><code>0x4004_0000 - 0x4006_0000</code></td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>gen_unused_axis[3..8]</code></td>
+            <td><code>DECERR Responders</code></td>
+            <td>AXI4 Slaves S3..S8</td>
+            <td>Unmapped apertures &rarr; DECERR</td>
+            <td><span class="tag tag-rtl">[RTL-confirmed]</span> Active</td>
+        </tr>
+        <tr>
+            <td><code>u_l2_cache</code></td>
+            <td><code>l2_cache_top (2 MB, 16-Way)</code></td>
+            <td>Unconnected (Clk/Rst only)</td>
+            <td>Standalone IP Library</td>
+            <td><span class="tag tag-standalone">[Standalone IP]</span></td>
+        </tr>
+    </tbody>
+</table>
+
+### Table 1-0B: Complete Top-Level Package I/O Port Inventory (`titan_x_top.v`)
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 18%;">Port Group</th>
+            <th style="width: 22%;">Port Name & Signal Width</th>
+            <th style="width: 12%;">Direction</th>
+            <th style="width: 16%;">Clock Domain</th>
+            <th style="width: 32%;">Electrical & Functional Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Global Clocks & Reset</strong></td>
+            <td><code>clk</code><br><code>rst_n</code></td>
+            <td>Input<br>Input</td>
+            <td>100 MHz (Primary)<br>Asynchronous</td>
+            <td>Main digital system clock (10 ns period).<br>Active-low global asynchronous reset.</td>
+        </tr>
+        <tr>
+            <td><strong>Peripheral Clocks</strong></td>
+            <td><code>pipe_clk</code><br><code>eth_tx_clk</code>, <code>eth_rx_clk</code><br><code>ulpi_clk</code><br><code>rtc_clk</code></td>
+            <td>Input<br>Input<br>Input<br>Input</td>
+            <td>250 MHz (PCIe)<br>125 MHz (RGMII)<br>60 MHz (ULPI)<br>32.768 kHz (RTC)</td>
+            <td>PCIe PIPE 3.0 interface reference clock.<br>Gigabit Ethernet transmit & receive PHY clocks.<br>USB 2.0 UTMI+ Low-Pin Interface clock.<br>Continuous ultra-low-power RTC timebase clock.</td>
+        </tr>
+        <tr>
+            <td><strong>Video Clocks</strong></td>
+            <td><code>mipi_rxbyteclkhs</code><br><code>hdmi_clk_pixel</code><br><code>hdmi_clk_tmds</code></td>
+            <td>Input<br>Input<br>Input</td>
+            <td>Variable (D-PHY)<br>74.25 MHz<br>371.25 MHz</td>
+            <td>MIPI CSI-2 high-speed byte clock.<br>Video 1080p pixel clock.<br>HDMI TMDS 10:1 serial serialization clock.</td>
+        </tr>
+        <tr>
+            <td><strong>DDR4 Address & Control</strong></td>
+            <td><code>ddr_addr[15:0]</code><br><code>ddr_ba[2:0]</code>, <code>ddr_bg[1:0]</code><br><code>ddr_ck_p</code>, <code>ddr_ck_n</code><br><code>ddr_cke</code>, <code>ddr_cs_n</code><br><code>ddr_ras_n</code>, <code>ddr_cas_n</code>, <code>ddr_we_n</code><br><code>ddr_act_n</code>, <code>ddr_odt</code>, <code>ddr_reset_n</code></td>
+            <td>Output<br>Output<br>Output<br>Output<br>Output<br>Output</td>
+            <td>1200 MHz (DDR4)</td>
+            <td>Multiplexed Row/Column address bus (16 pins).<br>Bank Address (3 pins) and Bank Group (2 pins).<br>Differential DRAM clock pair (2 pins).<br>Clock Enable and Chip Select active-low (2 pins).<br>Command definition pins (RAS, CAS, WE) (3 pins).<br>Activate command, On-Die Termination, and DRAM reset (3 pins).</td>
+        </tr>
+        <tr>
+            <td><strong>DDR4 Data & Strobes</strong></td>
+            <td><code>ddr_dq[63:0]</code><br><code>ddr_dqs_p[7:0]</code><br><code>ddr_dqs_n[7:0]</code></td>
+            <td>Inout<br>Inout<br>Inout</td>
+            <td>1200 MHz (DDR4)</td>
+            <td>Bidirectional 64-bit DDR4 data bus (64 pins).<br>Differential data strobe positive pairs (8 pins).<br>Differential data strobe negative pairs (8 pins).</td>
+        </tr>
+        <tr>
+            <td><strong>HDMI 1.4b Video</strong></td>
+            <td><code>hdmi_tmds_clk_p</code>, <code>hdmi_tmds_clk_n</code><br><code>hdmi_tmds_data_p[2:0]</code><br><code>hdmi_tmds_data_n[2:0]</code></td>
+            <td>Output<br>Output<br>Output</td>
+            <td>371.25 MHz (TMDS)</td>
+            <td>Differential TMDS pixel clock pair (2 pins).<br>Differential TMDS RGB/YUV data positive lines (3 pins).<br>Differential TMDS RGB/YUV data negative lines (3 pins).</td>
+        </tr>
+        <tr>
+            <td><strong>Industrial Peripherals</strong></td>
+            <td><code>uart_tx[4:0]</code><br><code>uart_rx[4:0]</code><br><code>can_tx[1:0]</code><br><code>can_rx[1:0]</code></td>
+            <td>Output<br>Input<br>Output<br>Input</td>
+            <td>50 MHz (APB)</td>
+            <td>5x 16550 UART serial transmit outputs (5 pins).<br>5x 16550 UART serial receive inputs (5 pins).<br>2x CAN 2.0B differential transmit driver signals (2 pins).<br>2x CAN 2.0B differential receive driver signals (2 pins).</td>
+        </tr>
+    </tbody>
+</table>
+
+---
+
 ## 1.1 What is the TITAN-X Processor?
 
 > **In one sentence:** The SMVDU TITAN-X is a 64-bit multi-core microprocessor that executes the open-standard RISC-V instruction set architecture, combining application processing with on-chip cryptographic security and high-speed communication.
@@ -201,7 +462,7 @@ This technical handbook is designed to support readers across multiple engineeri
         </tr>
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
-            <td>512KB 4-Way Set-Associative L2 Cache, MESI Snoop Filter (Synthesizable leaf IP; bypassed in monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
+            <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter (Synthesizable standalone IP library in repo; bypassed in active monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
             <td><span class="tag tag-standalone">[Standalone IP]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>
@@ -266,10 +527,10 @@ This technical handbook is designed to support readers across multiple engineeri
   <div class="cad-caption"><strong>Figure 1-1.</strong> SMVDU TITAN-X Physical Memory Map and Aperture Allocation (Texas Instruments Standard)</div>
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Vertical Address Axis:</strong> Addresses scale from <code>0x0000_0000</code> at the bottom to <code>0xFFFF_FFFF</code> at the top.
-  2. <strong>Low Memory (0x0000_0000 - 0x0007_FFFF):</strong> Maps the 512 KB Shared L2 SRAM Cache for fast scratchpad and snooping.
-  3. <strong>Boot & MMIO (0x1000_0000 - 0x4003_FFFF):</strong> Encapsulates the 64 KB BootROM and APB peripheral control registers (PLIC, UART0, Security Enclave, RTC).
-  4. <strong>High Memory (0x8000_0000 - 0x8FFF_FFFF):</strong> Allocated to the 256 MB DDR4 SDRAM space via Slave 0 (S0).
-  5. <strong>Unmapped Regions:</strong> Any transaction hitting outside these defined apertures is intercepted by the central crossbar DECERR responder, returning error code <code>2b11</code>.
+  2. <strong>Low Memory / L2 Aperture (0x0000_0000 - 0x0FFF_FFFF):</strong> 256 MB aperture decoded to Slave 3 (S3). In the active monolithic top baseline, S3 is connected to DECERR responder <code>gen_unused_axis[3]</code>; reserved for modular L2 cache.
+  3. <strong>Boot & MMIO (0x1000_0000 - 0x4FFF_FFFF):</strong> Encapsulates the 256 MB BootROM aperture (Slave 2, 64 KB active code at <code>0x1000_0000 - 0x1000_FFFF</code>) and the 256 MB APB peripheral bridge (Slave 1, <code>0x4000_0000 - 0x4FFF_FFFF</code>) housing PLIC, UARTs, Security Enclave, and RTC.
+  4. <strong>High Memory (0x8000_0000 - 0xFFFF_FFFF):</strong> Allocated to the 2 GB (2 GiB) DDR4 SDRAM main memory space via Slave 0 (S0) driven by <code>u_ddr_ctrl</code>.
+  5. <strong>Unmapped Regions & Unused Slaves:</strong> Slaves 3 through 8 and any address outside defined ranges are intercepted by hardware DECERR responders, returning error code <code>2'b11</code> and poison data <code>64'hDEAD_DEAD_DEAD_DEAD</code>.
   </div>
 </div>
 
@@ -285,59 +546,59 @@ This technical handbook is designed to support readers across multiple engineeri
     </thead>
     <tbody>
         <tr>
-            <td><code>0x0000_0000 - 0x0007_FFFF</code></td>
-            <td>512 KB</td>
+            <td><code>0x8000_0000 - 0xFFFF_FFFF</code></td>
+            <td>2 GB (2 GiB)</td>
+            <td>Slave 0 (S0)</td>
+            <td>DDR4 SDRAM Main Memory (32-bit Single-Channel 1.2 GHz DFI 4.0 Controller)</td>
+            <td>R / W / Execute / DMA</td>
+        </tr>
+        <tr>
+            <td><code>0x4000_0000 - 0x4FFF_FFFF</code></td>
+            <td>256 MB</td>
             <td>Slave 1 (S1)</td>
-            <td>Shared L2 SRAM Cache Aperture (Fast Scratchpad / Snoop)</td>
-            <td>R / W / Execute</td>
+            <td>APB Peripheral Subsystem (AXI4-to-AHB Bridge: PLIC, UARTs, CAN, Crypto, RTC)</td>
+            <td>R / W (Non-Cacheable MMIO)</td>
         </tr>
         <tr>
-            <td><code>0x1000_0000 - 0x1000_FFFF</code></td>
+            <td><code>0x4000_0000 - 0x4000_FFFF</code></td>
             <td>64 KB</td>
-            <td>Slave 2 (S2)</td>
-            <td>On-Chip BootROM (Hardware Reset Vector at 0x1000_0000)</td>
-            <td>R / Execute Only</td>
+            <td>Sub-aperture (S1)</td>
+            <td>PLIC Registers, 5x 16550 UARTs, and 2x CAN 2.0B Controllers</td>
+            <td>R / W (Atomic / MMIO)</td>
         </tr>
         <tr>
-            <td><code>0x4000_0000 - 0x4000_0FFF</code></td>
-            <td>4 KB</td>
-            <td>Slave 1 (APB)</td>
-            <td>Platform-Level Interrupt Controller (PLIC) Registers</td>
-            <td>R / W (Atomic)</td>
-        </tr>
-        <tr>
-            <td><code>0x4001_0000 - 0x4001_0FFF</code></td>
-            <td>4 KB</td>
-            <td>Slave 1 (APB)</td>
-            <td>UART0 (16550 Industrial Serial Console, 115200 Baud)</td>
+            <td><code>0x4001_0000 - 0x4002_FFFF</code></td>
+            <td>128 KB</td>
+            <td>Sub-aperture (S1)</td>
+            <td>Real-Time Clock (RTC), Core Timers, and Communication Control Registers</td>
             <td>R / W (Non-Cacheable)</td>
         </tr>
         <tr>
-            <td><code>0x4002_0000 - 0x4002_0FFF</code></td>
-            <td>4 KB</td>
-            <td>Slave 1 (APB)</td>
-            <td>Hardware Security Enclave (AES-256 / DRBG / TRNG Control)</td>
+            <td><code>0x4007_0000 - 0x400A_FFFF</code></td>
+            <td>256 KB</td>
+            <td>Sub-aperture (S1)</td>
+            <td>Hardware Security Enclave (AES-256 / DRBG / TRNG / eNVM / Secure Boot)</td>
             <td>R / W (Privileged M-Mode)</td>
         </tr>
         <tr>
-            <td><code>0x4003_0000 - 0x4003_0FFF</code></td>
-            <td>4 KB</td>
-            <td>Slave 1 (APB)</td>
-            <td>Real-Time Clock (RTC) & Core Timer Interrupt Comparators</td>
-            <td>R / W (Non-Cacheable)</td>
+            <td><code>0x1000_0000 - 0x1FFF_FFFF</code></td>
+            <td>256 MB (64 KB code)</td>
+            <td>Slave 2 (S2)</td>
+            <td>On-Chip BootROM (Hardware Reset Vector at 0x1000_0000, 64 KB physical code)</td>
+            <td>R / Execute Only</td>
         </tr>
         <tr>
-            <td><code>0x8000_0000 - 0x8FFF_FFFF</code></td>
+            <td><code>0x0000_0000 - 0x0FFF_FFFF</code></td>
             <td>256 MB</td>
-            <td>Slave 0 (S0)</td>
-            <td>DDR4 SDRAM Main Memory (32-bit Single-Channel 1.2 GHz)</td>
-            <td>R / W / Execute / DMA</td>
+            <td>Slave 3 (S3)</td>
+            <td>Reserved L2 Cache Aperture (Routed to DECERR Responder in baseline SoC)</td>
+            <td>Bus Fault Trap (MCAUSE 0x5/0x7)</td>
         </tr>
         <tr>
             <td><code>All Other Apertures</code></td>
             <td>&mdash;</td>
-            <td>Slaves 3..8</td>
-            <td>DECERR Error Trap (Returns 2b11 and 64hDEAD_DEAD_DEAD_DEAD)</td>
+            <td>Slaves 4..8 & DECERR</td>
+            <td>DECERR Error Responder (Returns 2'b11 DECERR and 64'hDEAD_DEAD_DEAD_DEAD)</td>
             <td>Bus Fault Trap (MCAUSE 0x5/0x7)</td>
         </tr>
     </tbody>

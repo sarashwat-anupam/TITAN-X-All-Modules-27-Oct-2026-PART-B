@@ -15,8 +15,9 @@
   <div class="post-guide"><strong>How to Read This Diagram:</strong>
   1. <strong>Central Spine:</strong> The wide vertical column represents the 15M&times;9S AXI4 crossbar routing transactions between 15 masters and 9 slaves.
   2. <strong>Left Peripherals:</strong> Low-speed communication (UART, CAN, I2C, SPI) and high-speed I/O (GbE, PCIe, USB) connect via dedicated APB bridges and AXI masters.
-  3. <strong>Right Megamodule:</strong> The dashed box encloses the 5-Core compute complex, shared L2 cache, and cryptographic security enclave.
-  4. <strong>Footnotes [A]..[E]:</strong> Provide exact microarchitectural operational details for DDR4, crossbar, boot sequencing, APB bridging, and reset synchronization.
+  3. <strong>Compute Megamodule (Right):</strong> Encloses the 5-Core compute complex and cryptographic security enclave, driving direct uncached AXI4 master channels (M0..M9) into the central crossbar.
+  4. <strong>Standalone IP Library Enclosure (Top-Left):</strong> Segregates repository intellectual property (2MB 16-way L2 Cache, 32KB L1 Caches, Sv39 MMU, FPU) verified in unit testbenches from the active monolithic tape-out datapath.
+  5. <strong>Footnotes [A]..[E]:</strong> Provide exact microarchitectural operational details for DDR4, crossbar, boot sequencing, APB bridging, and reset synchronization.
   </div>
 </div>
 
@@ -88,9 +89,9 @@
         </tr>
         <tr>
             <td><strong>Memory Hierarchy</strong></td>
-            <td><code>ddr_ctrl_top</code> (DDR4 Controller)<br><code>axi_rom</code> (BootROM at 0x1000_0000)</td>
-            <td><code>l2_cache_top</code>, <code>l2_snoop_filter</code><br><code>rv_icache</code> (32KB L1I), <code>rv_dcache</code> (32KB L1D)<br><code>sram_32x64</code>, <code>sram_512kx8</code></td>
-            <td>Cores issue memory requests directly to AXI4 crossbar. L2 cache present as standalone IP.</td>
+            <td><code>ddr_ctrl_top</code> (2GB DDR4 Controller)<br><code>axi_rom</code> (BootROM at 0x1000_0000)</td>
+            <td><code>l2_cache_top</code> (2MB 16-Way), <code>l2_snoop_filter</code><br><code>rv_icache</code> (32KB L1I), <code>rv_dcache</code> (32KB L1D)<br><code>sram_32x64</code>, <code>sram_512kx8</code> (4x banks)</td>
+            <td>Cores issue memory requests directly to AXI4 crossbar in uncached mode. 2MB L2 cache exists as standalone IP.</td>
         </tr>
         <tr>
             <td><strong>System Interconnect</strong></td>
