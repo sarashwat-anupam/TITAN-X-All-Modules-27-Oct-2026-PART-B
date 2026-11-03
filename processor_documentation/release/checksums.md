@@ -14,6 +14,7 @@
 | Official Publication Word Handbook (Full Justification & Seamless Header/Footer) | `TITAN_X_Technical_Handbook.docx` | 10,171,420 | `6c6cb7743fe2892fddf8f7b22377b8c0cc5bdb2807a6ad1406b6c7b6e1e4061a` |
 | God's-Eye Master Architectural Blueprint A1 Vector PDF | `TITAN_X_Master_Architecture_Poster_A1.pdf` | 205,757 | `f10c8093184d4c5a65548b86b63bede41b0976fe74bc54028cefecb69ae69000` |
 | God's-Eye Master Architectural Blueprint A1 300 DPI High-Res Image | `TITAN_X_Master_Architecture_Poster_A1_300dpi.png` | 3,727,638 | `96013400410b404a736573e3656738ae5ada43bd2489e25e303a20cc99d4be1b` |
+| Complete 4-in-1 Master Deliverables Zip Archive | `TITAN_X_Final_Deliverables_Bundle.zip` | 18,740,944 | `d724a60eae5c529ef93c4d04087c4a078f8ae454d1da33cb635cd1da91db6300` |
 | Machine-Readable Module Inventory (JSON, 72 modules) | `module_instance_inventory.json` | 71,632 | `1e628004b140285a6b42ba290ee4bfa41f247eeca7962aa2055d1cfd9f39b4e2` |
 | Machine-Readable Module Inventory (CSV, 72 modules) | `module_instance_inventory.csv` | 24,532 | `87f778e8dc6166b1f44e924ed6ef6168749a3cdb32ded149fbf6b3838db4d2d8` |
 | Top-Level Port & Pin Inventory (JSON, 34 ports, 143 physical pins) | `top_port_inventory.json` | 8,330 | `7f1bfda043da7bc6fc3d94f145e92fbce250ad65071ff4132c58d18ca1c1a7a3` |
