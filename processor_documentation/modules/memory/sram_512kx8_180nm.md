@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/sram_512kx8_180nm/sram_512kx8_180nm.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/sram_512kx8_180nm/sram_512kx8_180nm.v)
+* **Architectural Classification**: `[ACTIVE-PARTIAL]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `l2_cache_top` -> `u_sram`
 * **Hardware Standard**: SCL 180nm High-Density Synchronous RAM
 * **Target Technology**: Up to 166 MHz
 * **Verification Scope**: Verified in tb_sram_512kx8_180nm with pattern retention and boundary address tests.
@@ -51,6 +55,8 @@ Operates with synchronous chip enable (cen), write enable (wen), and 19-bit addr
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_sram_512kx8_180nm.v`. All assertions, state transitions, and protocol timing checks have passed.
 

@@ -1,35 +1,35 @@
-port_name,direction,width,clock_domain,interface_group,boundary_type
-clk,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
-rst_n,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
-ddr_addr,output,[15:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_ba,output,[2:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_bg,output,[1:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_ck_p,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_ck_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_cke,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_cs_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_ras_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_cas_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_we_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_reset_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_odt,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_act_n,output,[0:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_dq,inout,[63:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_dqs_p,inout,[7:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-ddr_dqs_n,inout,[7:0],sys_clk_100m,Memory (DDR4),Package Pad Boundary
-pipe_clk,input,[0:0],dedicated_domain,System/Control,Package Pad Boundary
-eth_tx_clk,input,[0:0],dedicated_domain,Network/Ethernet,Package Pad Boundary
-eth_rx_clk,input,[0:0],dedicated_domain,Network/Ethernet,Package Pad Boundary
-ulpi_clk,input,[0:0],sys_clk_100m,System/Control,Package Pad Boundary
-mipi_rxbyteclkhs,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_clk_pixel,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_clk_tmds,input,[0:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_tmds_clk_p,output,[0:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_tmds_clk_n,output,[0:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_tmds_data_p,output,[2:0],sys_clk_100m,Video,Package Pad Boundary
-hdmi_tmds_data_n,output,[2:0],sys_clk_100m,Video,Package Pad Boundary
-rtc_clk,input,[0:0],dedicated_domain,System/Control,Package Pad Boundary
-uart_tx,output,[4:0],sys_clk_100m,UART,Package Pad Boundary
-uart_rx,input,[4:0],sys_clk_100m,UART,Package Pad Boundary
-can_tx,output,[1:0],sys_clk_100m,CAN,Package Pad Boundary
-can_rx,input,[1:0],sys_clk_100m,CAN,Package Pad Boundary
+port_name,direction,width_str,bit_count,functional_group,description
+clk,input,[0:0],1,Clocks & Global Resets,Primary 50 MHz SoC reference clock
+rst_n,input,[0:0],1,Clocks & Global Resets,Active-low asynchronous system-wide power-on reset
+ddr_addr,output,[15:0],16,DDR4 Memory Controller Interface (Slave 0),Multiplexed address bus transmitting row/column/bank addresses
+ddr_ba,output,[2:0],3,DDR4 Memory Controller Interface (Slave 0),Bank address inputs selecting bank within bank group
+ddr_bg,output,[1:0],2,DDR4 Memory Controller Interface (Slave 0),Bank group address inputs selecting bank group
+ddr_ck_p,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Differential clock output to external SDRAM (positive)
+ddr_ck_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Differential clock output to external SDRAM (negative)
+ddr_cke,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Clock enable for power-down and self-refresh controls
+ddr_cs_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Active-low chip select activating command inputs
+ddr_ras_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Row address strobe command input
+ddr_cas_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Column address strobe command input
+ddr_we_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Write enable command input
+ddr_reset_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Active-low asynchronous hardware reset for DDR4 SDRAM
+ddr_odt,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),On-Die Termination control pin
+ddr_act_n,output,[0:0],1,DDR4 Memory Controller Interface (Slave 0),Active-low activation command input
+ddr_dq,inout,[63:0],64,DDR4 Memory Controller Interface (Slave 0),64-bit bidirectional data bus for memory read and write bursts
+ddr_dqs_p,inout,[7:0],8,DDR4 Memory Controller Interface (Slave 0),Differential data strobe byte lanes (positive)
+ddr_dqs_n,inout,[7:0],8,DDR4 Memory Controller Interface (Slave 0),Differential data strobe byte lanes (negative)
+pipe_clk,input,[0:0],1,High-Speed Peripheral Clocks,250 MHz PCIe Gen2 PHY Interface for PCI Express (PIPE) clock
+eth_tx_clk,input,[0:0],1,High-Speed Peripheral Clocks,125 MHz Gigabit Ethernet transmit GMII/RGMII clock
+eth_rx_clk,input,[0:0],1,High-Speed Peripheral Clocks,125 MHz Gigabit Ethernet receive GMII/RGMII clock
+ulpi_clk,input,[0:0],1,High-Speed Peripheral Clocks,60 MHz USB 2.0 UTMI+ Low Pin Interface clock
+mipi_rxbyteclkhs,input,[0:0],1,Video & Display Interfaces,MIPI CSI-2 D-PHY High-Speed receive byte clock
+hdmi_clk_pixel,input,[0:0],1,Video & Display Interfaces,148.5 MHz pixel clock for 1080p60 video rasterizer
+hdmi_clk_tmds,input,[0:0],1,Video & Display Interfaces,742.5 MHz 5x serialized TMDS bit clock
+hdmi_tmds_clk_p,output,[0:0],1,Video & Display Interfaces,DVI/HDMI TMDS differential clock line (positive)
+hdmi_tmds_clk_n,output,[0:0],1,Video & Display Interfaces,DVI/HDMI TMDS differential clock line (negative)
+hdmi_tmds_data_p,output,[2:0],3,Video & Display Interfaces,3-channel differential TMDS serial data (RGB/YCbCr) (positive)
+hdmi_tmds_data_n,output,[2:0],3,Video & Display Interfaces,3-channel differential TMDS serial data (RGB/YCbCr) (negative)
+rtc_clk,input,[0:0],1,Low-Speed Communications & Timers,32.768 kHz precision crystal oscillator clock input
+uart_tx,output,[4:0],5,Low-Speed Communications & Timers,Serial UART transmit data lines for channels 0 to 4
+uart_rx,input,[4:0],5,Low-Speed Communications & Timers,Serial UART receive data lines for channels 0 to 4
+can_tx,output,[1:0],2,Low-Speed Communications & Timers,Controller Area Network serial transmit lines for CAN0 and CAN1
+can_rx,input,[1:0],2,Low-Speed Communications & Timers,Controller Area Network serial receive lines for CAN0 and CAN1

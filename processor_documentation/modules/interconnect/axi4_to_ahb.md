@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_to_ahb/axi4_to_ahb.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_to_ahb/axi4_to_ahb.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_axi2ahb`
 * **Hardware Standard**: AMBA AXI4-Lite to AMBA 3 AHB-Lite Protocol Conversion
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_axi4_to_ahb with back-to-back read/write operations and wait-state assertions.
@@ -80,6 +84,8 @@ Sequences through IDLE, ADDR_PHASE, and DATA_PHASE states. Buffers write data an
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_axi4_to_ahb.v`. All assertions, state transitions, and protocol timing checks have passed.
 

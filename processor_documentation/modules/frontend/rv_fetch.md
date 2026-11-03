@@ -4,6 +4,10 @@
 
 * **Subsystem**: FRONTEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_fetch/rv_fetch.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_fetch/rv_fetch.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_core_top` -> `u_fetch`
 * **Hardware Standard**: RISC-V Unprivileged ISA v2.2 (RV64I), AXI4-Lite Protocol
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_fetch with full branch redirection stimulus, trap redirects, and single-cycle stall assertions. Telemetry documented in verification_waves/rv_fetch_gtkwave.png.
@@ -60,6 +64,10 @@ The fetch finite state machine operates between IDLE, REQUEST, and WAIT_DATA sta
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 4: Formal Verification (SMT-BMC / Z3 Proof)`
+* **Formal Proof SMT-BMC**: `verification/formal/proofs/rv_fetch.smt2` (Level 4 Z3 SMT Mathematical Proof)
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_fetch_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

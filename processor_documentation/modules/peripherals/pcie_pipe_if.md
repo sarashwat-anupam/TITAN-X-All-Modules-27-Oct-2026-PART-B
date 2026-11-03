@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_pipe_if/pcie_pipe_if.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_pipe_if/pcie_pipe_if.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `pcie_top` -> `u_pipe_if`
 * **Hardware Standard**: Intel PHY Interface for the PCI Express Architecture (PIPE) Spec v4.3
 * **Target Technology**: 250 MHz PIPE Clock
 * **Verification Scope**: Verified in tb_pcie_pipe_if with 4-lane receiver detection and power state sequencing.
@@ -72,6 +76,8 @@ Translates PCIe MAC commands into PIPE TxData, TxDataK, RxData, and RxDataK sign
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_pcie_pipe_if.v`. All assertions, state transitions, and protocol timing checks have passed.
 

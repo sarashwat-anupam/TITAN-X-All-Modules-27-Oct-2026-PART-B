@@ -4,6 +4,10 @@
 
 * **Subsystem**: COMMON Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/cdc_sync/cdc_sync.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/cdc_sync/cdc_sync.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: 2-Stage / Parameterized N-Stage Flop Synchronizer (* ASYNC_REG = "TRUE" *)
 * **Target Technology**: Inter-Clock Domain Crossing
 * **Verification Scope**: Verified in tb_cdc_sync with randomized phase shift inputs and MTBF validation.
@@ -50,6 +54,8 @@ Cascades N flip-flops with ASYNC_REG attributes to maximize Mean Time Between Fa
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_cdc_sync.v`. All assertions, state transitions, and protocol timing checks have passed.
 

@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/mmu_arbiter/mmu_arbiter.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/mmu_arbiter/mmu_arbiter.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: 5-to-1 Round-Robin Arbiter for Hardware Page Walkers
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_mmu_arbiter under simultaneous page table walks from all 5 harts.
@@ -63,6 +67,8 @@ Employs fair round-robin scheduling to prevent starvation. Tracks active page ta
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_mmu_arbiter.v`. All assertions, state transitions, and protocol timing checks have passed.
 

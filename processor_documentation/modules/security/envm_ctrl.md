@@ -4,6 +4,10 @@
 
 * **Subsystem**: SECURITY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/envm_ctrl/envm_ctrl.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/envm_ctrl/envm_ctrl.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_envm`
 * **Hardware Standard**: On-Chip High-Reliability Flash / OTP NVM Interface
 * **Target Technology**: 125 – 200 MHz (AXI4-Lite Read) / Multi-Cycle Flash Timing
 * **Verification Scope**: Verified in tb_envm_ctrl with read-while-write interlocks and write-protect violations.
@@ -70,6 +74,8 @@ Enforces hardware lock bits preventing unauthorized write/erase operations. Prov
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_envm_ctrl.v`. All assertions, state transitions, and protocol timing checks have passed.
 

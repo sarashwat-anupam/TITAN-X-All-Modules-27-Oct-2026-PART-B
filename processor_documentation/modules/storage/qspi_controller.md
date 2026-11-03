@@ -4,6 +4,10 @@
 
 * **Subsystem**: STORAGE Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/qspi_controller/qspi_controller.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/qspi_controller/qspi_controller.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Standard, Dual, and Quad SPI Protocol with XIP Memory Mapping
 * **Target Technology**: 125 – 200 MHz (Bus) / Up to 100 MHz (SCK)
 * **Verification Scope**: Verified in tb_qspi_controller with single and continuous XIP read bursts.
@@ -66,6 +70,8 @@ On AXI read requests, automatically issues Fast Read Quad Output (0x6B or 0xEB) 
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_qspi_controller.v`. All assertions, state transitions, and protocol timing checks have passed.
 

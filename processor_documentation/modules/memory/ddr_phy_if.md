@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_phy_if/ddr_phy_if.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_phy_if/ddr_phy_if.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `ddr_ctrl_top` -> `u_phy`
 * **Hardware Standard**: DDR PHY Interface (DFI) Specification v4.0
 * **Target Technology**: 2x System Clock (Differential CK/DQS Driver)
 * **Verification Scope**: Verified in tb_ddr_phy_if with differential clock and strobe verification.
@@ -75,6 +79,8 @@ Translates internal DFI command signals into DDR4 electrical pin stimulus with c
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_ddr_phy_if.v`. All assertions, state transitions, and protocol timing checks have passed.
 

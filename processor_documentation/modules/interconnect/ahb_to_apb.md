@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/ahb_to_apb/ahb_to_apb.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/ahb_to_apb/ahb_to_apb.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: AMBA AHB3 to AMBA 4 APB Protocol Translation
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_ahb_to_apb with zero-wait and multi-wait peripheral slaves.
@@ -62,6 +66,8 @@ Captures HADDR and HWRITE in the SETUP phase (asserting PSEL). In the ACCESS pha
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_ahb_to_apb.v`. All assertions, state transitions, and protocol timing checks have passed.
 

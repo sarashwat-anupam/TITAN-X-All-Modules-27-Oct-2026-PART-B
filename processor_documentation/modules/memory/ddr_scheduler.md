@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_scheduler/ddr_scheduler.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_scheduler/ddr_scheduler.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `ddr_ctrl_top` -> `u_sched`
 * **Hardware Standard**: Open-Row Policy DDR4 Command Optimization
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_ddr_scheduler with bank conflict stress tests and auto-precharge sequences.
@@ -75,6 +79,8 @@ Tracks open row per bank. Row hits execute immediate CAS read/write. Row misses 
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_ddr_scheduler.v`. All assertions, state transitions, and protocol timing checks have passed.
 

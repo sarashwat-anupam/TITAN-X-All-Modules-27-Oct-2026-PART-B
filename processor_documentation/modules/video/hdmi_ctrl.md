@@ -4,6 +4,10 @@
 
 * **Subsystem**: VIDEO Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/hdmi_ctrl/hdmi_ctrl.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/hdmi_ctrl/hdmi_ctrl.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: hdmi_clk_pixel (148.5 MHz) / hdmi_clk_tmds (742.5 MHz)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_hdmi`
 * **Hardware Standard**: HDMI Specification v1.4a & DVI 1.0 Specification (8b/10b TMDS)
 * **Target Technology**: 74.25 MHz (720p Pixel Clock) / 148.5 MHz (1080p) / 10x TMDS Clock
 * **Verification Scope**: Verified in tb_hdmi_ctrl with full 720p/1080p frame raster generation and TMDS disparity checks.
@@ -67,6 +71,8 @@ Translates 8-bit color channels into 10-bit DC-balanced, transition-minimized sy
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_hdmi_ctrl.v`. All assertions, state transitions, and protocol timing checks have passed.
 

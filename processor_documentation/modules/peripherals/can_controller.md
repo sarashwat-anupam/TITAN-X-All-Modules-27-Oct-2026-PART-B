@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/can_controller/can_controller.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/can_controller/can_controller.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_can0, u_can1`
 * **Hardware Standard**: ISO 11898-1:2015 Road Vehicles CAN Specification
 * **Target Technology**: 125 – 200 MHz (Bus) / Up to 1 Mbps (Classic CAN) or 5 Mbps (CAN-FD)
 * **Verification Scope**: Verified in tb_can_controller with dominant/recessive bit arbitration and error frame handling.
@@ -58,6 +62,8 @@ Implements bit-level non-destructive bus arbitration, bit stuffing (5 consecutiv
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_can_controller.v`. All assertions, state transitions, and protocol timing checks have passed.
 

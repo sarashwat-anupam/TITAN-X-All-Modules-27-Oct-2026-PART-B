@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_regfile/rv_regfile.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_regfile/rv_regfile.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_decode` -> `u_rf`
 * **Hardware Standard**: RISC-V Base Integer Register Specification
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_regfile with concurrent two-port reads and simultaneous write-after-read bypass verification.
@@ -53,6 +57,10 @@ When rd_addr matches wr_addr during an active write cycle, wr_data is combinator
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 4: Formal Verification (SMT-BMC / Z3 Proof)`
+* **Formal Proof SMT-BMC**: `verification/formal/proofs/rv_regfile.smt2` (Level 4 Z3 SMT Mathematical Proof)
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_regfile_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

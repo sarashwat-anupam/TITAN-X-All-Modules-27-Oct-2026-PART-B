@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_csr/rv_csr.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_csr/rv_csr.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_execute` -> `u_csr`
 * **Hardware Standard**: RISC-V Privileged Architecture v1.12 (M-Mode & S-Mode)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_csr with CSRRW, CSRRS, CSRRC atomic instructions, software interrupts, and nested exception handlers.
@@ -62,6 +66,9 @@ Combinational read access ensures single-cycle instruction execution. Synchronou
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_csr_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

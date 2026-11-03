@@ -1,122 +1,400 @@
-[
-  {
-    "master_id": "M0",
-    "source": "Hart 0 Fetch",
-    "interface_type": "AXI4-M (Read-Only)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Instruction Ingest"
-  },
-  {
-    "master_id": "M1",
-    "source": "Hart 1 Fetch",
-    "interface_type": "AXI4-M (Read-Only)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Instruction Ingest"
-  },
-  {
-    "master_id": "M2",
-    "source": "Hart 2 Fetch",
-    "interface_type": "AXI4-M (Read-Only)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Instruction Ingest"
-  },
-  {
-    "master_id": "M3",
-    "source": "Hart 3 Fetch",
-    "interface_type": "AXI4-M (Read-Only)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Instruction Ingest"
-  },
-  {
-    "master_id": "M4",
-    "source": "Hart 0 Data",
-    "interface_type": "AXI4-M (Read/Write)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Load/Store Memory"
-  },
-  {
-    "master_id": "M5",
-    "source": "Hart 1 Data",
-    "interface_type": "AXI4-M (Read/Write)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Load/Store Memory"
-  },
-  {
-    "master_id": "M6",
-    "source": "Hart 2 Data",
-    "interface_type": "AXI4-M (Read/Write)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Load/Store Memory"
-  },
-  {
-    "master_id": "M7",
-    "source": "Hart 3 Data",
-    "interface_type": "AXI4-M (Read/Write)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Load/Store Memory"
-  },
-  {
-    "master_id": "M8",
-    "source": "Hart 4 Monitor Fetch",
-    "interface_type": "AXI4-M (Read-Only)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Telemetry Instruction"
-  },
-  {
-    "master_id": "M9",
-    "source": "Hart 4 Monitor Data",
-    "interface_type": "AXI4-M (Read/Write)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Telemetry Data"
-  },
-  {
-    "master_id": "M10",
-    "source": "Gigabit Ethernet MAC",
-    "interface_type": "AXI4-M (DMA)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Network Packet DMA"
-  },
-  {
-    "master_id": "M11",
-    "source": "PCIe Root Complex",
-    "interface_type": "AXI4-M (DMA)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "High-Speed Bus DMA"
-  },
-  {
-    "master_id": "M12",
-    "source": "USB 2.0 OTG",
-    "interface_type": "AXI4-M (DMA)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "USB Frame DMA"
-  },
-  {
-    "master_id": "M13",
-    "source": "Video DMA (VDMA)",
-    "interface_type": "AXI4-M (DMA)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Frame Buffer Stream"
-  },
-  {
-    "master_id": "M14",
-    "source": "eMMC Storage Controller",
-    "interface_type": "AXI4-M (DMA)",
-    "width_data": 64,
-    "width_addr": 40,
-    "role": "Block Storage DMA"
-  }
-]
+{
+  "crossbar_masters": [
+    {
+      "id": "M00",
+      "name": "Hart 0 Instruction Fetch",
+      "protocol": "AXI4 (Read-Only)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[0].u_core.u_fetch)",
+      "active": true,
+      "notes": "Instruction memory access; single-beat read bursts."
+    },
+    {
+      "id": "M01",
+      "name": "Hart 1 Instruction Fetch",
+      "protocol": "AXI4 (Read-Only)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[1].u_core.u_fetch)",
+      "active": true,
+      "notes": "Instruction memory access; single-beat read bursts."
+    },
+    {
+      "id": "M02",
+      "name": "Hart 2 Instruction Fetch",
+      "protocol": "AXI4 (Read-Only)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[2].u_core.u_fetch)",
+      "active": true,
+      "notes": "Instruction memory access; single-beat read bursts."
+    },
+    {
+      "id": "M03",
+      "name": "Hart 3 Instruction Fetch",
+      "protocol": "AXI4 (Read-Only)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[3].u_core.u_fetch)",
+      "active": true,
+      "notes": "Instruction memory access; single-beat read bursts."
+    },
+    {
+      "id": "M04",
+      "name": "Hart 0 Data LSU",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[0].u_core.u_mem)",
+      "active": true,
+      "notes": "Load/Store unit data transactions."
+    },
+    {
+      "id": "M05",
+      "name": "Hart 1 Data LSU",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[1].u_core.u_mem)",
+      "active": true,
+      "notes": "Load/Store unit data transactions."
+    },
+    {
+      "id": "M06",
+      "name": "Hart 2 Data LSU",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[2].u_core.u_mem)",
+      "active": true,
+      "notes": "Load/Store unit data transactions."
+    },
+    {
+      "id": "M07",
+      "name": "Hart 3 Data LSU",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_core_top (gen_cores[3].u_core.u_mem)",
+      "active": true,
+      "notes": "Load/Store unit data transactions."
+    },
+    {
+      "id": "M08",
+      "name": "Hart 4 Monitor Instruction Fetch",
+      "protocol": "AXI4 (Read-Only)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_monitor_core (u_monitor)",
+      "active": true,
+      "notes": "Security monitor core instruction fetch."
+    },
+    {
+      "id": "M09",
+      "name": "Hart 4 Monitor Data LSU",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "rv_monitor_core (u_monitor)",
+      "active": true,
+      "notes": "Security monitor telemetry and UART heartbeat."
+    },
+    {
+      "id": "M10",
+      "name": "Gigabit Ethernet MAC DMA",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "gem_ethernet (u_gem)",
+      "active": true,
+      "notes": "Scatter-gather DMA for network packet frame transfers."
+    },
+    {
+      "id": "M11",
+      "name": "PCIe Controller DMA",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "pcie_top (u_pcie)",
+      "active": true,
+      "notes": "Inbound/outbound high-speed memory DMA."
+    },
+    {
+      "id": "M12",
+      "name": "USB 2.0 OTG Controller DMA",
+      "protocol": "AXI4 (Read/Write)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "usb_otg (u_usb)",
+      "active": true,
+      "notes": "Scatter-gather packet buffers."
+    },
+    {
+      "id": "M13",
+      "name": "Reserved Master Port 13",
+      "protocol": "AXI4 (Tied Off)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "titan_x_top (gen_unused_axim[13])",
+      "active": false,
+      "notes": "Tied off: awvalid=0, wvalid=0, arvalid=0, bready=1, rready=1."
+    },
+    {
+      "id": "M14",
+      "name": "Reserved Master Port 14",
+      "protocol": "AXI4 (Tied Off)",
+      "dw": 64,
+      "aw": 40,
+      "clock": "clk (50 MHz)",
+      "source": "titan_x_top (gen_unused_axim[14])",
+      "active": false,
+      "notes": "Tied off: awvalid=0, wvalid=0, arvalid=0, bready=1, rready=1."
+    }
+  ],
+  "crossbar_slaves": [
+    {
+      "id": "S00",
+      "name": "DDR4 Memory Controller",
+      "base_addr": "0x00_8000_0000",
+      "end_addr": "0x00_FFFF_FFFF",
+      "size": "2 GB",
+      "protocol": "AXI4",
+      "target": "ddr_ctrl_top (u_ddr_ctrl)",
+      "active": true,
+      "status": "[ACTIVE-CONNECTED]",
+      "notes": "Direct DDR4 SDRAM channel decoded by addr[39:31]==9'h001."
+    },
+    {
+      "id": "S01",
+      "name": "AHB/APB Peripheral Subsystem Bridge",
+      "base_addr": "0x00_4000_0000",
+      "end_addr": "0x00_4FFF_FFFF",
+      "size": "256 MB",
+      "protocol": "AXI4 -> AHB -> APB",
+      "target": "axi4_to_ahb (u_axi2ahb)",
+      "active": true,
+      "status": "[ACTIVE-CONNECTED]",
+      "notes": "Decoded by addr[39:28]==12'h004. Bridges to 17 peripheral APB apertures."
+    },
+    {
+      "id": "S02",
+      "name": "Boot ROM",
+      "base_addr": "0x00_1000_0000",
+      "end_addr": "0x00_1FFF_FFFF",
+      "size": "256 MB (64 KB Code)",
+      "protocol": "AXI4 (Read-Only)",
+      "target": "axi_rom (u_boot_rom)",
+      "active": true,
+      "status": "[ACTIVE-CONNECTED]",
+      "notes": "Decoded by addr[39:28]==12'h001. Reset vector target loading firmware.hex."
+    },
+    {
+      "id": "S03",
+      "name": "L2 Cache Aperture / Unmapped",
+      "base_addr": "0x00_0000_0000",
+      "end_addr": "0x00_0FFF_FFFF",
+      "size": "256 MB",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[3] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-PARTIAL]",
+      "notes": "Decoded by addr[39:28]==12'h000. Terminates with DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    },
+    {
+      "id": "S04",
+      "name": "Reserved Slave Aperture 4",
+      "base_addr": "Unmapped",
+      "end_addr": "Unmapped",
+      "size": "N/A",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[4] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-TIEDOFF]",
+      "notes": "Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    },
+    {
+      "id": "S05",
+      "name": "Reserved Slave Aperture 5",
+      "base_addr": "Unmapped",
+      "end_addr": "Unmapped",
+      "size": "N/A",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[5] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-TIEDOFF]",
+      "notes": "Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    },
+    {
+      "id": "S06",
+      "name": "Reserved Slave Aperture 6",
+      "base_addr": "Unmapped",
+      "end_addr": "Unmapped",
+      "size": "N/A",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[6] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-TIEDOFF]",
+      "notes": "Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    },
+    {
+      "id": "S07",
+      "name": "Reserved Slave Aperture 7",
+      "base_addr": "Unmapped",
+      "end_addr": "Unmapped",
+      "size": "N/A",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[7] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-TIEDOFF]",
+      "notes": "Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    },
+    {
+      "id": "S08",
+      "name": "Reserved Slave Aperture 8",
+      "base_addr": "Unmapped",
+      "end_addr": "Unmapped",
+      "size": "N/A",
+      "protocol": "AXI4",
+      "target": "gen_unused_axis[8] DECERR Responder",
+      "active": false,
+      "status": "[ACTIVE-TIEDOFF]",
+      "notes": "Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+    }
+  ],
+  "apb_slaves": [
+    {
+      "name": "UART0",
+      "base_addr": "0x4000_0000",
+      "size": "4 KB",
+      "target": "uart_16550 (u_uart0)",
+      "irq": "plic_irq[20]"
+    },
+    {
+      "name": "UART1",
+      "base_addr": "0x4000_1000",
+      "size": "4 KB",
+      "target": "uart_16550 (u_uart1)",
+      "irq": "plic_irq[21]"
+    },
+    {
+      "name": "UART2",
+      "base_addr": "0x4000_2000",
+      "size": "4 KB",
+      "target": "uart_16550 (u_uart2)",
+      "irq": "plic_irq[22]"
+    },
+    {
+      "name": "UART3",
+      "base_addr": "0x4000_3000",
+      "size": "4 KB",
+      "target": "uart_16550 (u_uart3)",
+      "irq": "plic_irq[23]"
+    },
+    {
+      "name": "UART4",
+      "base_addr": "0x4000_4000",
+      "size": "4 KB",
+      "target": "uart_16550 (u_uart4)",
+      "irq": "plic_irq[24]"
+    },
+    {
+      "name": "RTC",
+      "base_addr": "0x4001_0000",
+      "size": "64 KB",
+      "target": "rtc (u_rtc)",
+      "irq": "timer_irq"
+    },
+    {
+      "name": "GEM Ethernet",
+      "base_addr": "0x4002_0000",
+      "size": "4 KB",
+      "target": "gem_ethernet (u_gem)",
+      "irq": "plic_irq[27]"
+    },
+    {
+      "name": "USB OTG",
+      "base_addr": "0x4003_0000",
+      "size": "4 KB",
+      "target": "usb_otg (u_usb)",
+      "irq": "plic_irq[28]"
+    },
+    {
+      "name": "MIPI CSI-2 RX",
+      "base_addr": "0x4004_0000",
+      "size": "4 KB",
+      "target": "mipi_csi2_rx (u_mipi)",
+      "irq": "None"
+    },
+    {
+      "name": "ISP Pipeline",
+      "base_addr": "0x4005_0000",
+      "size": "4 KB",
+      "target": "isp_pipeline (u_isp)",
+      "irq": "None"
+    },
+    {
+      "name": "HDMI Controller",
+      "base_addr": "0x4006_0000",
+      "size": "4 KB",
+      "target": "hdmi_ctrl (u_hdmi)",
+      "irq": "None"
+    },
+    {
+      "name": "DRBG (NIST SP 800-90A)",
+      "base_addr": "0x4007_0000",
+      "size": "4 KB",
+      "target": "drbg (u_drbg)",
+      "irq": "plic_irq[10]"
+    },
+    {
+      "name": "AES-256 Engine",
+      "base_addr": "0x4008_0000",
+      "size": "4 KB",
+      "target": "aes_engine (u_aes)",
+      "irq": "plic_irq[11]"
+    },
+    {
+      "name": "eNVM Controller",
+      "base_addr": "0x4009_0000",
+      "size": "4 KB",
+      "target": "envm_ctrl (u_envm)",
+      "irq": "None"
+    },
+    {
+      "name": "Secure Boot Unit",
+      "base_addr": "0x400A_0000",
+      "size": "4 KB",
+      "target": "secure_boot (u_secure_boot)",
+      "irq": "boot_pass/fail"
+    },
+    {
+      "name": "CAN0 Controller",
+      "base_addr": "0x400B_0000",
+      "size": "4 KB",
+      "target": "can_controller (u_can0)",
+      "irq": "plic_irq[25]"
+    },
+    {
+      "name": "CAN1 Controller",
+      "base_addr": "0x400C_0000",
+      "size": "4 KB",
+      "target": "can_controller (u_can1)",
+      "irq": "plic_irq[26]"
+    }
+  ]
+}

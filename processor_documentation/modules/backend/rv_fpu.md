@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_fpu/rv_fpu.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_fpu/rv_fpu.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: IEEE 754-2008 Single (32-bit) & Double (64-bit) Precision
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_fpu using Berkeley TestFloat test vectors with NaN, infinity, and denormalized corner cases.
@@ -61,6 +65,9 @@ A unified fraction and exponent datapath handles both single and double precisio
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_fpu_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

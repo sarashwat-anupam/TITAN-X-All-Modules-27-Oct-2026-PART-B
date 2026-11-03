@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Cisco Serial-GMII Specification v1.8 & IEEE 802.3z 1000BASE-X
 * **Target Technology**: 125 MHz (Reference Clock) / 1.25 Gbps Serial Rate
 * **Verification Scope**: Verified in tb_gem_sgmii_pcs with auto-negotiation word exchange and 8b/10b disparity tracking.
@@ -62,6 +66,8 @@ Maps GMII data bytes to 8b/10b characters (K28.5 synchronization symbols). Expos
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_gem_sgmii_pcs.v`. All assertions, state transitions, and protocol timing checks have passed.
 

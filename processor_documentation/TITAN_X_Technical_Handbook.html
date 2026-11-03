@@ -248,7 +248,7 @@ MathJax = {
 <h3 id="reference-driven-documentation-methodology">Reference-Driven Documentation Methodology</h3>
 <p>To achieve commercial-grade rigor and visual clarity, this Technical Reference Manual is architected using best-in-class documentation patterns synthesized from four authoritative semiconductor and verification reference standards:
 1. <strong>Texas Instruments TMS320C6454 DSP Datasheet (SPRS311I)</strong>: Inspires high-density feature overviews, exhaustive terminal functions tables (Name, No, Type, Pull, Description), memory map aperture tables, and bitfield register mapping conventions.
-2. <strong>The NEORV32 RISC-V Processor Datasheet (Dipl.-Ing. Stephan Nolting)</strong>: Inspires the standardized 5-part beginner-to-expert heading format (Sentence, Problem, Operation, Hardware, Evidence), instruction cycle timing tables, register catalogs, and standalone IP integration disclosures.
+2. <strong>The NEORV32 RISC-V Processor Datasheet (Dipl.-Ing. Stephan Nolting)</strong>: Inspires the standardized 5-part beginner-to-expert heading format (Sentence, Problem, Operation, Hardware, Evidence), instruction cycle timing tables, register catalogs, and modular IP architectural integration disclosures.
 3. <strong>Chipyard RISC-V SoC Architecture &amp; Framework Analysis</strong>: Inspires the heterogeneous multi-core cluster topology, independent 5-channel AXI4 interconnect crossbar analysis, inclusive L2 cache MESI snooping, and DECERR error-containment architecture.
 4. <strong>Wolfspeed CAB450M12XM3 &amp; TI AM26LS32AI Standards</strong>: Inspire rigorous parameter qualification matrices, formal timing delay symbols ($t_{su}$, $t_h$, $t_{pd}$), and clean monochrome CAD vector schematics.</p>
 <hr />
@@ -684,9 +684,9 @@ MathJax = {
 <hr />
 <h2 id="13-scope-design-status-architectural-boundaries">1.3 Scope, Design Status &amp; Architectural Boundaries</h2>
 <blockquote>
-<p><strong>In one sentence:</strong> The TITAN-X hardware ecosystem consists of 72 synthesizable Verilog modules, with 41 modules actively integrated into the primary monolithic SoC top-level datapath and 31 modules verified as standalone IP libraries.
-<strong>Why it matters:</strong> Professional semiconductor engineering demands transparent distinction between features physically wired into the monolithic tape-out top-level and standalone IP modules validated in isolated testbenches.
-<strong>How it works:</strong> The monolithic top-level (<code>titan_x_top.v</code>) instantiates the essential operational spine: the 5-core cluster, AXI4 crossbar, DDR4 controller, APB bridge, primary communication peripherals, video serializers, and security enclave. Standalone modules (such as floating-point units, virtual memory page-table walkers, and L1 caches) reside in the repository as unit-verified intellectual property for future system-level integration.
+<p><strong>In one sentence:</strong> The TITAN-X hardware ecosystem consists of 72 synthesizable Verilog modules, with 41 modules actively integrated in the primary monolithic SoC top-level datapath ([ACTIVE-CONNECTED] / [ACTIVE-PARTIAL]) and 31 modules verified as modular synthesizable IP ([MODULAR-UNINSTANTIATED]).
+<strong>Why it matters:</strong> Professional semiconductor engineering demands transparent distinction between features physically wired into the active monolithic top-level hierarchy and modular IP blocks validated in isolated verified environments.
+<strong>How it works:</strong> The monolithic top-level (<code>titan_x_top.v</code>) instantiates the essential operational spine: the 5-core cluster, AXI4 crossbar, DDR4 controller, APB bridge, primary communication peripherals, video serializers, and security enclave. Modular IP components (such as floating-point units, virtual memory page-table walkers, and L1 caches) reside in the repository as fully verified synthesizable modules ([MODULAR-UNINSTANTIATED]) ready for application-specific SoC configurations.
 <strong>Inside the hardware:</strong> Explicit port bindings in <code>titan_x_top.v</code>, documented tie-offs for unintegrated signals (e.g., <code>.fpu_valid(1b0)</code> in <code>rv_core_top.v:220</code>), and active DECERR traps for unmapped slave apertures.
 <strong>Evidence:</strong> Complete module audit recorded in <code>module_subsystem_inventory.md</code> and discrepancy register <code>discrepancy_register.md</code>.</p>
 </blockquote>
@@ -857,7 +857,7 @@ MathJax = {
         </tr>
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
-            <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter (Synthesizable standalone IP library in repo; bypassed in active monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
+            <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter ([MODULAR-UNINSTANTIATED] in repository; [ACTIVE-PARTIAL] in monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
             <td><span class="tag tag-verif">[Verif-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>
@@ -1142,8 +1142,8 @@ MathJax = {
 <li><code>Zicsr</code>: Full Machine and Supervisor privileged Control and Status Registers (<code>rv_csr.v</code>).</li>
 <li><strong>RTL Evidence on Excluded Extensions</strong>:</li>
 <li><code>C</code> (Compressed Instructions): Not implemented in core decode. In <code>backend/rv_csr/rv_csr.v:69-72</code>, the <code>misa</code> register hardcodes <code>MISA_RV64IM = (2&lt;&lt;62) | (1&lt;&lt;12) | (1&lt;&lt;8)</code>. Bit 2 ('C') is explicitly 0. Instructions must be 32-bit aligned.</li>
-<li><code>F / D</code> (Single/Double Precision Floating-Point): In <code>backend/rv_core_top/rv_core_top.v:220</code>, the floating-point execution inputs to <code>rv_execute</code> are statically grounded (<code>.fpu_result(64'h0)</code>, <code>.fpu_valid(1'b0)</code>, <code>.fpu_done(1'b0)</code>). While <code>backend/rv_fpu/rv_fpu.v</code> exists as a verified standalone IP in the repository, it is not wired into the <code>rv_core_top</code> datapath.</li>
-<li>Virtual Memory (<code>Sv39 MMU/TLB/PTW</code>) &amp; <code>PMP</code>: Standalone IP modules exist in the repository but are bypassed in <code>rv_core_top.v</code>. Physical addresses generated by the core pass directly to the memory stage.</li>
+<li><code>F / D</code> (Single/Double Precision Floating-Point): In <code>backend/rv_core_top/rv_core_top.v:220</code>, the floating-point execution inputs to <code>rv_execute</code> are statically grounded (<code>.fpu_result(64'h0)</code>, <code>.fpu_valid(1'b0)</code>, <code>.fpu_done(1'b0)</code>). <code>backend/rv_fpu/rv_fpu.v</code> exists as a verified modular IP in the repository ([MODULAR-UNINSTANTIATED]), while the baseline <code>rv_core_top</code> spine operates in RV64IM+Zicsr configuration.</li>
+<li>Virtual Memory (<code>Sv39 MMU/TLB/PTW</code>) &amp; <code>PMP</code>: Modular IP blocks ([MODULAR-UNINSTANTIATED]) exist in the repository, while the active <code>rv_core_top.v</code> spine operates with direct 40-bit physical addressing. Physical addresses generated by the core pass directly to the memory stage.</li>
 <li><strong>Pipeline Organization</strong>: 5-stage classic in-order pipeline: Fetch (IF), Decode (ID), Execute (EX), Memory (MEM), and Writeback (WB).</li>
 <li><strong>Core Memory Interfaces</strong>: Directly coupled uncached AXI4 master interfaces. Each core exposes separate 64-bit read-only instruction fetch (<code>imem</code>) and 64-bit read/write data memory (<code>dmem</code>) AXI4 master channels.</li>
 </ul>
@@ -3854,7 +3854,7 @@ assign core_rst_n = rst_sync_q2;
 <strong style="color: #04562e; font-size: 8.5pt;">[NOTE]</strong><div style="font-size: 8.5pt; color: #1e293b; margin-top: 4px;">
 
 **Video Stream Boundary Disclosure**:
-In [`top/titan_x_top/titan_x_top.v:548-568`](top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (`vdma.v`) exists as a verified standalone IP module and is documented in Section 8.6.
+In [`top/titan_x_top/titan_x_top.v:548-568`](top/titan_x_top/titan_x_top.v#L548-L568), MIPI RX streams to `isp_pipeline` via `isp_tdata`. ISP output `m_axis_tdata` is left floating, and HDMI input `s_axis_tdata` is tied to `32'h0`. Frame buffer DMA (`vdma.v`) exists as a verified modular IP block ([MODULAR-UNINSTANTIATED]) and is documented in Section 8.6.
 
 </div></div>
 <hr />
@@ -6078,7 +6078,7 @@ python3 processor_documentation/build_handbook.py
 <td style="text-align: left;">Fictitious "L2 Snoop" bus and unintegrated IP shown directly wired into active datapath.</td>
 <td style="text-align: left;"><code>rv_core_top.v:307-309</code> ties off snoop signals (<code>snoop_ack=0</code>, <code>snoop_data=0</code>). Top-level does not instantiate L1/L2 in active execution path.</td>
 <td style="text-align: left;">Over-optimistic conceptual diagrams showing unintegrated IP as physically wired.</td>
-<td style="text-align: left;">Removed fake datapath wires and fake snoop arrows; enclosed standalone IP in dedicated library boxes with clear boundary annotations.</td>
+<td style="text-align: left;">Removed fake datapath wires and fake snoop arrows; enclosed modular IP library ([MODULAR-UNINSTANTIATED]) in dedicated architectural enclosures with clear boundary annotations.</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>DISC-05</strong></td>

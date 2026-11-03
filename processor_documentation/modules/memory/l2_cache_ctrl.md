@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_cache_ctrl/l2_cache_ctrl.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_cache_ctrl/l2_cache_ctrl.v)
+* **Architectural Classification**: `[ACTIVE-PARTIAL]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `l2_cache_top` -> `u_ctrl`
 * **Hardware Standard**: Multi-Way Cache Replacement & Coherence Controller
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_l2_cache_ctrl across write-hit, write-miss, read-hit, and dirty-line writeback sequences.
@@ -98,6 +102,8 @@ Receives AXI4 requests, indexes tag memory, compares physical tags, drives data 
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_l2_cache_ctrl.v`. All assertions, state transitions, and protocol timing checks have passed.
 

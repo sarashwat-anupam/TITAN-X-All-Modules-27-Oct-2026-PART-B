@@ -1,650 +1,2064 @@
 [
   {
-    "module_name": "clint",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/clint/clint.v",
-    "port_count": 11,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "plic",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/plic/plic.v",
-    "port_count": 11,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_core_top",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_core_top/rv_core_top.v",
-    "port_count": 52,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_csr",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_csr/rv_csr.v",
-    "port_count": 18,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_dcache",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_dcache/rv_dcache.v",
-    "port_count": 54,
-    "param_count": 6,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_debug",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_debug/rv_debug.v",
-    "port_count": 35,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_execute",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_execute/rv_execute.v",
-    "port_count": 57,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_fpu",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_fpu/rv_fpu.v",
-    "port_count": 17,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_mem",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_mem/rv_mem.v",
-    "port_count": 36,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_mmu",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_mmu/rv_mmu.v",
-    "port_count": 26,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_monitor_core",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_monitor_core/rv_monitor_core.v",
-    "port_count": 40,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_pmp",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_pmp/rv_pmp.v",
-    "port_count": 12,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_ptw",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_ptw/rv_ptw.v",
-    "port_count": 27,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_regfile",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_regfile/rv_regfile.v",
-    "port_count": 9,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_tlb",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_tlb/rv_tlb.v",
-    "port_count": 27,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_writeback",
-    "subsystem": "BACKEND",
-    "file_path": "../backend/rv_writeback/rv_writeback.v",
-    "port_count": 12,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_bpu",
-    "subsystem": "FRONTEND",
-    "file_path": "../frontend/rv_bpu/rv_bpu.v",
-    "port_count": 13,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_decode",
-    "subsystem": "FRONTEND",
-    "file_path": "../frontend/rv_decode/rv_decode.v",
-    "port_count": 33,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_fetch",
-    "subsystem": "FRONTEND",
-    "file_path": "../frontend/rv_fetch/rv_fetch.v",
-    "port_count": 16,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rv_icache",
-    "subsystem": "FRONTEND",
-    "file_path": "../frontend/rv_icache/rv_icache.v",
-    "port_count": 21,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "module_name": "BUFX4",
+    "source_file": "includes/stdcell_stubs.v",
+    "line_count": 31,
+    "classification": "[CELL-STUB]",
+    "subsystem": "includes",
+    "subsystem_category": "Standard Cell Stubs & Technology Macros",
+    "parent_module": "rv_core_top, rv_decode, rv_execute",
+    "instance_name": "u_buf*",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 2,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_stdcell_stubs.v"
+      ],
+      "vcds": [
+        "tb_BUFX4.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "180nm 4X drive strength clock buffer."
   },
   {
     "module_name": "BUFX4",
-    "subsystem": "COMMON",
-    "file_path": "../common/BUFX4/buf_macros.v",
+    "source_file": "common/BUFX4/buf_macros.v",
+    "line_count": 10,
+    "classification": "[CELL-STUB]",
+    "subsystem": "common",
+    "subsystem_category": "Common Primitives & Clock/Reset",
+    "parent_module": "rv_core_top, rv_decode, rv_execute",
+    "instance_name": "u_buf*",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
     "port_count": 2,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_BUFX4.v"
+      ],
+      "vcds": [
+        "tb_BUFX4.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "180nm 4X drive strength clock buffer."
   },
   {
-    "module_name": "cdc_sync",
-    "subsystem": "COMMON",
-    "file_path": "../common/cdc_sync/cdc_sync.v",
+    "module_name": "ICGX4",
+    "source_file": "includes/stdcell_stubs.v",
+    "line_count": 31,
+    "classification": "[CELL-STUB]",
+    "subsystem": "includes",
+    "subsystem_category": "Standard Cell Stubs & Technology Macros",
+    "parent_module": "coverage testbench / low-power domains",
+    "instance_name": "u_icg",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
     "port_count": 4,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "fifo_async",
-    "subsystem": "COMMON",
-    "file_path": "../common/fifo_async/fifo_async.v",
-    "port_count": 10,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "fifo_sync",
-    "subsystem": "COMMON",
-    "file_path": "../common/fifo_sync/fifo_sync.v",
-    "port_count": 9,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "reset_sync",
-    "subsystem": "COMMON",
-    "file_path": "../common/reset_sync/reset_sync.v",
-    "port_count": 3,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "ahb_to_apb",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/ahb_to_apb/ahb_to_apb.v",
-    "port_count": 17,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "apb_bridge",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/apb_bridge/apb_bridge.v",
-    "port_count": 28,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "axi4_burst_to_lite",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/axi4_burst_to_lite.v",
-    "port_count": 52,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "axi4_crossbar",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/axi4_crossbar/axi4_crossbar.v",
-    "port_count": 48,
-    "param_count": 6,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "debug_xbar",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/axi4_crossbar/debug_xbar.v",
-    "port_count": 0,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "axi4_to_ahb",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/axi4_to_ahb/axi4_to_ahb.v",
-    "port_count": 32,
-    "param_count": 4,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "interconnect_mpu",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/interconnect_mpu/mpu.v",
-    "port_count": 43,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "mmu_arbiter",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/mmu_arbiter/mmu_arbiter.v",
-    "port_count": 16,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "qos_controller",
-    "subsystem": "INTERCONNECT",
-    "file_path": "../interconnect/qos_controller/qos_controller.v",
-    "port_count": 12,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "ddr_ctrl_top",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/ddr_ctrl_top/ddr_ctrl_top.v",
-    "port_count": 42,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "ddr_phy_if",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/ddr_phy_if/ddr_phy_if.v",
-    "port_count": 29,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "ddr_scheduler",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/ddr_scheduler/ddr_scheduler.v",
-    "port_count": 25,
-    "param_count": 6,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "l2_cache_ctrl",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/l2_cache_ctrl/l2_cache_ctrl.v",
-    "port_count": 49,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "l2_cache_top",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/l2_cache_top/l2_cache_top.v",
-    "port_count": 40,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "l2_data_array",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/l2_data_array/l2_data_array.v",
-    "port_count": 10,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "l2_snoop_filter",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/l2_snoop_filter/l2_snoop_filter.v",
-    "port_count": 15,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "l2_tag_array",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/l2_tag_array/l2_tag_array.v",
-    "port_count": 8,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "sram_32x64_180nm",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/sram_32x64_180nm/sram_32x64_180nm.v",
-    "port_count": 7,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "sram_512kx8_180nm",
-    "subsystem": "MEMORY",
-    "file_path": "../memory/sram_512kx8_180nm/sram_512kx8_180nm.v",
-    "port_count": 6,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_stdcell_stubs.v"
+      ],
+      "vcds": [],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "180nm Integrated Clock Gating Cell (glitch-free latch)."
   },
   {
     "module_name": "aes_engine",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/aes_engine/aes_engine.v",
+    "source_file": "peripherals/aes_engine/aes_engine.v",
+    "line_count": 141,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_aes",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI",
     "port_count": 19,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_aes_engine.v"
+      ],
+      "vcds": [
+        "tb_aes_engine.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
   },
   {
-    "module_name": "can_controller",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/can_controller/can_controller.v",
-    "port_count": 13,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "module_name": "ahb_to_apb",
+    "source_file": "interconnect/ahb_to_apb/ahb_to_apb.v",
+    "line_count": 71,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, AHB, DDR4 / DFI",
+    "port_count": 17,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_ahb_to_apb.v"
+      ],
+      "vcds": [
+        "tb_ahb_to_apb.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
   },
   {
-    "module_name": "gem_ethernet",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/gem_ethernet/gem_ethernet.v",
+    "module_name": "apb_bridge",
+    "source_file": "interconnect/apb_bridge/apb_bridge.v",
+    "line_count": 185,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI",
+    "port_count": 28,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_apb_bridge.v",
+        "tb_unit_apb_bridge.v"
+      ],
+      "vcds": [
+        "tb_apb_bridge.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "axi4_burst_to_lite",
+    "source_file": "interconnect/axi4_burst_to_lite.v",
+    "line_count": 298,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 52,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_axi4_burst_to_lite.v"
+      ],
+      "vcds": [
+        "tb_axi4_burst_to_lite.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "axi4_crossbar",
+    "source_file": "interconnect/axi4_crossbar/axi4_crossbar.v",
+    "line_count": 482,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_crossbar",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
     "port_count": 48,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 6,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 6: Full Multi-Core SoC System Integration",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_axi4_crossbar.v"
+      ],
+      "vcds": [
+        "tb_axi4_crossbar.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": "verification/formal/proofs/axi4_crossbar.smt2"
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
   },
   {
-    "module_name": "gem_sgmii_pcs",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v",
-    "port_count": 17,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "gpio_ctrl",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/gpio_ctrl/gpio_ctrl.v",
-    "port_count": 11,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "i2c_master",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/i2c_master/i2c_master.v",
-    "port_count": 12,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "pcie_pipe_if",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/pcie_pipe_if/pcie_pipe_if.v",
-    "port_count": 27,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "pcie_top",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/pcie_top/pcie_top.v",
-    "port_count": 70,
-    "param_count": 4,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "rtc",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/rtc/rtc.v",
-    "port_count": 12,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "sha256_engine",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/sha256_engine/sha256_engine.v",
-    "port_count": 10,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "spi_master",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/spi_master/spi_master.v",
-    "port_count": 14,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "trng",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/trng/trng.v",
-    "port_count": 14,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "uart_16550",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/uart_16550/uart_16550.v",
-    "port_count": 17,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "debug_wdt",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/watchdog_timer/debug_wdt.v",
-    "port_count": 4,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "watchdog_timer",
-    "subsystem": "PERIPHERALS",
-    "file_path": "../peripherals/watchdog_timer/watchdog_timer.v",
-    "port_count": 11,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "drbg",
-    "subsystem": "SECURITY",
-    "file_path": "../security/drbg/drbg.v",
-    "port_count": 14,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "ecdsa_engine",
-    "subsystem": "SECURITY",
-    "file_path": "../security/ecdsa_engine/ecdsa_engine.v",
-    "port_count": 11,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "envm_ctrl",
-    "subsystem": "SECURITY",
-    "file_path": "../security/envm_ctrl/envm_ctrl.v",
-    "port_count": 24,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "secure_boot",
-    "subsystem": "SECURITY",
-    "file_path": "../security/secure_boot/secure_boot.v",
-    "port_count": 16,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "mmc_controller",
-    "subsystem": "STORAGE",
-    "file_path": "../storage/mmc_controller/mmc_controller.v",
-    "port_count": 42,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "qspi_controller",
-    "subsystem": "STORAGE",
-    "file_path": "../storage/qspi_controller/qspi_controller.v",
-    "port_count": 20,
-    "param_count": 2,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "usb_otg",
-    "subsystem": "STORAGE",
-    "file_path": "../storage/usb_otg/usb_otg.v",
-    "port_count": 44,
-    "param_count": 3,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "hdmi_ctrl",
-    "subsystem": "VIDEO",
-    "file_path": "../video/hdmi_ctrl/hdmi_ctrl.v",
-    "port_count": 22,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "isp_pipeline",
-    "subsystem": "VIDEO",
-    "file_path": "../video/isp_pipeline/isp_pipeline.v",
-    "port_count": 20,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "mipi_csi2_rx",
-    "subsystem": "VIDEO",
-    "file_path": "../video/mipi_csi2_rx/mipi_csi2_rx.v",
-    "port_count": 22,
-    "param_count": 1,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
-  },
-  {
-    "module_name": "vdma",
-    "subsystem": "VIDEO",
-    "file_path": "../video/vdma/vdma.v",
-    "port_count": 44,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "module_name": "axi4_to_ahb",
+    "source_file": "interconnect/axi4_to_ahb/axi4_to_ahb.v",
+    "line_count": 125,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_axi2ahb",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, AHB, DDR4 / DFI",
+    "port_count": 32,
+    "parameter_count": 4,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_axi4_to_ahb.v"
+      ],
+      "vcds": [
+        "tb_axi4_to_ahb.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
   },
   {
     "module_name": "axi_rom",
-    "subsystem": "TOP",
-    "file_path": "../top/axi_rom/axi_rom.v",
+    "source_file": "top/axi_rom/axi_rom.v",
+    "line_count": 69,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "top",
+    "subsystem_category": "SoC Top-Level Integration",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_boot_rom",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
     "port_count": 12,
-    "param_count": 5,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_axi_rom.v"
+      ],
+      "vcds": [
+        "tb_axi_rom.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "can_controller",
+    "source_file": "peripherals/can_controller/can_controller.v",
+    "line_count": 115,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_can0, u_can1",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI, CAN 2.0B",
+    "port_count": 13,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_can_controller.v"
+      ],
+      "vcds": [
+        "tb_can_controller.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "cdc_sync",
+    "source_file": "common/cdc_sync/cdc_sync.v",
+    "line_count": 30,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "common",
+    "subsystem_category": "Common Primitives & Clock/Reset",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 4,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_cdc_sync.v"
+      ],
+      "vcds": [
+        "tb_cdc_sync.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "clint",
+    "source_file": "backend/clint/clint.v",
+    "line_count": 97,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 11,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_clint.v",
+        "tb_clint.v"
+      ],
+      "vcds": [
+        "tb_clint.vcd",
+        "verification_waves/clint.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/clint_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "ddr_ctrl_top",
+    "source_file": "memory/ddr_ctrl_top/ddr_ctrl_top.v",
+    "line_count": 311,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_ddr_ctrl",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 42,
+    "parameter_count": 0,
+    "submodule_instances_count": 2,
+    "verification_level": "Level 6: Full Multi-Core SoC System Integration",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_ddr_ctrl_top.v"
+      ],
+      "vcds": [
+        "tb_ddr_ctrl_top.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "ddr_phy_if",
+    "source_file": "memory/ddr_phy_if/ddr_phy_if.v",
+    "line_count": 200,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "ddr_ctrl_top",
+    "instance_name": "u_phy",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 29,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_ddr_phy_if.v"
+      ],
+      "vcds": [
+        "tb_ddr_phy_if.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "ddr_scheduler",
+    "source_file": "memory/ddr_scheduler/ddr_scheduler.v",
+    "line_count": 230,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "ddr_ctrl_top",
+    "instance_name": "u_sched",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 25,
+    "parameter_count": 6,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_ddr_scheduler.v"
+      ],
+      "vcds": [
+        "tb_ddr_scheduler.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "drbg",
+    "source_file": "security/drbg/drbg.v",
+    "line_count": 123,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "security",
+    "subsystem_category": "Hardware Cryptography & Security Subsystem",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_drbg",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 14,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_drbg.v"
+      ],
+      "vcds": [
+        "tb_drbg.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "ecdsa_engine",
+    "source_file": "security/ecdsa_engine/ecdsa_engine.v",
+    "line_count": 108,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "security",
+    "subsystem_category": "Hardware Cryptography & Security Subsystem",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 11,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_ecdsa_engine.v"
+      ],
+      "vcds": [
+        "tb_ecdsa_engine.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "envm_ctrl",
+    "source_file": "security/envm_ctrl/envm_ctrl.v",
+    "line_count": 142,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "security",
+    "subsystem_category": "Hardware Cryptography & Security Subsystem",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_envm",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 24,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_envm_ctrl.v"
+      ],
+      "vcds": [
+        "tb_envm_ctrl.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "fifo_async",
+    "source_file": "common/fifo_async/fifo_async.v",
+    "line_count": 106,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "common",
+    "subsystem_category": "Common Primitives & Clock/Reset",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 10,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fifo_async.v"
+      ],
+      "vcds": [
+        "tb_fifo_async.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "fifo_sync",
+    "source_file": "common/fifo_sync/fifo_sync.v",
+    "line_count": 45,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "common",
+    "subsystem_category": "Common Primitives & Clock/Reset",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 9,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fifo_sync.v"
+      ],
+      "vcds": [
+        "tb_fifo_sync.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "gem_ethernet",
+    "source_file": "peripherals/gem_ethernet/gem_ethernet.v",
+    "line_count": 151,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_gem",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI, UART / RS-232",
+    "port_count": 48,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_gem_ethernet.v"
+      ],
+      "vcds": [
+        "tb_gem_ethernet.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "gem_sgmii_pcs",
+    "source_file": "peripherals/gem_sgmii_pcs/gem_sgmii_pcs.v",
+    "line_count": 125,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "UART / RS-232",
+    "port_count": 17,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_gem_sgmii_pcs.v"
+      ],
+      "vcds": [
+        "tb_gem_sgmii_pcs.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "gpio_ctrl",
+    "source_file": "peripherals/gpio_ctrl/gpio_ctrl.v",
+    "line_count": 88,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 11,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_gpio_ctrl.v"
+      ],
+      "vcds": [
+        "tb_gpio_ctrl.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "hdmi_ctrl",
+    "source_file": "video/hdmi_ctrl/hdmi_ctrl.v",
+    "line_count": 127,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "video",
+    "subsystem_category": "Video & Imaging Pipeline",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_hdmi",
+    "primary_clock": "hdmi_clk_pixel (148.5 MHz) / hdmi_clk_tmds (742.5 MHz)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI, DVI/HDMI TMDS",
+    "port_count": 22,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_hdmi_ctrl.v"
+      ],
+      "vcds": [
+        "tb_hdmi_ctrl.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "i2c_master",
+    "source_file": "peripherals/i2c_master/i2c_master.v",
+    "line_count": 171,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 12,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_i2c_master.v"
+      ],
+      "vcds": [
+        "tb_i2c_master.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "interconnect_mpu",
+    "source_file": "interconnect/interconnect_mpu/mpu.v",
+    "line_count": 160,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 43,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_interconnect_mpu.v"
+      ],
+      "vcds": [
+        "tb_interconnect_mpu.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "isp_pipeline",
+    "source_file": "video/isp_pipeline/isp_pipeline.v",
+    "line_count": 100,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "video",
+    "subsystem_category": "Video & Imaging Pipeline",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_isp",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI",
+    "port_count": 20,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_isp_pipeline.v"
+      ],
+      "vcds": [
+        "tb_isp_pipeline.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "l2_cache_ctrl",
+    "source_file": "memory/l2_cache_ctrl/l2_cache_ctrl.v",
+    "line_count": 195,
+    "classification": "[ACTIVE-PARTIAL]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "l2_cache_top",
+    "instance_name": "u_ctrl",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 49,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_l2_cache_ctrl.v"
+      ],
+      "vcds": [
+        "tb_l2_cache_ctrl.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Submodule of l2_cache_top."
+  },
+  {
+    "module_name": "l2_cache_top",
+    "source_file": "memory/l2_cache_top/l2_cache_top.v",
+    "line_count": 167,
+    "classification": "[ACTIVE-PARTIAL]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_l2_cache",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 40,
+    "parameter_count": 0,
+    "submodule_instances_count": 3,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_l2_cache_top.v"
+      ],
+      "vcds": [
+        "tb_l2_cache_top.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Clock/reset wired in titan_x_top.v:342-344; memory data ports unwired in monolithic baseline."
+  },
+  {
+    "module_name": "l2_data_array",
+    "source_file": "memory/l2_data_array/l2_data_array.v",
+    "line_count": 68,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 10,
+    "parameter_count": 3,
+    "submodule_instances_count": 2,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_l2_data_array.v"
+      ],
+      "vcds": [
+        "tb_l2_data_array.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "l2_snoop_filter",
+    "source_file": "memory/l2_snoop_filter/l2_snoop_filter.v",
+    "line_count": 247,
+    "classification": "[ACTIVE-PARTIAL]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "l2_cache_top",
+    "instance_name": "u_snoop_filter",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 15,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 4: Formal Verification (SMT-BMC / Z3 Proof)",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_l2_snoop_filter.v"
+      ],
+      "vcds": [
+        "tb_l2_snoop_filter.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": "verification/formal/proofs/l2_snoop_filter.smt2"
+    },
+    "architectural_notes": "Coherence filter inside l2_cache_top."
+  },
+  {
+    "module_name": "l2_tag_array",
+    "source_file": "memory/l2_tag_array/l2_tag_array.v",
+    "line_count": 36,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 8,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_l2_tag_array.v"
+      ],
+      "vcds": [
+        "tb_l2_tag_array.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "mipi_csi2_rx",
+    "source_file": "video/mipi_csi2_rx/mipi_csi2_rx.v",
+    "line_count": 102,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "video",
+    "subsystem_category": "Video & Imaging Pipeline",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_mipi",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI, UART / RS-232",
+    "port_count": 22,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_mipi_csi2_rx.v"
+      ],
+      "vcds": [
+        "tb_mipi_csi2_rx.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "mmc_controller",
+    "source_file": "storage/mmc_controller/mmc_controller.v",
+    "line_count": 126,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "storage",
+    "subsystem_category": "Storage Controllers",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI",
+    "port_count": 42,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_mmc_controller.v"
+      ],
+      "vcds": [
+        "tb_mmc_controller.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "mmu_arbiter",
+    "source_file": "interconnect/mmu_arbiter/mmu_arbiter.v",
+    "line_count": 86,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 16,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_mmu_arbiter.v"
+      ],
+      "vcds": [
+        "tb_mmu_arbiter.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "pcie_pipe_if",
+    "source_file": "peripherals/pcie_pipe_if/pcie_pipe_if.v",
+    "line_count": 72,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "pcie_top",
+    "instance_name": "u_pipe_if",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "PCIe PIPE",
+    "port_count": 27,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_pcie_pipe_if.v"
+      ],
+      "vcds": [
+        "tb_pcie_pipe_if.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "pcie_top",
+    "source_file": "peripherals/pcie_top/pcie_top.v",
+    "line_count": 171,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_pcie",
+    "primary_clock": "clk (50 MHz) / pipe_clk (250 MHz)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI, PCIe PIPE",
+    "port_count": 70,
+    "parameter_count": 4,
+    "submodule_instances_count": 1,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_pcie_top.v"
+      ],
+      "vcds": [
+        "tb_pcie_top.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "plic",
+    "source_file": "backend/plic/plic.v",
+    "line_count": 105,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_plic",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 11,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_plic.v",
+        "tb_fresh_plic.v"
+      ],
+      "vcds": [
+        "tb_plic.vcd",
+        "verification_waves/plic.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/plic_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "qos_controller",
+    "source_file": "interconnect/qos_controller/qos_controller.v",
+    "line_count": 83,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "interconnect",
+    "subsystem_category": "AXI4 / AHB / APB Interconnect Matrix",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4",
+    "port_count": 12,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_qos_controller.v"
+      ],
+      "vcds": [
+        "tb_qos_controller.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "qspi_controller",
+    "source_file": "storage/qspi_controller/qspi_controller.v",
+    "line_count": 151,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "storage",
+    "subsystem_category": "Storage Controllers",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 20,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_qspi_controller.v"
+      ],
+      "vcds": [
+        "tb_qspi_controller.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "reset_sync",
+    "source_file": "common/reset_sync/reset_sync.v",
+    "line_count": 23,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "common",
+    "subsystem_category": "Common Primitives & Clock/Reset",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 3,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_reset_sync.v"
+      ],
+      "vcds": [
+        "tb_reset_sync.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rtc",
+    "source_file": "peripherals/rtc/rtc.v",
+    "line_count": 113,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_rtc",
+    "primary_clock": "clk (50 MHz) / rtc_clk (32.768 kHz)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 12,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rtc.v"
+      ],
+      "vcds": [
+        "tb_rtc.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_bpu",
+    "source_file": "frontend/rv_bpu/rv_bpu.v",
+    "line_count": 192,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "frontend",
+    "subsystem_category": "CPU Core Frontend / Fetch & Decode",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 13,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_bpu.v",
+        "tb_rv_bpu.v"
+      ],
+      "vcds": [
+        "tb_rv_bpu.vcd",
+        "verification_waves/rv_bpu.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_bpu_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_core_top",
+    "source_file": "backend/rv_core_top/rv_core_top.v",
+    "line_count": 314,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "titan_x_top",
+    "instance_name": "gen_cores[0..3].u_core",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 52,
+    "parameter_count": 2,
+    "submodule_instances_count": 7,
+    "verification_level": "Level 6: Full Multi-Core SoC System Integration",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_core_top.v",
+        "tb_rv_core_wops.v",
+        "tb_rv_core_compliance.v",
+        "tb_rv_core_csr.v",
+        "tb_rv_core_mext.v",
+        "tb_rv_core_irq.v",
+        "tb_fresh_rv_core_top.v"
+      ],
+      "vcds": [
+        "tb_rv_core_top.vcd",
+        "verification_waves/rv_core_top.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_core_top_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_csr",
+    "source_file": "backend/rv_csr/rv_csr.v",
+    "line_count": 161,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "rv_execute",
+    "instance_name": "u_csr",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 18,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_csr.v",
+        "tb_rv_csr.v"
+      ],
+      "vcds": [
+        "tb_rv_csr.vcd",
+        "verification_waves/rv_csr.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_csr_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_dcache",
+    "source_file": "backend/rv_dcache/rv_dcache.v",
+    "line_count": 509,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 54,
+    "parameter_count": 6,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_dcache.v",
+        "tb_fresh_rv_dcache.v"
+      ],
+      "vcds": [
+        "tb_rv_dcache.vcd",
+        "verification_waves/rv_dcache.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_dcache_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_debug",
+    "source_file": "backend/rv_debug/rv_debug.v",
+    "line_count": 377,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 35,
+    "parameter_count": 2,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_debug.v",
+        "tb_fresh_rv_debug.v"
+      ],
+      "vcds": [
+        "tb_rv_debug.vcd",
+        "verification_waves/rv_debug.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_debug_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_decode",
+    "source_file": "frontend/rv_decode/rv_decode.v",
+    "line_count": 334,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "frontend",
+    "subsystem_category": "CPU Core Frontend / Fetch & Decode",
+    "parent_module": "rv_core_top, rv_monitor_core",
+    "instance_name": "u_decode",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 33,
+    "parameter_count": 0,
+    "submodule_instances_count": 6,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_decode.v",
+        "tb_fresh_rv_decode.v"
+      ],
+      "vcds": [
+        "tb_rv_decode.vcd",
+        "verification_waves/rv_decode.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_decode_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_execute",
+    "source_file": "backend/rv_execute/rv_execute.v",
+    "line_count": 636,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "rv_core_top, rv_monitor_core",
+    "instance_name": "u_execute",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 57,
+    "parameter_count": 1,
+    "submodule_instances_count": 5,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_execute.v",
+        "tb_fresh_rv_execute.v"
+      ],
+      "vcds": [
+        "tb_rv_execute.vcd",
+        "verification_waves/rv_execute.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_execute_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_fetch",
+    "source_file": "frontend/rv_fetch/rv_fetch.v",
+    "line_count": 168,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "frontend",
+    "subsystem_category": "CPU Core Frontend / Fetch & Decode",
+    "parent_module": "rv_core_top",
+    "instance_name": "u_fetch",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 16,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 4: Formal Verification (SMT-BMC / Z3 Proof)",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_fetch.v",
+        "tb_rv_fetch.v"
+      ],
+      "vcds": [
+        "tb_rv_fetch.vcd",
+        "verification_waves/rv_fetch.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_fetch_gtkwave.png",
+      "formal_proof": "verification/formal/proofs/rv_fetch.smt2"
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_fpu",
+    "source_file": "backend/rv_fpu/rv_fpu.v",
+    "line_count": 536,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 17,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_fpu.v",
+        "tb_rv_fpu.v"
+      ],
+      "vcds": [
+        "tb_rv_fpu.vcd",
+        "verification_waves/rv_fpu.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_fpu_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_icache",
+    "source_file": "frontend/rv_icache/rv_icache.v",
+    "line_count": 298,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "frontend",
+    "subsystem_category": "CPU Core Frontend / Fetch & Decode",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 21,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_icache.v",
+        "tb_fresh_rv_icache.v"
+      ],
+      "vcds": [
+        "tb_rv_icache.vcd",
+        "verification_waves/rv_icache.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_icache_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_mem",
+    "source_file": "backend/rv_mem/rv_mem.v",
+    "line_count": 194,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "rv_core_top",
+    "instance_name": "u_mem",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 36,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_mem.v",
+        "tb_rv_mem.v"
+      ],
+      "vcds": [
+        "tb_rv_mem.vcd",
+        "verification_waves/rv_mem.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_mem_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_mmu",
+    "source_file": "backend/rv_mmu/rv_mmu.v",
+    "line_count": 179,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 26,
+    "parameter_count": 0,
+    "submodule_instances_count": 2,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_mmu.v",
+        "tb_rv_mmu.v"
+      ],
+      "vcds": [
+        "tb_rv_mmu.vcd",
+        "verification_waves/rv_mmu.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_mmu_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_monitor_core",
+    "source_file": "backend/rv_monitor_core/rv_monitor_core.v",
+    "line_count": 206,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_monitor",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, DDR4 / DFI",
+    "port_count": 40,
+    "parameter_count": 2,
+    "submodule_instances_count": 2,
+    "verification_level": "Level 6: Full Multi-Core SoC System Integration",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_monitor_core.v",
+        "tb_fresh_rv_monitor_core.v"
+      ],
+      "vcds": [
+        "tb_rv_monitor_core.vcd",
+        "verification_waves/rv_monitor_core.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_monitor_core_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_pmp",
+    "source_file": "backend/rv_pmp/rv_pmp.v",
+    "line_count": 166,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 12,
+    "parameter_count": 1,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_pmp.v",
+        "tb_rv_pmp.v"
+      ],
+      "vcds": [
+        "tb_rv_pmp.vcd",
+        "verification_waves/rv_pmp.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_pmp_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_ptw",
+    "source_file": "backend/rv_ptw/rv_ptw.v",
+    "line_count": 234,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 27,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_ptw.v",
+        "tb_rv_ptw.v"
+      ],
+      "vcds": [
+        "tb_rv_ptw.vcd",
+        "verification_waves/rv_ptw.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_ptw_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_regfile",
+    "source_file": "backend/rv_regfile/rv_regfile.v",
+    "line_count": 43,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "rv_decode",
+    "instance_name": "u_rf",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 9,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 4: Formal Verification (SMT-BMC / Z3 Proof)",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_rv_regfile.v",
+        "tb_rv_regfile.v"
+      ],
+      "vcds": [
+        "tb_rv_regfile.vcd",
+        "verification_waves/rv_regfile.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_regfile_gtkwave.png",
+      "formal_proof": "verification/formal/proofs/rv_regfile.smt2"
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "rv_tlb",
+    "source_file": "backend/rv_tlb/rv_tlb.v",
+    "line_count": 228,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 27,
+    "parameter_count": 5,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_tlb.v",
+        "tb_fresh_rv_tlb.v"
+      ],
+      "vcds": [
+        "tb_rv_tlb.vcd",
+        "verification_waves/rv_tlb.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_tlb_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "rv_writeback",
+    "source_file": "backend/rv_writeback/rv_writeback.v",
+    "line_count": 35,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "backend",
+    "subsystem_category": "CPU Core Backend / Execution",
+    "parent_module": "rv_core_top",
+    "instance_name": "u_wb",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 12,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 3: GTKWave Waveform Telemetry Analysis",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_rv_writeback.v",
+        "tb_fresh_rv_writeback.v"
+      ],
+      "vcds": [
+        "tb_rv_writeback.vcd",
+        "verification_waves/rv_writeback.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/rv_writeback_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "secure_boot",
+    "source_file": "security/secure_boot/secure_boot.v",
+    "line_count": 119,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "security",
+    "subsystem_category": "Hardware Cryptography & Security Subsystem",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_secure_boot",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 16,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_secure_boot.v"
+      ],
+      "vcds": [
+        "tb_secure_boot.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "sha256_engine",
+    "source_file": "peripherals/sha256_engine/sha256_engine.v",
+    "line_count": 154,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 10,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_sha256_engine.v"
+      ],
+      "vcds": [
+        "tb_sha256_engine.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "spi_master",
+    "source_file": "peripherals/spi_master/spi_master.v",
+    "line_count": 121,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 14,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_spi_master.v"
+      ],
+      "vcds": [
+        "tb_spi_master.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "sram_32x64_180nm",
+    "source_file": "memory/sram_32x64_180nm/sram_32x64_180nm.v",
+    "line_count": 53,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI",
+    "port_count": 7,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_sram_32x64_180nm.v"
+      ],
+      "vcds": [
+        "tb_sram_32x64_180nm.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "sram_512kx8_180nm",
+    "source_file": "memory/sram_512kx8_180nm/sram_512kx8_180nm.v",
+    "line_count": 34,
+    "classification": "[ACTIVE-PARTIAL]",
+    "subsystem": "memory",
+    "subsystem_category": "Memory Hierarchy & DDR4 Subsystem",
+    "parent_module": "l2_cache_top",
+    "instance_name": "u_sram",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "Custom / Synchronous Digital",
+    "port_count": 6,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_sram_512kx8_180nm.v"
+      ],
+      "vcds": [
+        "tb_sram_512kx8_180nm.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Memory bank inside l2_cache_top."
   },
   {
     "module_name": "titan_x_top",
-    "subsystem": "TOP",
-    "file_path": "../top/titan_x_top/titan_x_top.v",
+    "source_file": "top/titan_x_top/titan_x_top.v",
+    "line_count": 570,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "top",
+    "subsystem_category": "SoC Top-Level Integration",
+    "parent_module": "None",
+    "instance_name": "top",
+    "primary_clock": "clk (50 MHz) / rtc_clk (32.768 kHz)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "DDR4 / DFI, PCIe PIPE, ULPI USB, MIPI CSI-2 D-PHY, DVI/HDMI TMDS, CAN 2.0B, UART / RS-232",
     "port_count": 34,
-    "param_count": 0,
-    "evidence_status": "[RTL-confirmed]",
-    "verification_status": "[Verif-confirmed]"
+    "parameter_count": 0,
+    "submodule_instances_count": 26,
+    "verification_level": "Level 6: Full Multi-Core SoC System Integration",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_fresh_titan_x_top.v",
+        "tb_titan_x_top.v"
+      ],
+      "vcds": [
+        "tb_titan_x_top.vcd",
+        "verification_waves/titan_x_top.vcd"
+      ],
+      "gtkwave_screenshot": "verification_waves/titan_x_top_gtkwave.png",
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "trng",
+    "source_file": "peripherals/trng/trng.v",
+    "line_count": 160,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 14,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_trng.v"
+      ],
+      "vcds": [
+        "tb_trng.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "uart_16550",
+    "source_file": "peripherals/uart_16550/uart_16550.v",
+    "line_count": 121,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_uart0..u_uart4",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI, UART / RS-232",
+    "port_count": 17,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_uart_16550.v"
+      ],
+      "vcds": [
+        "tb_uart_16550.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "usb_otg",
+    "source_file": "storage/usb_otg/usb_otg.v",
+    "line_count": 134,
+    "classification": "[ACTIVE-CONNECTED]",
+    "subsystem": "storage",
+    "subsystem_category": "Storage Controllers",
+    "parent_module": "titan_x_top",
+    "instance_name": "u_usb",
+    "primary_clock": "clk (50 MHz) / ulpi_clk (60 MHz)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI, ULPI USB",
+    "port_count": 44,
+    "parameter_count": 3,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_usb_otg.v"
+      ],
+      "vcds": [
+        "tb_usb_otg.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Fully integrated and active in top-level monolithic netlist."
+  },
+  {
+    "module_name": "vdma",
+    "source_file": "video/vdma/vdma.v",
+    "line_count": 142,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "video",
+    "subsystem_category": "Video & Imaging Pipeline",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "AXI4, APB, DDR4 / DFI",
+    "port_count": 44,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_vdma.v"
+      ],
+      "vcds": [
+        "tb_vdma.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
+  },
+  {
+    "module_name": "watchdog_timer",
+    "source_file": "peripherals/watchdog_timer/watchdog_timer.v",
+    "line_count": 83,
+    "classification": "[MODULAR-UNINSTANTIATED]",
+    "subsystem": "peripherals",
+    "subsystem_category": "I/O & Peripheral Subsystems",
+    "parent_module": "Standalone Verified Module",
+    "instance_name": "N/A (Modular IP)",
+    "primary_clock": "clk (50 MHz System Clock)",
+    "primary_reset": "rst_n (Active-Low Asynchronous)",
+    "interfaces": "APB, DDR4 / DFI",
+    "port_count": 11,
+    "parameter_count": 0,
+    "submodule_instances_count": 0,
+    "verification_level": "Level 2: Directed Testbench Simulation",
+    "verification_artifacts": {
+      "testbenches": [
+        "tb_watchdog_timer.v"
+      ],
+      "vcds": [
+        "tb_watchdog_timer.vcd"
+      ],
+      "gtkwave_screenshot": null,
+      "formal_proof": null
+    },
+    "architectural_notes": "Verified synthesizable IP module present in repo/filelist; decoupled from current monolithic baseline."
   }
 ]

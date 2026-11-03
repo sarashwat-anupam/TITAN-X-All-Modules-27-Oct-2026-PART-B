@@ -4,6 +4,10 @@
 
 * **Subsystem**: FRONTEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_bpu/rv_bpu.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_bpu/rv_bpu.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Gshare + Local History Tournament Predictor with 512-Entry BTB
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_bpu achieving >94% prediction accuracy on loop and conditional branch benchmarks.
@@ -61,6 +65,9 @@ Queries occur in the fetch cycle using PC[12:1]. The tournament selector chooses
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_bpu_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

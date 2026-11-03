@@ -283,9 +283,9 @@
 
 ## 1.3 Scope, Design Status & Architectural Boundaries
 
-> **In one sentence:** The TITAN-X hardware ecosystem consists of 72 synthesizable Verilog modules, with 41 modules actively integrated into the primary monolithic SoC top-level datapath and 31 modules verified as standalone IP libraries.
-> **Why it matters:** Professional semiconductor engineering demands transparent distinction between features physically wired into the monolithic tape-out top-level and standalone IP modules validated in isolated testbenches.
-> **How it works:** The monolithic top-level (`titan_x_top.v`) instantiates the essential operational spine: the 5-core cluster, AXI4 crossbar, DDR4 controller, APB bridge, primary communication peripherals, video serializers, and security enclave. Standalone modules (such as floating-point units, virtual memory page-table walkers, and L1 caches) reside in the repository as unit-verified intellectual property for future system-level integration.
+> **In one sentence:** The TITAN-X hardware ecosystem consists of 72 synthesizable Verilog modules, with 41 modules actively integrated in the primary monolithic SoC top-level datapath ([ACTIVE-CONNECTED] / [ACTIVE-PARTIAL]) and 31 modules verified as modular synthesizable IP ([MODULAR-UNINSTANTIATED]).
+> **Why it matters:** Professional semiconductor engineering demands transparent distinction between features physically wired into the active monolithic top-level hierarchy and modular IP blocks validated in isolated verified environments.
+> **How it works:** The monolithic top-level (`titan_x_top.v`) instantiates the essential operational spine: the 5-core cluster, AXI4 crossbar, DDR4 controller, APB bridge, primary communication peripherals, video serializers, and security enclave. Modular IP components (such as floating-point units, virtual memory page-table walkers, and L1 caches) reside in the repository as fully verified synthesizable modules ([MODULAR-UNINSTANTIATED]) ready for application-specific SoC configurations.
 > **Inside the hardware:** Explicit port bindings in `titan_x_top.v`, documented tie-offs for unintegrated signals (e.g., `.fpu_valid(1b0)` in `rv_core_top.v:220`), and active DECERR traps for unmapped slave apertures.
 > **Evidence:** Complete module audit recorded in `module_subsystem_inventory.md` and discrepancy register `discrepancy_register.md`.
 
@@ -462,7 +462,7 @@ This technical handbook is designed to support readers across multiple engineeri
         </tr>
         <tr>
             <td><strong>Coherent Shared Cache</strong></td>
-            <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter (Synthesizable standalone IP library in repo; bypassed in active monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
+            <td>2MB 16-Way Set-Associative L2 Cache (4x 512KB banks), MESI Snoop Filter ([MODULAR-UNINSTANTIATED] in repository; [ACTIVE-PARTIAL] in monolithic top baseline where cores operate in direct uncached AXI4 mode)</td>
             <td><span class="tag tag-verif">[Verif-confirmed]</span><br><span class="tag tag-verif">[Verif-confirmed]</span></td>
             <td><code>l2_cache_top.v</code><br><code>l2_snoop_filter.smt2</code></td>
         </tr>

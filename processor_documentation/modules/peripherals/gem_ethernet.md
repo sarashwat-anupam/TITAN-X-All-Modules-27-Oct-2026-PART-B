@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_ethernet/gem_ethernet.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/gem_ethernet/gem_ethernet.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_gem`
 * **Hardware Standard**: IEEE 802.3-2008 Standard (10/100/1000 Mbps Ethernet)
 * **Target Technology**: 125 – 200 MHz (System) / 125 MHz (GMII RX/TX Clock)
 * **Verification Scope**: Verified in tb_gem_ethernet with jumbo frame transfers and full duplex line-rate loopback.
@@ -95,6 +99,8 @@ Processes Ethernet frame headers, appends 32-bit CRC (FCS), performs address fil
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_gem_ethernet.v`. All assertions, state transitions, and protocol timing checks have passed.
 

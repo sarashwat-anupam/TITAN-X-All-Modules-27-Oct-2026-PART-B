@@ -4,6 +4,10 @@
 
 * **Subsystem**: COMMON Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/BUFX4/buf_macros.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/BUFX4/buf_macros.v)
+* **Architectural Classification**: `[CELL-STUB]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_core_top, rv_decode, rv_execute` -> `u_buf*`
 * **Hardware Standard**: SCL 180nm Standard Cell Library (4x Drive Strength Buffer)
 * **Target Technology**: Up to 500 MHz
 * **Verification Scope**: Verified in tb_BUFX4 with capacitive load sweeps and propagation delay measurements.
@@ -47,6 +51,8 @@ Cascaded complementary CMOS inverters sized for 4x standard cell drive strength,
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_BUFX4.v`. All assertions, state transitions, and protocol timing checks have passed.
 

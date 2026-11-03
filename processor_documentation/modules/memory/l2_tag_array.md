@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_tag_array/l2_tag_array.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_tag_array/l2_tag_array.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Synchronous Tag Storage (64 Sets × 28-bit Tag Width)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_l2_tag_array with tag write, match hit, and invalidate tests.
@@ -54,6 +58,8 @@ On read requests, outputs stored tag and valid bits matching index[5:0]. On allo
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_l2_tag_array.v`. All assertions, state transitions, and protocol timing checks have passed.
 

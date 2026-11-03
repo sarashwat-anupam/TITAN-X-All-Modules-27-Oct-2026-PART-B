@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/spi_master/spi_master.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/spi_master/spi_master.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Motorola SPI Specification (Modes 0, 1, 2, 3)
 * **Target Technology**: 125 – 200 MHz (System) / Up to 50 MHz (SCK)
 * **Verification Scope**: Verified in tb_spi_master across all 4 clock modes with multi-slave SPI peripheral models.
@@ -59,6 +63,8 @@ Contains transmit and receive shift registers synchronized to the generated SCK 
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_spi_master.v`. All assertions, state transitions, and protocol timing checks have passed.
 

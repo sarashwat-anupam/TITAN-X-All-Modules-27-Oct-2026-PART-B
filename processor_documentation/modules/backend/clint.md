@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/clint/clint.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/clint/clint.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: RISC-V Standard CLINT Specification
 * **Target Technology**: 125 – 200 MHz (Zero-Wait APB Slave)
 * **Verification Scope**: Verified in tb_clint and tb_fresh_clint with exact 64-bit timer rollover and multi-hart IPI generation. Authenticated waveform in verification_waves/clint_gtkwave.png.
@@ -55,6 +59,9 @@ mtime increments every clock cycle. An interrupt is asserted when mtime >= mtime
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/clint_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

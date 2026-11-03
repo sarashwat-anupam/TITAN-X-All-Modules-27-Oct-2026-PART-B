@@ -4,6 +4,10 @@
 
 * **Subsystem**: STORAGE Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/usb_otg/usb_otg.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/usb_otg/usb_otg.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz) / ulpi_clk (60 MHz)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_usb`
 * **Hardware Standard**: Universal Serial Bus Specification Rev 2.0 & UTMI+ / ULPI Protocol
 * **Target Technology**: 125 – 200 MHz (System) / 60 MHz (ULPI PHY Clock)
 * **Verification Scope**: Verified in tb_usb_otg across control, bulk, and interrupt transfer endpoints.
@@ -91,6 +95,8 @@ Handles token packet generation, NRZI encoding, bit stuffing, CRC5/CRC16 generat
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_usb_otg.v`. All assertions, state transitions, and protocol timing checks have passed.
 

@@ -4,6 +4,10 @@
 
 * **Subsystem**: SECURITY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/drbg/drbg.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/drbg/drbg.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_drbg`
 * **Hardware Standard**: NIST SP 800-90A Recommendation for Random Number Generation
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_drbg using NIST Known-Answer-Test (KAT) vectors and continuous reseed triggers.
@@ -59,6 +63,8 @@ Maintains 256-bit Key (K) and 256-bit Value (V) state variables. Implements Inst
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_drbg.v`. All assertions, state transitions, and protocol timing checks have passed.
 

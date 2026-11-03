@@ -2,273 +2,273 @@
   {
     "port_name": "clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "System/Control",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Clocks & Global Resets",
+    "description": "Primary 50 MHz SoC reference clock"
   },
   {
     "port_name": "rst_n",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "System/Control",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Clocks & Global Resets",
+    "description": "Active-low asynchronous system-wide power-on reset"
   },
   {
     "port_name": "ddr_addr",
     "direction": "output",
-    "width": "[15:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[15:0]",
+    "bit_count": 16,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Multiplexed address bus transmitting row/column/bank addresses"
   },
   {
     "port_name": "ddr_ba",
     "direction": "output",
-    "width": "[2:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[2:0]",
+    "bit_count": 3,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Bank address inputs selecting bank within bank group"
   },
   {
     "port_name": "ddr_bg",
     "direction": "output",
-    "width": "[1:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[1:0]",
+    "bit_count": 2,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Bank group address inputs selecting bank group"
   },
   {
     "port_name": "ddr_ck_p",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Differential clock output to external SDRAM (positive)"
   },
   {
     "port_name": "ddr_ck_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Differential clock output to external SDRAM (negative)"
   },
   {
     "port_name": "ddr_cke",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Clock enable for power-down and self-refresh controls"
   },
   {
     "port_name": "ddr_cs_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Active-low chip select activating command inputs"
   },
   {
     "port_name": "ddr_ras_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Row address strobe command input"
   },
   {
     "port_name": "ddr_cas_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Column address strobe command input"
   },
   {
     "port_name": "ddr_we_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Write enable command input"
   },
   {
     "port_name": "ddr_reset_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Active-low asynchronous hardware reset for DDR4 SDRAM"
   },
   {
     "port_name": "ddr_odt",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "On-Die Termination control pin"
   },
   {
     "port_name": "ddr_act_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Active-low activation command input"
   },
   {
     "port_name": "ddr_dq",
     "direction": "inout",
-    "width": "[63:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[63:0]",
+    "bit_count": 64,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "64-bit bidirectional data bus for memory read and write bursts"
   },
   {
     "port_name": "ddr_dqs_p",
     "direction": "inout",
-    "width": "[7:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[7:0]",
+    "bit_count": 8,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Differential data strobe byte lanes (positive)"
   },
   {
     "port_name": "ddr_dqs_n",
     "direction": "inout",
-    "width": "[7:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Memory (DDR4)",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[7:0]",
+    "bit_count": 8,
+    "functional_group": "DDR4 Memory Controller Interface (Slave 0)",
+    "description": "Differential data strobe byte lanes (negative)"
   },
   {
     "port_name": "pipe_clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "dedicated_domain",
-    "interface_group": "System/Control",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "High-Speed Peripheral Clocks",
+    "description": "250 MHz PCIe Gen2 PHY Interface for PCI Express (PIPE) clock"
   },
   {
     "port_name": "eth_tx_clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "dedicated_domain",
-    "interface_group": "Network/Ethernet",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "High-Speed Peripheral Clocks",
+    "description": "125 MHz Gigabit Ethernet transmit GMII/RGMII clock"
   },
   {
     "port_name": "eth_rx_clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "dedicated_domain",
-    "interface_group": "Network/Ethernet",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "High-Speed Peripheral Clocks",
+    "description": "125 MHz Gigabit Ethernet receive GMII/RGMII clock"
   },
   {
     "port_name": "ulpi_clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "System/Control",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "High-Speed Peripheral Clocks",
+    "description": "60 MHz USB 2.0 UTMI+ Low Pin Interface clock"
   },
   {
     "port_name": "mipi_rxbyteclkhs",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Video & Display Interfaces",
+    "description": "MIPI CSI-2 D-PHY High-Speed receive byte clock"
   },
   {
     "port_name": "hdmi_clk_pixel",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Video & Display Interfaces",
+    "description": "148.5 MHz pixel clock for 1080p60 video rasterizer"
   },
   {
     "port_name": "hdmi_clk_tmds",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Video & Display Interfaces",
+    "description": "742.5 MHz 5x serialized TMDS bit clock"
   },
   {
     "port_name": "hdmi_tmds_clk_p",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Video & Display Interfaces",
+    "description": "DVI/HDMI TMDS differential clock line (positive)"
   },
   {
     "port_name": "hdmi_tmds_clk_n",
     "direction": "output",
-    "width": "[0:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Video & Display Interfaces",
+    "description": "DVI/HDMI TMDS differential clock line (negative)"
   },
   {
     "port_name": "hdmi_tmds_data_p",
     "direction": "output",
-    "width": "[2:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[2:0]",
+    "bit_count": 3,
+    "functional_group": "Video & Display Interfaces",
+    "description": "3-channel differential TMDS serial data (RGB/YCbCr) (positive)"
   },
   {
     "port_name": "hdmi_tmds_data_n",
     "direction": "output",
-    "width": "[2:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "Video",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[2:0]",
+    "bit_count": 3,
+    "functional_group": "Video & Display Interfaces",
+    "description": "3-channel differential TMDS serial data (RGB/YCbCr) (negative)"
   },
   {
     "port_name": "rtc_clk",
     "direction": "input",
-    "width": "[0:0]",
-    "clock_domain": "dedicated_domain",
-    "interface_group": "System/Control",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[0:0]",
+    "bit_count": 1,
+    "functional_group": "Low-Speed Communications & Timers",
+    "description": "32.768 kHz precision crystal oscillator clock input"
   },
   {
     "port_name": "uart_tx",
     "direction": "output",
-    "width": "[4:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "UART",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[4:0]",
+    "bit_count": 5,
+    "functional_group": "Low-Speed Communications & Timers",
+    "description": "Serial UART transmit data lines for channels 0 to 4"
   },
   {
     "port_name": "uart_rx",
     "direction": "input",
-    "width": "[4:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "UART",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[4:0]",
+    "bit_count": 5,
+    "functional_group": "Low-Speed Communications & Timers",
+    "description": "Serial UART receive data lines for channels 0 to 4"
   },
   {
     "port_name": "can_tx",
     "direction": "output",
-    "width": "[1:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "CAN",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[1:0]",
+    "bit_count": 2,
+    "functional_group": "Low-Speed Communications & Timers",
+    "description": "Controller Area Network serial transmit lines for CAN0 and CAN1"
   },
   {
     "port_name": "can_rx",
     "direction": "input",
-    "width": "[1:0]",
-    "clock_domain": "sys_clk_100m",
-    "interface_group": "CAN",
-    "boundary_type": "Package Pad Boundary"
+    "width_str": "[1:0]",
+    "bit_count": 2,
+    "functional_group": "Low-Speed Communications & Timers",
+    "description": "Controller Area Network serial receive lines for CAN0 and CAN1"
   }
 ]

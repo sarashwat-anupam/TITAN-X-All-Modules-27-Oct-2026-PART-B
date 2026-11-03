@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/rtc/rtc.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/rtc/rtc.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz) / rtc_clk (32.768 kHz)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_rtc`
 * **Hardware Standard**: Ultra-Low-Power BCD Real-Time Clock with Always-On Domain
 * **Target Technology**: 125 – 200 MHz (Bus) / 32.768 kHz (RTC Oscillator)
 * **Verification Scope**: Verified in tb_rtc with 1-second rollover, BCD format compliance, and alarm trigger events.
@@ -57,6 +61,8 @@ Prescales the 32.768 kHz crystal clock down to 1 Hz increments. Contains program
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_rtc.v`. All assertions, state transitions, and protocol timing checks have passed.
 

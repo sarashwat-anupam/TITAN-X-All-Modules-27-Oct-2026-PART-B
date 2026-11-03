@@ -4,6 +4,10 @@
 
 * **Subsystem**: TOP Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/axi_rom/axi_rom.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/top/axi_rom/axi_rom.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_boot_rom`
 * **Hardware Standard**: AXI4-Lite Read-Only Memory (Base Address 0x1000_0000)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_axi_rom with instruction fetch sequences across Harts 0–4.
@@ -61,6 +65,8 @@ Single-cycle synchronous read response. Supports runtime hex image loading via s
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_axi_rom.v`. All assertions, state transitions, and protocol timing checks have passed.
 

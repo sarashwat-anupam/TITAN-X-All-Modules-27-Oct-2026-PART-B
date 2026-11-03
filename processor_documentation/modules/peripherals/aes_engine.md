@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/aes_engine/aes_engine.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/aes_engine/aes_engine.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_aes`
 * **Hardware Standard**: FIPS 197 AES Standard (ECB, CBC, CTR, and GCM Authenticated Modes)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_aes_engine with NIST Special Publication 800-38A/D test vectors.
@@ -64,6 +68,8 @@ The module port interface is directly extracted from the frozen Verilog RTL sour
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_aes_engine.v`. All assertions, state transitions, and protocol timing checks have passed.
 

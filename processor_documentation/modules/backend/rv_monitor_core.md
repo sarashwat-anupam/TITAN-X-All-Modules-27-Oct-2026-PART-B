@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_monitor_core/rv_monitor_core.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_monitor_core/rv_monitor_core.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_monitor`
 * **Hardware Standard**: RISC-V RV64IMAC Architecture (Bare Machine Mode, E51 Equivalent)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_monitor_core and tb_titan_x_performance during parallel multi-hart bring-up.
@@ -85,6 +89,9 @@ Integrates a 5-stage in-order pipeline with direct single-beat AXI4-Lite instruc
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 6: Full Multi-Core SoC System Integration`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_monitor_core_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

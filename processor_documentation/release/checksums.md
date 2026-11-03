@@ -1,18 +1,37 @@
-# SMVDU TITAN-X Technical Handbook & Architecture Deliverables
-## Official SHA-256 Release Checksums
+# SMVDU TITAN-X Release Deliverables & Cryptographic Checksums
 
-| Deliverable File | File Size (Bytes) | SHA-256 Checksum |
-| :--- | :---: | :--- |
-| `TITAN_X_Technical_Handbook.pdf` | 7,884,034 | `ae286bb0b99991fbebcf15f205f678e255d313d661a641c568888409c7406909` |
-| `TITAN_X_Technical_Handbook.docx` | 10,171,244 | `71fb017c632780f0807e8782d7a0b613cc0aca473dbed8accb35f4e31da338af` |
-| `TITAN_X_Master_Architecture_Poster_A1.pdf` | 205,757 | `afe539117de31ff760096b0be7920fe2b331b7a5d88cdcef7a3ab70eaa455026` |
-| `TITAN_X_Master_Architecture_Poster_A1.png` | 3,727,638 | `96013400410b404a736573e3656738ae5ada43bd2489e25e303a20cc99d4be1b` |
-| `inventories/module_instance_inventory.json` | 18,725 | `6b772ad19aa062d725c00e2f3b7d726a4d6376934a185ac8e0a53e13d05b8e2d` |
-| `inventories/module_instance_inventory.csv` | 7,007 | `63434576eab575faafe9a5447ccae2f39ee6878dd5d914400daa636f8056db31` |
-| `inventories/top_port_inventory.json` | 6,998 | `86955dd618d03d901e701c82513bc66242e90810784b9b7c3327ff6d21d36bbf` |
-| `inventories/top_port_inventory.csv` | 2,442 | `cb6dcd30dc242abe620c28fb11b9d675197e2818a26d916826e8a898a5fe99fd` |
-| `inventories/interface_inventory.json` | 2,755 | `8f1e02a2ea43070b699c138c4b905927ea13738e2e13f3bd5443532c6a7fc28c` |
-| `inventories/interface_inventory.csv` | 983 | `d3d20cbe9baa5fb04e2517b0fc6bf36e8959d0a89021ed8f8a5fe64c64af850b` |
-| `audit/claim_to_evidence_matrix.md` | 12,908 | `a6cbca2f2f2f3a289cf926f0abadf228dae7e6653712114d390d78e7524877ed` |
-| `audit/discrepancy_register.md` | 10,895 | `e481cde3c8f9049ac1a4b94a0a40b38db36aa290ff7e28d01b2e63dc4e0ddcae` |
-| `audit/final_qa_report.md` | 13,568 | `d08e8b1545b1c9a788cd88b0546867d3c28ce289d4394d3b2c7dd61691433a09` |
+**Release Date:** November 3, 2026  
+**Git Commit / Branch:** `audit/master-execution-v7`  
+**Standard:** SHA-256 Cryptographic Digest Verification  
+
+---
+
+## 1. Master Publication Deliverables
+
+| Deliverable Description | Local Path / Filename | Size (Bytes) | SHA-256 Cryptographic Checksum |
+| :--- | :--- | :---: | :--- |
+| Official Publication PDF Handbook (Master Render) | `TITAN_X_Technical_Handbook.pdf` | 7,884,983 | `bfbb71bd9622a290691601cc3adba4547a0010cf4c13a8684c451a5fbe42f809` |
+| Official Publication Word Handbook (Full Justification & Seamless Header/Footer) | `TITAN_X_Technical_Handbook.docx` | 10,171,420 | `6c6cb7743fe2892fddf8f7b22377b8c0cc5bdb2807a6ad1406b6c7b6e1e4061a` |
+| God's-Eye Master Architectural Blueprint A1 Vector PDF | `TITAN_X_Master_Architecture_Poster_A1.pdf` | 205,757 | `f10c8093184d4c5a65548b86b63bede41b0976fe74bc54028cefecb69ae69000` |
+| God's-Eye Master Architectural Blueprint A1 300 DPI High-Res Image | `TITAN_X_Master_Architecture_Poster_A1_300dpi.png` | 3,727,638 | `96013400410b404a736573e3656738ae5ada43bd2489e25e303a20cc99d4be1b` |
+| Machine-Readable Module Inventory (JSON, 72 modules) | `module_instance_inventory.json` | 71,632 | `1e628004b140285a6b42ba290ee4bfa41f247eeca7962aa2055d1cfd9f39b4e2` |
+| Machine-Readable Module Inventory (CSV, 72 modules) | `module_instance_inventory.csv` | 24,532 | `87f778e8dc6166b1f44e924ed6ef6168749a3cdb32ded149fbf6b3838db4d2d8` |
+| Top-Level Port & Pin Inventory (JSON, 34 ports, 143 physical pins) | `top_port_inventory.json` | 8,330 | `7f1bfda043da7bc6fc3d94f145e92fbce250ad65071ff4132c58d18ca1c1a7a3` |
+| Top-Level Port & Pin Inventory (CSV, 34 ports, 143 physical pins) | `top_port_inventory.csv` | 3,842 | `23bc486c86a04828f05a6d2a69d68a885ffaac68b102ac3674be5dfb0728102b` |
+| Interconnect Master/Slave & Peripheral Map (JSON) | `interface_inventory.json` | 10,926 | `8c6d11006d3e08a16ffe7e9f2a947cf5d4be685ebc6a715ed577b9cda96da1db` |
+| Interconnect Master/Slave & Peripheral Map (CSV) | `interface_inventory.csv` | 5,519 | `8f531b26fa237f428f23002ed890fc8dbc7ecbe5125dd7502ea7fdd51e6c216d` |
+| End-to-End System Datapath & Control Traces (6 primary flows) | `system_datapath_traces.md` | 18,965 | `db992441cc5b6f5f4786f8b1c2d8646c8bd2179d9320c8b26afd8d60bdea63de` |
+| Authoritative Discrepancy & Root-Cause Register (D01-D14) | `discrepancy_register.md` | 16,620 | `6e44ffd91816b11c36922cdb4babe3221f7acab7603c0fd47487924af03aa08b` |
+| Claim-to-Evidence Matrix (CLM-01 to CLM-20) | `claim_to_evidence_matrix.md` | 13,310 | `a402e27eba4dd512ab74ea3b3517145551f62adf98675b7a4fe4711af3925b77` |
+| Visual ASCII System Hierarchy Tree | `hierarchy_tree.md` | 9,461 | `84316dcad54c9fe9892d06225e2e33ccbb6db0162de09e5963a0c8406dc59ff6` |
+| Repository Baseline Inventory & Toolchain Verification | `repo_baseline_inventory.md` | 11,944 | `998219fee650f5701108b7e9bd8d4f81a119552f6d2accaf8cff2c5bff3ba8bb` |
+
+---
+
+## 2. Integrity Verification Instructions
+
+To verify the cryptographic integrity of any downloaded deliverable, run:
+```bash
+sha256sum <filename>
+```
+Compare the printed 64-character hexadecimal hash with the authoritative checksum above. Any mismatch indicates file corruption or an unauthorized modification.

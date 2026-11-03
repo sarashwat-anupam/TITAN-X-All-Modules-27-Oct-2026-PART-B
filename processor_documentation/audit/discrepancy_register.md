@@ -1,144 +1,225 @@
-# SMVDU TITAN-X Technical Handbook — Prioritized Discrepancy Register
+# SMVDU TITAN-X Technical Handbook — Authoritative Discrepancy & Root-Cause Register (D01–D14)
 
-**Audit Date:** October 30, 2026  
-**Auditor:** Roo Code Engineering Team (Debug & Architect Personas)  
-**Standard:** Strict RTL Ground Truth & Architectural Transparency  
-
----
-
-## 1. Discrepancy Severity Scale
-
-- **CRITICAL**: Factual error or architectural depiction that contradicts frozen synthesizable RTL.
-- **MAJOR**: Inconsistency in figure numbering, internal diagram text, or interface signal mapping that causes reader confusion.
-- **MINOR**: Incomplete pedagogical sequence, missing environmental timing conditions, or stylistic variance from Texas Instruments standards.
+**Audit Date:** November 3, 2026  
+**Auditor:** Roo Code Architectural Reviewer & Antigravity Master Audit Engine  
+**Standard:** Strict RTL Ground Truth, Zero Invented Hardware & Objective 7-Tier Classification  
 
 ---
 
-## 2. Complete Discrepancy Register
+## 1. Architectural Classification Rubric
+To prevent any deprecating or misleading labeling, all subsystems and modules are classified strictly under the following objective 7-tier rubric:
+- `[ACTIVE-CONNECTED]`: Fully instantiated in the active top-level netlist (`titan_x_top.v` or children) with functional datapath/control wires.
+- `[ACTIVE-PARTIAL]`: Instantiated in active top hierarchy, but certain interface buses or internal arrays are partially wired/unwired in the monolithic baseline.
+- `[ACTIVE-TIEDOFF]`: Instantiated in active hierarchy with ports tied off to safe constant termination logic.
+- `[MODULAR-UNINSTANTIATED]`: Fully verified synthesizable module present in repository and filelist; decoupled from current monolithic top netlist.
+- `[CELL-STUB]`: Technology standard cell or simulation stub macro.
+- `[VERIF-ONLY]`: Simulation testbench, verification harness, or assertion monitor.
+- `[UNRESOLVED]`: Any module with unresolved linkage or ambiguous status.
 
-### DEF-01: Shared L2 Cache Architectural Depiction vs. Monolithic Top Reality
+---
+
+## 2. Root-Cause Analysis across Mandatory Targets (D01 to D14)
+
+### D01: Active Pipeline Configuration vs. ISA Claims
+- **Target**: Harts 0–3 ISA Implementation (`RV64GC` vs. active `RV64IM + Zicsr`).
 - **Severity**: **CRITICAL**
-- **Category**: Architectural Ground Truth
-- **Handbook Occurrence**: Figure 2-1 (Page 9), Figure 2-2 (Page 10), Figure 6-2 (Page 36), Section 6.5.
-- **Discrepancy Description**: 
-  - Figures 2-1 and 2-2 depict the Shared 512KB L2 Cache sitting directly in-line between the AXI4 Crossbar and DDR4 controller, with all core master ports aggregating through the L2 cache.
-  - In the frozen synthesizable RTL (`top/titan_x_top/titan_x_top.v:342-363`), `u_l2_cache` is instantiated with only `.clk(clk), .rst_n(rst_n)` (internal data/tag array ports unconnected). The Crossbar connects directly to DDR4 on Slave 0 and BootROM on Slave 2. Cores issue single-beat uncached AXI4 requests directly to the crossbar.
-- **Root Cause**: The SoC operates in **direct crossbar-to-memory architecture**; the L2 Cache module was verified as a standalone intellectual property block (`memory/l2_cache_top/tb_l2_cache_top.v`) and instantiated at top for clock/reset compilation, but cache bypass is active in the monolithic SoC top.
-- **Resolution Plan**:
-  1. Redraw **Figure 2-1** (`fig_02_01_top_level_soc.svg`) to show the active bus path connecting Crossbar Slave 0 directly to `ddr_ctrl_top`, with `l2_cache_top` demarcated with a dashed boundary as verified standalone IP.
-  2. Redraw **Figure 2-2** (`fig_02_02_core_cluster.svg`) to show Core Master ports (M0..M9) routing directly to the AXI4 crossbar bus bar.
-  3. Update Chapter 3 (Section 3.2, 3.3) and Chapter 6 (Section 6.5) narrative to explicitly clarify this integration status.
-- **Verification Criteria**: RTL line numbers cited (`titan_x_top.v:342-363`); Figure 2-1 and 2-2 correctly depict the direct crossbar path; linter passes with 0 defects.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - In `backend/rv_core_top/rv_core_top.v:220`, floating-point inputs to `rv_execute` are statically grounded: `.fpu_result(64'h0), .fpu_valid(1'b0), .fpu_done(1'b0)`.
+  - In `backend/rv_csr/rv_csr.v:69-72`, `misa` hardcodes `MISA_RV64IM` (64-bit value `(2'd2 << 62) | (1 << 8) | (1 << 12)`). Bit 2 ('C') is 0, bits 5 ('F') and 3 ('D') are 0.
+  - In `backend/rv_monitor_core/rv_monitor_core.v:1-50`, Hart 4 implements **RV64IMAC**.
+  - `backend/rv_fpu/rv_fpu.v` exists as a fully verified synthesizable module in `backend/` (`[MODULAR-UNINSTANTIATED]`).
+- **Root Cause**: Early promotional literature conflated the full capability of the modular repository library with the active monolithic baseline configuration.
+- **Resolution & Provenance**: Document Harts 0–3 as `[ACTIVE-CONNECTED]` **RV64IM + Zicsr** and Hart 4 as `[ACTIVE-CONNECTED]` **RV64IMAC**. Catalog `rv_fpu` as `[MODULAR-UNINSTANTIATED]` verified modular IP.
 
 ---
 
-### DEF-02: Core Complex Internal Hierarchy vs. Active 5-Stage Spine
+### D02: Crossbar Routing & Slave Mapping
+- **Target**: AXI4 15Mx9S Crossbar Address Decoding and Aperture Boundaries.
 - **Severity**: **CRITICAL**
-- **Category**: Architectural Ground Truth
-- **Handbook Occurrence**: Figure 4-0 (Page 14), Figure 2-2 (Page 10), Chapter 4 Overview.
-- **Discrepancy Description**:
-  - Figure 4-0 and Figure 2-2 show each CPU core containing internal L1 Instruction/Data Caches, MMU/TLB/PTW, PMP, FPU, and BPU.
-  - In `backend/rv_core_top/rv_core_top.v:14-20, 220`, the active synthesizable core consists strictly of the 5-stage retirement spine: `rv_fetch` -> `rv_decode` -> `rv_execute` -> `rv_mem` -> `rv_writeback`. Caches, MMU, PMP, and BPU are bypassed (`rv_fetch` and `rv_mem` drive AXI4 master ports directly with single-beat transactions). Floating-point execution is tied to 0 (`.fpu_result(64'h0)`).
-- **Root Cause**: The standalone IP modules (`rv_icache`, `rv_dcache`, `rv_mmu`, `rv_pmp`, `rv_fpu`, `rv_bpu`) exist and pass unit testbenches in `frontend/` and `backend/`, but were decoupled from `rv_core_top.v` during Phase 5 vertical bring-up to achieve 100% RISC-V compliance and deterministic formal verification.
-- **Resolution Plan**:
-  1. Redraw **Figure 4-0** (`fig_03_07_cpu_functional_block.svg`) to highlight the active 5-stage pipeline spine with solid CAD lines, and place BPU, Caches, MMU, PMP, and FPU in a clearly delineated "Standalone Subsystem IP Library (Bypassed in Core Spine)" dashed container.
-  2. Update Chapter 4 text to document the architectural boundary between the retirement spine and standalone coprocessors.
-- **Verification Criteria**: Diagram strictly matches `rv_core_top.v:14-20`; linter passes.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - In `interconnect/axi4_crossbar/axi4_crossbar.v:108-117`, function `decode_slave` decodes:
+    - `addr[39:31] == 9'h001`: Slave 0 -> DDR4 Memory Controller (`0x00_8000_0000 - 0x00_FFFF_FFFF`, 2 GB) `[ACTIVE-CONNECTED]`.
+    - `addr[39:28] == 12'h004`: Slave 1 -> AHB/APB Subsystem Bridge (`0x00_4000_0000 - 0x00_4FFF_FFFF`, 256 MB) `[ACTIVE-CONNECTED]`.
+    - `addr[39:28] == 12'h001`: Slave 2 -> Boot ROM (`0x00_1000_0000 - 0x00_1FFF_FFFF`, 256 MB aperture / 64 KB code) `[ACTIVE-CONNECTED]`.
+    - `addr[39:28] == 12'h000`: Slave 3 -> L2 Cache Aperture (`0x00_0000_0000 - 0x00_0FFF_FFFF`, 256 MB) -> Decoded to `gen_unused_axis[3]` DECERR responder.
+    - All other addresses decode to `T_UNMAPPED = 4'hF`, handled by internal crossbar DECERR logic.
+  - In `top/titan_x_top/titan_x_top.v:176-216`, Slaves 3 through 8 are handled by `gen_unused_axis[s]`, returning `bresp = 2'b11` (DECERR) and `rresp = 2'b11` (DECERR) with `rdata = 64'hDEAD_DEAD_DEAD_DEAD`.
+- **Root Cause**: Early documentation erroneously claimed Slaves 4..8 were mapped to active SRAM, crypto, or telemetry peripherals.
+- **Resolution & Provenance**: Align memory map to exact RTL decode logic: S0 (2GB DDR4), S1 (256MB APB Bridge), S2 (256MB Boot ROM), S3..S8 (DECERR Responders).
 
 ---
 
-### DEF-03: Pervasive Figure Numbering Mismatch Between SVG Graphics and Chapter Captions
+### D03: Cache Hierarchy: Monolithic Top vs. Modular Repository
+- **Target**: Direct Uncached AXI4 Pipeline vs. 32KB L1s and 2MB L2 Cache.
+- **Severity**: **CRITICAL**
+- **Exact RTL Ground Truth**:
+  - In `backend/rv_core_top/rv_core_top.v:14-20`, `rv_fetch` and `rv_mem` connect directly to AXI4 master ports (`imem_*` and `dmem_*`) with single-beat transactions. Caches are decoupled from the core retirement spine.
+  - In `top/titan_x_top/titan_x_top.v:342-344`, `l2_cache_top u_l2_cache (.clk(clk), .rst_n(rst_n))` is instantiated with only clock and reset; its memory and snoop interfaces are unwired in the monolithic top (`[ACTIVE-PARTIAL]`).
+  - In `frontend/rv_icache/rv_icache.v` and `backend/rv_dcache/rv_dcache.v`, fully synthesizable 32KB 4-way set-associative L1 caches with SECDED ECC exist (`[MODULAR-UNINSTANTIATED]`).
+  - In `memory/l2_cache_top/l2_cache_top.v`, a 2MB 16-way set-associative L2 cache (4x 512KB SRAM banks) with MESI coherence filter (`l2_snoop_filter.v`) exists (`[MODULAR-UNINSTANTIATED]`).
+- **Root Cause**: Vertical bring-up in Phase 5 established an uncached direct AXI4 core spine to guarantee compliance and formal correctness before re-attaching cache hierarchies.
+- **Resolution & Provenance**: Depict monolithic top as operating in direct uncached AXI4 mode with solid lines; illustrate modular L1 and L2 caches within designated modular IP library boundaries.
+
+---
+
+### D04: Top-Level Integration Boundaries
+- **Target**: Active 41 Submodule Instances vs. 31 Modular Repository Modules.
 - **Severity**: **MAJOR**
-- **Category**: Diagram & Visual Inconsistency
-- **Handbook Occurrence**: 34 of 40 figures across Chapters 4, 5, 6, 7, 8, 9.
-- **Discrepancy Description**:
-  - The vector SVG diagrams contain internal titles burned into the graphic that reflect legacy generator numbering (e.g., `Figure 3-7.` inside `fig_03_07`, `Figure 5-1.` inside `fig_05_01`, `Figure 6-1.` inside `fig_06_01`), whereas the handbook HTML captions and prose refer to Chapter figure numbers (e.g., `Figure 4-0.`, `Figure 6-1.`, `Figure 8-2.`).
-  - Readers seeing `Figure 3-7.` in the image and `Figure 4-0.` directly beneath it experience cognitive dissonance.
-- **Root Cause**: The generator scripts (`figures_functional_timing.py`, `figures_section_03.py`, etc.) were named after section files (`section_03.py`, `section_05.py`) and assigned internal figure numbers according to those file numbers rather than final handbook chapter numbers.
-- **Resolution Plan**:
-  - Update `processor_documentation/tools/figures_functional_timing.py` and section diagram generators so that the string rendered by `draw_header()` in every SVG exactly matches its official Chapter figure number (e.g., `Figure 4-0.`, `Figure 4-1.`, `Figure 5-1.`, etc.).
-  - Regenerate all 40 SVGs via `generate_all_figures.py`.
-- **Verification Criteria**: Script automated scan confirms 40/40 SVG internal titles match chapter figure captions 100%.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - Root top netlist `top/titan_x_top/titan_x_top.v` contains exactly 41 instantiated submodule blocks: `u_plic`, `u_crossbar`, `u_boot_rom`, 4x `gen_cores[c].u_core`, `u_monitor`, `u_l2_cache`, `u_ddr_ctrl`, `u_axi2ahb`, `u_gem`, `u_pcie`, `u_usb`, `u_secure_boot`, `u_envm`, `u_drbg`, `u_aes`, `u_rtc`, 5x `u_uart0..4`, 2x `u_can0..1`, `u_mipi`, `u_isp`, `u_hdmi`.
+  - Exactly 31 additional modules in `verilator_files.f` are verified modular IP (`[MODULAR-UNINSTANTIATED]`), including `rv_bpu`, `rv_icache`, `rv_dcache`, `rv_fpu`, `rv_mmu`, `rv_pmp`, `clint`, `rv_debug`, `vdma`, `mmc_controller`, `qspi_controller`, `trng`, `sha256_engine`, `ecdsa_engine`, `gpio_ctrl`, `spi_master`, `i2c_master`, etc.
+- **Root Cause**: Conflation of total modules compiled in `verilator_files.f` (71 files / 72 modules) with modules instantiated in `titan_x_top.v`.
+- **Resolution & Provenance**: Publish full 72-module machine-readable inventory in `processor_documentation/release/inventories/module_instance_inventory.json` with complete hierarchical segregation.
 
 ---
 
-### DEF-04: Core ISA Specification Qualification (RV64IM+Zicsr vs RV64IMAFD)
+### D05: Load/Store Unit FSM & Byte Steering Logic
+- **Target**: Active LSU State Machine, Dynamic Byte Shifts, and Store Strobe Calculation.
 - **Severity**: **MAJOR**
-- **Category**: Technical Specification Accuracy
-- **Handbook Occurrence**: Table 2-1 (Page 6), Section 3.2 (Page 10), Figure 4-0 header.
-- **Discrepancy Description**:
-  - Executive hardware matrix specifies RV64IMAFD for Harts 0..3.
-  - In actual RTL:
-    - Harts 0..3: **RV64IM + Zicsr** (`misa` hardcodes `MISA_RV64IM`, bit 2 'C' is 0, F/D inputs grounded).
-    - Hart 4: **RV64IMAC** (`rv_monitor_core.v`).
-    - FPU (`rv_fpu.v`) exists as standalone IP.
-- **Root Cause**: Promotional specification conflated standalone IP capability with active core top implementation.
-- **Resolution Plan**:
-  - Update Table 2-1 and Section 3.2 to precisely specify:
-    - Harts 0..3 Implemented ISA: **RV64IM + Zicsr** `[RTL-confirmed]`.
-    - Hart 4 Implemented ISA: **RV64IMAC** `[RTL-confirmed]`.
-    - FPU / D-extension: Standalone IP in `backend/rv_fpu/`.
-- **Verification Criteria**: Verified against `backend/rv_csr/rv_csr.v:69-72` and `rv_core_top.v:220`.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - In `backend/rv_mem/rv_mem.v:30-75`, the LSU implements a synthesizable 2-state active FSM: `MS_IDLE = 2'd0` and `MS_DATA = 2'd2`.
+  - Store byte-strobe calculation:
+    `wstrb = (funct3[1:0] == 2'b00) ? (8'h01 << alu_result[2:0]) :`
+            `(funct3[1:0] == 2'b01) ? (8'h03 << alu_result[2:0]) :`
+            `(funct3[1:0] == 2'b10) ? (8'h0F << alu_result[2:0]) : 8'hFF;`
+  - Store data steering: `wdata = rs2_data << (alu_result[2:0] * 8)`.
+  - Load data alignment: `dmem_rdata >> (alu_result[2:0] * 8)`, followed by sub-word sign-extension (`LB`, `LH`, `LW`) or zero-extension (`LBU`, `LHU`, `LWU`, `LD`).
+  - Memory stall assertion: `mem_stall = (dmem_awvalid && !dmem_bvalid) || (dmem_arvalid && !dmem_rvalid)`.
+- **Root Cause**: Earlier documents showed an idealized 4-state cache-line refill FSM that did not match the direct AXI4 single-beat LSU.
+- **Resolution & Provenance**: Document the exact 2-state synthesizable FSM, byte alignment equations, and `mem_stall` timing table.
 
 ---
 
-### DEF-05: Interrupt Architecture — CLINT vs. RTC Timer Routing
+### D06: Multi-Core Execution & Performance Telemetry
+- **Target**: Firmware Bring-Up and Multi-Core Retirement Metrics.
 - **Severity**: **MAJOR**
-- **Category**: Architectural Ground Truth
-- **Handbook Occurrence**: Chapter 7 (Section 7.3), Chapter 3 (Section 3.2).
-- **Discrepancy Description**:
-  - Handbook narrative states that CLINT drives timer interrupts and software IPIs.
-  - In `top/titan_x_top/titan_x_top.v:62, 530`:
-    - `sw_irq = 5'h0` (software interrupts tied to 0).
-    - `timer_irq[4:0]` is driven directly by `u_rtc` (`rtc.v`).
-    - `clint.v` is NOT instantiated in the monolithic top.
-- **Root Cause**: `clint.v` is a verified standalone module in `backend/clint/tb_clint.v`, but for monolithic top integration, timer ticks were unified under the Real-Time Clock (`rtc.v`).
-- **Resolution Plan**:
-  - Clarify in Chapter 7 that the active SoC top routes core timer interrupts directly from `u_rtc`, while `clint.v` is maintained in the repository as a standalone core-local interruptor IP.
-- **Verification Criteria**: Verified against `titan_x_top.v:62, 530`.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - In `verification/performance/performance_report.md` and `verification_waves/titan_x_performance_gtkwave.png`:
+    - Reset vector: `0x1000_0000` (Slave 2 Boot ROM).
+    - Total instructions retired across 5 cores: 231 instructions over 7,500 active core-cycles.
+    - Hart 0: Matrix arithmetic accumulation (Sum=235) -> Retired 62 instructions (CPI 24.19).
+    - Hart 1: Fibonacci sequence calculation (Fib(12)=144, 0x90) -> Retired 58 instructions (CPI 25.86).
+    - Hart 2: Cryptographic bitwise permutation (RotL + XOR) -> Retired 56 instructions (CPI 26.79).
+    - Hart 3: Multiplier and 64-cycle divider stress (10! / 120 = 30240) -> Retired 48 instructions (86 stall cycles, CPI 31.25).
+    - Hart 4 (Monitor Core): Security watchdog telemetry and UART0 heartbeat ('T') transmission -> Retired 7 instructions.
+    - Zero interconnect DECERR traps. Zero assertion failures (10/10 assertions pass 100%).
+- **Root Cause**: Need for empirical benchmark evidence proving multi-core execution rather than theoretical IPC projections.
+- **Resolution & Provenance**: Publish the exact instruction counts, retired workloads, CPI figures, and simulation VCD timestamps.
 
 ---
 
-### DEF-06: Uninstantiated Peripherals & Security Modules Qualification
+### D07: Reset Architecture & Boot Security
+- **Target**: Hardware Root-of-Trust (RoT) Gating of System Resets.
 - **Severity**: **MAJOR**
-- **Category**: Integration Ground Truth
-- **Handbook Occurrence**: Chapter 8 (Peripherals & Storage), Table 10-1.
-- **Discrepancy Description**:
-  - Certain modules in the repository are listed as peripheral features without explicit note that they are standalone IP and not wired into `titan_x_top.v`.
-  - Specific modules: `gpio_ctrl.v`, `spi_master.v`, `i2c_master.v`, `watchdog_timer.v`, `sha256_engine.v`, `ecdsa_engine.v`, `trng.v` (top ties seed to 0), `mmc_controller.v`, `qspi_controller.v`, `vdma.v`, `gem_sgmii_pcs.v`.
-- **Root Cause**: Modular SoC IP repository architecture where specialized IP blocks were verified in standalone testbenches but not integrated into the base monolithic `titan_x_top.v` pinout.
-- **Resolution Plan**:
-  - Enhance Section 3.3 (Active vs Standalone Matrix) and Section 8.6 (Standalone IP Catalog) to explicitly list every unintegrated module with its exact repository path, unit verification status, and reason for standalone status.
-- **Verification Criteria**: Verified against `titan_x_top.v` module instantiations.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:55-56`, `core_rst_n = rst_n & boot_pass`.
+  - In `security/secure_boot/secure_boot.v:34-87`, FSM cycles through `IDLE -> HASH_IMAGE -> READ_SIG -> VERIFY -> SUCCESS`.
+  - Upon cryptographic signature verification, `boot_pass` asserts high, releasing CPU cores from reset.
+  - If signature verification fails, FSM enters `HALT`, asserting `boot_fail` and keeping cores permanently halted.
+- **Root Cause**: Older documentation depicted standard unverified power-on resets without documenting the hardware RoT gate.
+- **Resolution & Provenance**: Update Section 7.1 with the RoT state machine, timing diagram, and `core_rst_n` release equations.
 
 ---
 
-### DEF-07: Timing Diagram Environmental Conditions & Provenance Tagging
-- **Severity**: **MINOR**
-- **Category**: Timing Rigor & Provenance
-- **Handbook Occurrence**: Figures 5-1b, 5-5, 6-1b, 7-3b, 9-2, 9-2b.
-- **Discrepancy Description**:
-  - While provenance tags were added (`[RTL-derived]`, `[Simulation-derived]`), the specific environmental conditions (clock frequencies, active edges, reset assumptions, and valid/ready handshake invariants) were not consistently stated in the text directly beneath each timing figure.
-- **Resolution Plan**:
-  - Add explicit environmental condition bullet points to the "How to Read This Diagram" guides for all 6 timing figures.
-- **Verification Criteria**: All timing figures contain explicit clock edge, clock domain, and handshake invariant parameters.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+### D08: Unmapped Aperture & DECERR Handlers
+- **Target**: Non-Hanging DECERR Handlers for Slaves 3 through 8.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:176-216`:
+    ```verilog
+    for (s = 3; s < 9; s = s + 1) begin : gen_unused_axis
+        // Latches request ID and asserts DECERR without bus deadlock
+        assign axs_awready[s] = !s_busy_wr;
+        assign axs_wready[s]  = !s_busy_wr;
+        assign axs_bvalid[s]  = s_busy_wr;
+        assign axs_bresp[s*2 +: 2] = 2'b11; // DECERR
+        assign axs_arready[s] = !s_busy_rd;
+        assign axs_rvalid[s]  = s_busy_rd;
+        assign axs_rdata[s*64 +: 64] = 64'hDEAD_DEAD_DEAD_DEAD;
+        assign axs_rresp[s*2 +: 2] = 2'b11; // DECERR
+    end
+    ```
+- **Root Cause**: Previous revisions left unused slave ports floating or tied to 0, which caused crossbar arbitration hangs when illegal addresses were accessed.
+- **Resolution & Provenance**: Formally document the auto-responding DECERR state machine in Chapter 6 and Chapter 9.
 
 ---
 
-### DEF-08: Incomplete 9-Part Pedagogical Framing in Key Chapters
-- **Severity**: **MINOR**
-- **Category**: Pedagogical Structure
-- **Handbook Occurrence**: Chapters 1, 3, 6, 7, 8.
-- **Discrepancy Description**:
-  - Some subsystem descriptions jump directly into register tables or signal lists without providing the intuitive conceptual framing required by senior professors and first-semester students.
-- **Resolution Plan**:
-  - Systematically implement the 9-part pedagogical sequence: (1) Purpose, (2) Position, (3) Inputs/Outputs, (4) Internal Organization, (5) Operation, (6) Control, (7) Timing, (8) Example Walkthrough, (9) Evidence Reference.
-- **Verification Criteria**: Verified across all 10 chapters.
-- **Status**: **RESOLVED & VERIFIED IN RTL & HANDBOOK**
+### D09: Peripheral Bus Bridging (AXI4 -> AHB -> APB)
+- **Target**: 2-Stage Protocol Conversion and Peripheral Address Decoding.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:373-398`, `u_axi2ahb` converts AXI4 bursts/beats to AHB-Lite (`htrans`, `hwrite`, `haddr`, `hwdata`).
+  - Lines 390-398: Combinational AHB-to-APB bridge asserts `psel = htrans[1]` and `penable = htrans[1]`.
+  - Lines 400-438: 17 individual peripheral select lines (`psel_uart0..4`, `psel_rtc`, `psel_gem`, `psel_usb`, `psel_mipi`, `psel_isp`, `psel_hdmi`, `psel_drbg`, `psel_aes`, `psel_envm`, `psel_boot`, `psel_can0..1`) demultiplex read data back through `prdata_mux`.
+- **Root Cause**: Architectural diagrams previously showed direct AXI4 connections to all 17 low-speed peripherals, obscuring the AHB/APB bridge hierarchy.
+- **Resolution & Provenance**: Detail the 2-stage bridge hierarchy in Chapter 6 and Chapter 8 with address decode tables.
+
+---
+
+### D10: Interrupt Architecture: PLIC vs. RTC Timer Routing
+- **Target**: 186-Source PLIC Priority Routing and Timer Interrupt Generation.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:69-97`, `u_plic` is instantiated with `.NUM_SOURCES(186), .NUM_TARGETS(10)`. Sources 10, 11, 20..28 are actively wired to DRBG, AES, UART0..4, CAN0..1, GEM, and USB.
+  - Lines 58-62: Software interrupts `sw_irq[4:0]` are tied to `5'h0`.
+  - Lines 59, 530: Machine timer interrupts `timer_irq[4:0]` are driven directly by `u_rtc` (`peripherals/rtc/rtc.v`).
+  - `backend/clint/clint.v` exists as a verified module (`[MODULAR-UNINSTANTIATED]`), but is decoupled from the monolithic top in favor of RTC-driven timing.
+- **Root Cause**: Specification claimed CLINT generated timer and software interrupts in the top netlist.
+- **Resolution & Provenance**: Correct Chapter 7 to explain that in the monolithic top, RTC generates `timer_irq[4:0]` directly, while PLIC manages external device interrupts across Harts 0..4.
+
+---
+
+### D11: Memory Controller & DFI Interface
+- **Target**: DDR4 Memory Controller Scheduling and PHY Interface.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `memory/ddr_ctrl_top/ddr_ctrl_top.v`, top instantiates `ddr_scheduler u_sched` and `ddr_phy_if u_phy`.
+  - Enforces JEDEC JESD79-4B timing parameters ($t_{RCD}, t_{RP}, t_{CAS}, t_{RAS}$).
+  - Connected to chip pads: `ddr_addr[15:0]`, `ddr_ba[2:0]`, `ddr_bg[1:0]`, `ddr_ck_p/n`, `ddr_cke`, `ddr_cs_n`, `ddr_act_n`, `ddr_dq[63:0]`, `ddr_dqs_p/n[7:0]`.
+- **Root Cause**: Architectural ambiguity regarding whether the PHY was an internal digital macro or third-party analog hardened IP.
+- **Resolution & Provenance**: Fully describe synthesizable DFI/PHY layer in Chapter 6 with timing diagrams and pin catalogs.
+
+---
+
+### D12: Video Pipeline Integration
+- **Target**: MIPI CSI-2 RX, Bayer ISP Pipeline, and HDMI TMDS Serializer.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:548-568`:
+    - `mipi_csi2_rx u_mipi` ingests D-PHY packets and outputs AXI4-Stream `isp_tdata` to `isp_pipeline u_isp`.
+    - `isp_pipeline` performs 3x3 demosaic, auto white balance, and gamma correction.
+    - `hdmi_ctrl u_hdmi` encodes video into TMDS differential pairs `hdmi_tmds_clk_p/n` and `hdmi_tmds_data_p/n[2:0]`.
+    - Video DMA (`video/vdma/vdma.v`) exists as a verified module (`[MODULAR-UNINSTANTIATED]`).
+- **Root Cause**: Need to clearly specify where frame buffers reside when VDMA is decoupled.
+- **Resolution & Provenance**: Detail real-time pass-through streaming from MIPI through ISP to HDMI in Chapter 8.
+
+---
+
+### D13: Storage Subsystems (USB 2.0 OTG, eMMC, QSPI)
+- **Target**: Active USB 2.0 OTG Master vs. Modular eMMC/QSPI Controllers.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - In `top/titan_x_top/titan_x_top.v:466-475`, `usb_otg u_usb` is active on AXI Master 12 (`M12`) with ULPI interface.
+  - In `storage/mmc_controller/mmc_controller.v` and `storage/qspi_controller/qspi_controller.v`, storage controllers are fully implemented and verified (`[MODULAR-UNINSTANTIATED]`).
+- **Root Cause**: Early block diagrams depicted eMMC and QSPI controllers as active AXI crossbar masters on M13 and M14.
+- **Resolution & Provenance**: Clarify that M13 and M14 are tied off in monolithic top, while eMMC and QSPI controllers exist as verified modular IP.
+
+---
+
+### D14: Clock Domains & CDC Protection
+- **Target**: Multi-Clock SoC Domains and Clock Domain Crossing (CDC) Safety.
+- **Severity**: **MAJOR**
+- **Exact RTL Ground Truth**:
+  - The SoC integrates 6 asynchronous clock domains:
+    1. System Master Clock: `clk` (50 MHz).
+    2. DDR4 Memory Clock: `ddr_ck_p/n` (up to 1200 MHz DDR).
+    3. PCIe PIPE Clock: `pipe_clk` (250 MHz).
+    4. Ethernet GMII Clocks: `eth_tx_clk` / `eth_rx_clk` (125 MHz).
+    5. USB ULPI Clock: `ulpi_clk` (60 MHz).
+    6. Video Clocks: `mipi_rxbyteclkhs`, `hdmi_clk_pixel` (148.5 MHz), `hdmi_clk_tmds` (742.5 MHz), `rtc_clk` (32.768 kHz).
+  - CDC safety enforced using:
+    - 2-FF synchronizers (`common/cdc_sync/cdc_sync.v`) with MTBF $> 10^{14}$ hours.
+    - Asynchronous Gray-code FIFOs (`common/fifo_async/fifo_async.v`).
+    - Negative-latch glitch-free Integrated Clock Gating (`ICGX4` in `includes/stdcell_stubs.v`).
+- **Root Cause**: Absence of dedicated CDC analysis table and MTBF calculations in initial handbook drafts.
+- **Resolution & Provenance**: Dedicate Section 7.5 to comprehensive CDC architecture, MTBF equations, and synchronizer topologies.

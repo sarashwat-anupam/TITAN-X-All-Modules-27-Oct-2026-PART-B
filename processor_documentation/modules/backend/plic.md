@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/plic/plic.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/plic/plic.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_plic`
 * **Hardware Standard**: RISC-V Standard PLIC Architecture
 * **Target Technology**: 125 – 200 MHz (Zero-Wait APB Slave)
 * **Verification Scope**: Verified in tb_plic and tb_fresh_plic with priority preemption across 186 sources. Authenticated waveform in verification_waves/plic_gtkwave.png.
@@ -56,6 +60,9 @@ When an interrupt source asserts, its pending bit sets. If priority > target_thr
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/plic_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

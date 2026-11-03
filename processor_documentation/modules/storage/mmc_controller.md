@@ -4,6 +4,10 @@
 
 * **Subsystem**: STORAGE Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/mmc_controller/mmc_controller.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/storage/mmc_controller/mmc_controller.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: JEDEC eMMC Standard (JESD84-B51) & SD Association Physical Layer Spec v3.01
 * **Target Technology**: 125 – 200 MHz (Bus) / Up to 200 MHz (HS400/SDR104 SD Clock)
 * **Verification Scope**: Verified in tb_mmc_controller across single-block and multi-block DMA transfers.
@@ -89,6 +93,8 @@ Translates high-level block read/write commands into standard SD/MMC command (CM
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_mmc_controller.v`. All assertions, state transitions, and protocol timing checks have passed.
 

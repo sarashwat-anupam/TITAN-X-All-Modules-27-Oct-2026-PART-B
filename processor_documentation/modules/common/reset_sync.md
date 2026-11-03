@@ -4,6 +4,10 @@
 
 * **Subsystem**: COMMON Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/reset_sync/reset_sync.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/reset_sync/reset_sync.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Metastability-Proof Dual-Stage Flop Synchronizer with (* ASYNC_REG = "TRUE" *)
 * **Target Technology**: Asynchronous Input / Synchronous Clock Domain
 * **Verification Scope**: Verified in tb_reset_sync with asynchronous glitch injection and clean synchronous deassertion.
@@ -48,6 +52,8 @@ Uses a 2-stage shift register initialized to zero upon reset. When reset is deas
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_reset_sync.v`. All assertions, state transitions, and protocol timing checks have passed.
 

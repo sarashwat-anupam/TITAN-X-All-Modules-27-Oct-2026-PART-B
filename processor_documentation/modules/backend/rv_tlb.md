@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_tlb/rv_tlb.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_tlb/rv_tlb.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: RISC-V Sv39 ASID-Tagged Address Translation
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_tlb with single-cycle hit lookups, ASID matching, and selective flush operations.
@@ -75,6 +79,9 @@ Each entry stores virtual tag, physical page number (PPN), ASID, valid bit, and 
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_tlb_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

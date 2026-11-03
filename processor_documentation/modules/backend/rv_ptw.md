@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_ptw/rv_ptw.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_ptw/rv_ptw.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: RISC-V Sv39 Multi-Level Page Walk Specification
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_ptw under 3-level valid walks, gigapage/megapage leaf termination, and permission fault aborts.
@@ -71,6 +75,9 @@ FSM sequences through IDLE, LEVEL2_REQ, LEVEL2_WAIT, LEVEL1_REQ, LEVEL1_WAIT, LE
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_ptw_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

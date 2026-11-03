@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_ctrl_top/ddr_ctrl_top.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/ddr_ctrl_top/ddr_ctrl_top.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_ddr_ctrl`
 * **Hardware Standard**: JEDEC DDR4 SDRAM Standard (JESD79-4B) & DFI 4.0 Specification
 * **Target Technology**: 125 – 200 MHz Controller / 400 – 800 MHz DDR PHY Rate
 * **Verification Scope**: Verified in tb_ddr_ctrl_top with full DDR4 read/write bursts, bank interleaving, and refresh interruption.
@@ -87,6 +91,8 @@ Receives AXI4 burst transactions, translates them into row/column/bank addresses
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 6: Full Multi-Core SoC System Integration`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_ddr_ctrl_top.v`. All assertions, state transitions, and protocol timing checks have passed.
 

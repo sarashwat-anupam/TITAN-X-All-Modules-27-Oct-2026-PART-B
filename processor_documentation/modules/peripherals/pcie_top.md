@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_top/pcie_top.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/pcie_top/pcie_top.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz) / pipe_clk (250 MHz)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_pcie`
 * **Hardware Standard**: PCI Express Base Specification Rev 3.0 (8.0 GT/s per Lane, 4 Lanes)
 * **Target Technology**: 125 – 200 MHz (AXI) / 250 MHz (PIPE Interface)
 * **Verification Scope**: Verified in tb_pcie_top with LTSSM L0 link bring-up and configuration space access.
@@ -118,6 +122,8 @@ Packages CPU read/write transactions into memory, I/O, or configuration TLPs. Ma
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_pcie_top.v`. All assertions, state transitions, and protocol timing checks have passed.
 

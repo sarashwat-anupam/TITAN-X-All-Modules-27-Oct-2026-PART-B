@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_data_array/l2_data_array.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_data_array/l2_data_array.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Dual-Bank Macro Wrapper (SCL 180nm SRAM)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_l2_data_array with interleaved bank access and byte-mask store verification.
@@ -57,6 +61,8 @@ Bank selection logic decodes address bit 0, asserting active-low chip select (cs
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_l2_data_array.v`. All assertions, state transitions, and protocol timing checks have passed.
 

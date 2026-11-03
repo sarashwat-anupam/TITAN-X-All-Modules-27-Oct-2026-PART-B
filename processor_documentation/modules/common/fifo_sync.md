@@ -4,6 +4,10 @@
 
 * **Subsystem**: COMMON Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/fifo_sync/fifo_sync.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/fifo_sync/fifo_sync.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Dual-Port Synchronous Circular Buffer with Status Watermarks
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_fifo_sync with concurrent full-bandwidth read/write throughput tests.
@@ -56,6 +60,8 @@ Uses write and read pointers with an additional MSB wrap-around bit to distingui
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_fifo_sync.v`. All assertions, state transitions, and protocol timing checks have passed.
 

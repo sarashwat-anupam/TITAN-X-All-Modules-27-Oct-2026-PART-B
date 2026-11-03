@@ -1,16 +1,42 @@
-master_id,source,interface_type,width_data,width_addr,role
-M0,Hart 0 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
-M1,Hart 1 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
-M2,Hart 2 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
-M3,Hart 3 Fetch,AXI4-M (Read-Only),64,40,Instruction Ingest
-M4,Hart 0 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
-M5,Hart 1 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
-M6,Hart 2 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
-M7,Hart 3 Data,AXI4-M (Read/Write),64,40,Load/Store Memory
-M8,Hart 4 Monitor Fetch,AXI4-M (Read-Only),64,40,Telemetry Instruction
-M9,Hart 4 Monitor Data,AXI4-M (Read/Write),64,40,Telemetry Data
-M10,Gigabit Ethernet MAC,AXI4-M (DMA),64,40,Network Packet DMA
-M11,PCIe Root Complex,AXI4-M (DMA),64,40,High-Speed Bus DMA
-M12,USB 2.0 OTG,AXI4-M (DMA),64,40,USB Frame DMA
-M13,Video DMA (VDMA),AXI4-M (DMA),64,40,Frame Buffer Stream
-M14,eMMC Storage Controller,AXI4-M (DMA),64,40,Block Storage DMA
+Type,Port/Channel ID,Name,Protocol,Data Width,Address Width / Base Addr,Target / Source Module,Status,Notes
+Master,M00,Hart 0 Instruction Fetch,AXI4 (Read-Only),64,40,rv_core_top (gen_cores[0].u_core.u_fetch),Active,Instruction memory access; single-beat read bursts.
+Master,M01,Hart 1 Instruction Fetch,AXI4 (Read-Only),64,40,rv_core_top (gen_cores[1].u_core.u_fetch),Active,Instruction memory access; single-beat read bursts.
+Master,M02,Hart 2 Instruction Fetch,AXI4 (Read-Only),64,40,rv_core_top (gen_cores[2].u_core.u_fetch),Active,Instruction memory access; single-beat read bursts.
+Master,M03,Hart 3 Instruction Fetch,AXI4 (Read-Only),64,40,rv_core_top (gen_cores[3].u_core.u_fetch),Active,Instruction memory access; single-beat read bursts.
+Master,M04,Hart 0 Data LSU,AXI4 (Read/Write),64,40,rv_core_top (gen_cores[0].u_core.u_mem),Active,Load/Store unit data transactions.
+Master,M05,Hart 1 Data LSU,AXI4 (Read/Write),64,40,rv_core_top (gen_cores[1].u_core.u_mem),Active,Load/Store unit data transactions.
+Master,M06,Hart 2 Data LSU,AXI4 (Read/Write),64,40,rv_core_top (gen_cores[2].u_core.u_mem),Active,Load/Store unit data transactions.
+Master,M07,Hart 3 Data LSU,AXI4 (Read/Write),64,40,rv_core_top (gen_cores[3].u_core.u_mem),Active,Load/Store unit data transactions.
+Master,M08,Hart 4 Monitor Instruction Fetch,AXI4 (Read-Only),64,40,rv_monitor_core (u_monitor),Active,Security monitor core instruction fetch.
+Master,M09,Hart 4 Monitor Data LSU,AXI4 (Read/Write),64,40,rv_monitor_core (u_monitor),Active,Security monitor telemetry and UART heartbeat.
+Master,M10,Gigabit Ethernet MAC DMA,AXI4 (Read/Write),64,40,gem_ethernet (u_gem),Active,Scatter-gather DMA for network packet frame transfers.
+Master,M11,PCIe Controller DMA,AXI4 (Read/Write),64,40,pcie_top (u_pcie),Active,Inbound/outbound high-speed memory DMA.
+Master,M12,USB 2.0 OTG Controller DMA,AXI4 (Read/Write),64,40,usb_otg (u_usb),Active,Scatter-gather packet buffers.
+Master,M13,Reserved Master Port 13,AXI4 (Tied Off),64,40,titan_x_top (gen_unused_axim[13]),Tied-off,"Tied off: awvalid=0, wvalid=0, arvalid=0, bready=1, rready=1."
+Master,M14,Reserved Master Port 14,AXI4 (Tied Off),64,40,titan_x_top (gen_unused_axim[14]),Tied-off,"Tied off: awvalid=0, wvalid=0, arvalid=0, bready=1, rready=1."
+Slave,S00,DDR4 Memory Controller,AXI4,64,0x00_8000_0000,ddr_ctrl_top (u_ddr_ctrl),[ACTIVE-CONNECTED],Direct DDR4 SDRAM channel decoded by addr[39:31]==9'h001.
+Slave,S01,AHB/APB Peripheral Subsystem Bridge,AXI4 -> AHB -> APB,64,0x00_4000_0000,axi4_to_ahb (u_axi2ahb),[ACTIVE-CONNECTED],Decoded by addr[39:28]==12'h004. Bridges to 17 peripheral APB apertures.
+Slave,S02,Boot ROM,AXI4 (Read-Only),64,0x00_1000_0000,axi_rom (u_boot_rom),[ACTIVE-CONNECTED],Decoded by addr[39:28]==12'h001. Reset vector target loading firmware.hex.
+Slave,S03,L2 Cache Aperture / Unmapped,AXI4,64,0x00_0000_0000,gen_unused_axis[3] DECERR Responder,[ACTIVE-PARTIAL],"Decoded by addr[39:28]==12'h000. Terminates with DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+Slave,S04,Reserved Slave Aperture 4,AXI4,64,Unmapped,gen_unused_axis[4] DECERR Responder,[ACTIVE-TIEDOFF],"Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+Slave,S05,Reserved Slave Aperture 5,AXI4,64,Unmapped,gen_unused_axis[5] DECERR Responder,[ACTIVE-TIEDOFF],"Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+Slave,S06,Reserved Slave Aperture 6,AXI4,64,Unmapped,gen_unused_axis[6] DECERR Responder,[ACTIVE-TIEDOFF],"Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+Slave,S07,Reserved Slave Aperture 7,AXI4,64,Unmapped,gen_unused_axis[7] DECERR Responder,[ACTIVE-TIEDOFF],"Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+Slave,S08,Reserved Slave Aperture 8,AXI4,64,Unmapped,gen_unused_axis[8] DECERR Responder,[ACTIVE-TIEDOFF],"Returns DECERR (2'b11, 0xDEAD_DEAD_DEAD_DEAD)."
+APB Sub-Slave,UART0,UART0,APB,32,0x4000_0000,uart_16550 (u_uart0),Active,IRQ: plic_irq[20]
+APB Sub-Slave,UART1,UART1,APB,32,0x4000_1000,uart_16550 (u_uart1),Active,IRQ: plic_irq[21]
+APB Sub-Slave,UART2,UART2,APB,32,0x4000_2000,uart_16550 (u_uart2),Active,IRQ: plic_irq[22]
+APB Sub-Slave,UART3,UART3,APB,32,0x4000_3000,uart_16550 (u_uart3),Active,IRQ: plic_irq[23]
+APB Sub-Slave,UART4,UART4,APB,32,0x4000_4000,uart_16550 (u_uart4),Active,IRQ: plic_irq[24]
+APB Sub-Slave,RTC,RTC,APB,32,0x4001_0000,rtc (u_rtc),Active,IRQ: timer_irq
+APB Sub-Slave,GEM Ethernet,GEM Ethernet,APB,32,0x4002_0000,gem_ethernet (u_gem),Active,IRQ: plic_irq[27]
+APB Sub-Slave,USB OTG,USB OTG,APB,32,0x4003_0000,usb_otg (u_usb),Active,IRQ: plic_irq[28]
+APB Sub-Slave,MIPI CSI-2 RX,MIPI CSI-2 RX,APB,32,0x4004_0000,mipi_csi2_rx (u_mipi),Active,IRQ: None
+APB Sub-Slave,ISP Pipeline,ISP Pipeline,APB,32,0x4005_0000,isp_pipeline (u_isp),Active,IRQ: None
+APB Sub-Slave,HDMI Controller,HDMI Controller,APB,32,0x4006_0000,hdmi_ctrl (u_hdmi),Active,IRQ: None
+APB Sub-Slave,DRBG (NIST SP 800-90A),DRBG (NIST SP 800-90A),APB,32,0x4007_0000,drbg (u_drbg),Active,IRQ: plic_irq[10]
+APB Sub-Slave,AES-256 Engine,AES-256 Engine,APB,32,0x4008_0000,aes_engine (u_aes),Active,IRQ: plic_irq[11]
+APB Sub-Slave,eNVM Controller,eNVM Controller,APB,32,0x4009_0000,envm_ctrl (u_envm),Active,IRQ: None
+APB Sub-Slave,Secure Boot Unit,Secure Boot Unit,APB,32,0x400A_0000,secure_boot (u_secure_boot),Active,IRQ: boot_pass/fail
+APB Sub-Slave,CAN0 Controller,CAN0 Controller,APB,32,0x400B_0000,can_controller (u_can0),Active,IRQ: plic_irq[25]
+APB Sub-Slave,CAN1 Controller,CAN1 Controller,APB,32,0x400C_0000,can_controller (u_can1),Active,IRQ: plic_irq[26]

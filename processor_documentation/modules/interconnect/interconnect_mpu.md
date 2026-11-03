@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/interconnect_mpu/mpu.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/interconnect_mpu/mpu.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Hardware Address Filtering & Access Isolation (16 Regions)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_interconnect_mpu with violation injection and immediate DECERR generation.
@@ -92,6 +96,8 @@ Configured via APB registers (base, limit, master bitmask, and permissions). If 
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_interconnect_mpu.v`. All assertions, state transitions, and protocol timing checks have passed.
 

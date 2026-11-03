@@ -4,6 +4,10 @@
 
 * **Subsystem**: VIDEO Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/vdma/vdma.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/vdma/vdma.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: AXI4-Stream to AXI4 Memory-Mapped Triple-Buffer DMA Engine
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_vdma with continuous multi-frame streaming and 2D stride address hopping.
@@ -89,6 +93,8 @@ Contains a Read Channel (MM2S: Memory to Stream for HDMI display) and Write Chan
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_vdma.v`. All assertions, state transitions, and protocol timing checks have passed.
 

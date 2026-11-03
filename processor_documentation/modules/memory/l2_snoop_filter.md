@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_snoop_filter/l2_snoop_filter.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_snoop_filter/l2_snoop_filter.v)
+* **Architectural Classification**: `[ACTIVE-PARTIAL]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `l2_cache_top` -> `u_snoop_filter`
 * **Hardware Standard**: Hardware MESI Cache Coherence Directory for 4 Application Harts
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_l2_snoop_filter with cross-core invalidation and dirty intervention tracking.
@@ -64,6 +68,9 @@ Intercepts core read/write misses. Translates requests into MESI snoop operation
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 4: Formal Verification (SMT-BMC / Z3 Proof)`
+* **Formal Proof SMT-BMC**: `verification/formal/proofs/l2_snoop_filter.smt2` (Level 4 Z3 SMT Mathematical Proof)
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_l2_snoop_filter.v`. All assertions, state transitions, and protocol timing checks have passed.
 

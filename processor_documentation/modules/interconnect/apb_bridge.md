@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/apb_bridge/apb_bridge.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/apb_bridge/apb_bridge.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: AMBA 3 APB Specification (32-bit Address & Data)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_apb_bridge and tb_unit_apb_bridge with peripheral read/write sweeps.
@@ -74,6 +78,8 @@ Translates AXI AW/W or AR requests into APB SETUP and ACCESS states, returning A
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_apb_bridge.v, tb_unit_apb_bridge.v`. All assertions, state transitions, and protocol timing checks have passed.
 

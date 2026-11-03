@@ -4,6 +4,10 @@
 
 * **Subsystem**: PERIPHERALS Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/i2c_master/i2c_master.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/peripherals/i2c_master/i2c_master.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: NXP I2C-Bus Specification (Standard Mode 100 kHz, Fast Mode 400 kHz)
 * **Target Technology**: 125 – 200 MHz (System) / 100 – 400 kHz (SCL)
 * **Verification Scope**: Verified in tb_i2c_master with slave ACK/NACK responses and arbitration lost injection.
@@ -57,6 +61,8 @@ Implements open-drain SCL and SDA line monitoring with multi-master collision ar
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_i2c_master.v`. All assertions, state transitions, and protocol timing checks have passed.
 

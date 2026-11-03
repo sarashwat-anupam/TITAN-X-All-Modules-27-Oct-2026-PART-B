@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_crossbar/axi4_crossbar.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_crossbar/axi4_crossbar.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_crossbar`
 * **Hardware Standard**: ARM AMBA AXI4 Protocol Specification (v2.0), Full 64-bit Non-Blocking Crossbar
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_axi4_crossbar and uvm_titan_x with 100 randomized multi-master concurrent bursts. Telemetry captured in verification_waves/uvm_titan_x_gtkwave.png.
@@ -98,6 +102,9 @@ Routes address read (AR), read data (R), address write (AW), write data (W), and
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 6: Full Multi-Core SoC System Integration`
+* **Formal Proof SMT-BMC**: `verification/formal/proofs/axi4_crossbar.smt2` (Level 4 Z3 SMT Mathematical Proof)
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_axi4_crossbar.v`. All assertions, state transitions, and protocol timing checks have passed.
 

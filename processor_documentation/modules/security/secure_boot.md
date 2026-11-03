@@ -4,6 +4,10 @@
 
 * **Subsystem**: SECURITY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/secure_boot/secure_boot.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/security/secure_boot/secure_boot.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_secure_boot`
 * **Hardware Standard**: Hardware RoT Specification, Cryptographic Image Authentication
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_secure_boot and tb_integ_security_chain with authentic signature acceptance and tampered firmware rejection.
@@ -61,6 +65,8 @@ Sequences through IDLE, FETCH_HEADER, READ_IMAGE, VERIFY_HASH, VERIFY_SIG, and B
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_secure_boot.v`. All assertions, state transitions, and protocol timing checks have passed.
 

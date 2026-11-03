@@ -4,6 +4,10 @@
 
 * **Subsystem**: INTERCONNECT Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_burst_to_lite.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/interconnect/axi4_burst_to_lite.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: AMBA AXI4 to AXI4-Lite Protocol Adaptation
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_axi4_burst_to_lite across incremental, wrapped, and fixed bursts of 2 to 256 beats.
@@ -99,6 +103,8 @@ Contains a beat down-counter and address incrementer. Evaluates AxLEN and AxSIZE
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_axi4_burst_to_lite.v`. All assertions, state transitions, and protocol timing checks have passed.
 

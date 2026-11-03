@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_dcache/rv_dcache.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_dcache/rv_dcache.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Write-Back, Write-Allocate, SECDED ECC, AXI4 Bus Interface
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_dcache with 100% hit/miss coverage, dirty eviction writebacks, and sub-word store byte merging.
@@ -103,6 +107,9 @@ Parallel tag and data lookup in cycle 1. Cache hit returns data in 1 cycle. Cach
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_dcache_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

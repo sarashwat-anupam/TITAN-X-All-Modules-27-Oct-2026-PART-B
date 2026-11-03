@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_core_top/rv_core_top.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `gen_cores[0..3].u_core`
 * **Hardware Standard**: RISC-V Privileged Architecture v1.12, RV64GC (I, M, A, F, D, C, Zicsr, Zifencei)
 * **Target Technology**: 125 – 200 MHz (SCL 180nm Standard Cell Library)
 * **Verification Scope**: Verified using tb_rv_core_top, tb_rv_core_compliance (RV64I/M/A/F/D test suites), tb_rv_core_csr, tb_rv_core_irq, and tb_rv_core_wops. GTKWave trace reveals complete hazard bypass without pipeline deadlocks.
@@ -97,6 +101,9 @@ Instructions are fetched via an AXI4-Lite instruction bus, decoded into control 
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 6: Full Multi-Core SoC System Integration`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_core_top_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

@@ -4,6 +4,10 @@
 
 * **Subsystem**: VIDEO Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/mipi_csi2_rx/mipi_csi2_rx.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/video/mipi_csi2_rx/mipi_csi2_rx.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_mipi`
 * **Hardware Standard**: MIPI Alliance Specification for Camera Serial Interface 2 (CSI-2) v1.3
 * **Target Technology**: Up to 250 MHz Byte Clock (1 Gbps per Lane × 4 Lanes)
 * **Verification Scope**: Verified in tb_mipi_csi2_rx with 4-lane packet alignment and frame boundary detection.
@@ -67,6 +71,8 @@ Extracts Virtual Channel (VC) and Data Type (DT) bytes. Translates RAW8/RAW10/RA
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_mipi_csi2_rx.v`. All assertions, state transitions, and protocol timing checks have passed.
 

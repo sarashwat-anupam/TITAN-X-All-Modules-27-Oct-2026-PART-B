@@ -4,6 +4,10 @@
 
 * **Subsystem**: MEMORY Subsystem
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_cache_top/l2_cache_top.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/memory/l2_cache_top/l2_cache_top.v)
+* **Architectural Classification**: `[ACTIVE-PARTIAL]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `titan_x_top` -> `u_l2_cache`
 * **Hardware Standard**: Write-Back, Write-Allocate, MESI Coherent Multi-Core Shared Cache
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_l2_cache_top with multi-core concurrent misses, line fills, and eviction writebacks. Authentic waveform in verification_waves/tb_integ_memory_hierarchy.vcd.
@@ -85,6 +89,8 @@ Serves L1 instruction and data cache misses over AXI4. On an L2 hit, returns cri
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_l2_cache_top.v`. All assertions, state transitions, and protocol timing checks have passed.
 

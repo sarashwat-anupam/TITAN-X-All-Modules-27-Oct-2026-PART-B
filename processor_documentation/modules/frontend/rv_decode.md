@@ -4,6 +4,10 @@
 
 * **Subsystem**: FRONTEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_decode/rv_decode.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/frontend/rv_decode/rv_decode.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_core_top, rv_monitor_core` -> `u_decode`
 * **Hardware Standard**: RV64GC Instruction Set Architecture
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified across tb_rv_decode with exhaustive opcode coverage across base integer, multiplication, CSR, and floating-point instruction formats.
@@ -77,6 +81,9 @@ Decode logic executes combinational lookup against the isa_pkg opcode definition
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_decode_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

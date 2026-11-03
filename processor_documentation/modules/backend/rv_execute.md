@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_execute/rv_execute.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_execute/rv_execute.v)
+* **Architectural Classification**: `[ACTIVE-CONNECTED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `rv_core_top, rv_monitor_core` -> `u_execute`
 * **Hardware Standard**: RV64IMAFDC (Radix-4 Multiplier, Non-Restoring Divider, AMO Primitives)
 * **Target Technology**: 125 – 200 MHz
 * **Verification Scope**: Verified in tb_rv_execute and tb_rv_core_mext with over 10,000 randomized 64-bit dividend/divisor vectors and corner-case overflow/divide-by-zero checks.
@@ -101,6 +105,9 @@ Single-cycle operations execute immediately. Multi-cycle multiplication is perfo
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_execute_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 

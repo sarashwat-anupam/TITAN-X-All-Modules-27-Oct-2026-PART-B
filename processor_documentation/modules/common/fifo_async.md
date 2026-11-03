@@ -4,6 +4,10 @@
 
 * **Subsystem**: COMMON Infrastructure & Top
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/fifo_async/fifo_async.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/common/fifo_async/fifo_async.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: Dual-Clock Asynchronous FIFO with Gray-Coded Pointers (* ASYNC_REG = "TRUE" *)
 * **Target Technology**: Independent Write Clock (wr_clk) and Read Clock (rd_clk)
 * **Verification Scope**: Verified in tb_fifo_async with asynchronous clock frequencies (e.g., 200 MHz write, 74.25 MHz read) and full-empty boundary stress.
@@ -57,6 +61,8 @@ Binary write/read pointers are converted to Gray code before crossing into the o
 
 ## 5. Verification Telemetry & Simulation Evidence
 
+
+* **Verification Level**: `Level 2: Directed Testbench Simulation`
 
 The module has been comprehensively verified using the dedicated testbench suite: `tb_fifo_async.v`. All assertions, state transitions, and protocol timing checks have passed.
 

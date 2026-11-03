@@ -21,7 +21,7 @@
 
 To achieve commercial-grade rigor and visual clarity, this Technical Reference Manual is architected using best-in-class documentation patterns synthesized from four authoritative semiconductor and verification reference standards:
 1. **Texas Instruments TMS320C6454 DSP Datasheet (SPRS311I)**: Inspires high-density feature overviews, exhaustive terminal functions tables (Name, No, Type, Pull, Description), memory map aperture tables, and bitfield register mapping conventions.
-2. **The NEORV32 RISC-V Processor Datasheet (Dipl.-Ing. Stephan Nolting)**: Inspires the standardized 5-part beginner-to-expert heading format (Sentence, Problem, Operation, Hardware, Evidence), instruction cycle timing tables, register catalogs, and standalone IP integration disclosures.
+2. **The NEORV32 RISC-V Processor Datasheet (Dipl.-Ing. Stephan Nolting)**: Inspires the standardized 5-part beginner-to-expert heading format (Sentence, Problem, Operation, Hardware, Evidence), instruction cycle timing tables, register catalogs, and modular IP architectural integration disclosures.
 3. **Chipyard RISC-V SoC Architecture & Framework Analysis**: Inspires the heterogeneous multi-core cluster topology, independent 5-channel AXI4 interconnect crossbar analysis, inclusive L2 cache MESI snooping, and DECERR error-containment architecture.
 4. **Wolfspeed CAB450M12XM3 & TI AM26LS32AI Standards**: Inspire rigorous parameter qualification matrices, formal timing delay symbols ($t_{su}$, $t_h$, $t_{pd}$), and clean monochrome CAD vector schematics.
 

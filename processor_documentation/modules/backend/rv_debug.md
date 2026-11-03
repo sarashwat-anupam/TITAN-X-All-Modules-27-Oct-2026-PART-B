@@ -4,6 +4,10 @@
 
 * **Subsystem**: BACKEND Core Pipeline
 * **Source Code Path**: [`/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_debug/rv_debug.v`](/home/anupam-sarashwat/TITAN-X-All-Modules-27-Oct-2026-PART-B/backend/rv_debug/rv_debug.v)
+* **Architectural Classification**: `[MODULAR-UNINSTANTIATED]`
+* **Primary Clock Domain**: clk (50 MHz System Clock)
+* **Reset Domain & Polarity**: rst_n (Active-Low Asynchronous)
+* **Instantiation Hierarchy**: `Standalone Verified Module` -> `N/A (Modular IP)`
 * **Hardware Standard**: RISC-V Debug Specification v0.13, IEEE 1149.1 JTAG TAP
 * **Target Technology**: 125 – 200 MHz (Core), <10 MHz (JTAG TCK)
 * **Verification Scope**: Verified in tb_rv_debug with JTAG TAP state machine sequencing, DMI register read/writes, and multi-core halt/resume.
@@ -80,6 +84,9 @@ Enables non-intrusive halt and resume across all 5 harts. Debuggers execute code
 ---
 
 ## 5. Verification Telemetry & Simulation Evidence
+
+* **Verification Level**: `Level 3: GTKWave Waveform Telemetry Analysis`
+* **GTKWave Telemetry Screenshot**: `verification_waves/rv_debug_gtkwave.png`
 
 ### Authentic Simulation Telemetry & GTKWave Telemetry
 
