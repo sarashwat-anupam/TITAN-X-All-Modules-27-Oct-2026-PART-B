@@ -23,7 +23,8 @@
 `include "isa_pkg.vh"
 
 module rv_csr #(
-    parameter HART_ID = 0
+    parameter HART_ID = 0,
+    parameter [63:0] MISA_VAL = (64'd2 << 62) | (64'd1 << 12) | (64'd1 << 8) | (64'd1 << 2)
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -105,7 +106,7 @@ module rv_csr #(
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             mstatus_q  <= 64'h0;
-            misa_q     <= MISA_RV64IM;
+            misa_q     <= MISA_VAL;
             mie_q      <= 64'h0;
             mtvec_q    <= 64'h0;
             mscratch_q <= 64'h0;
@@ -129,7 +130,7 @@ module rv_csr #(
             end else if (mret_we) begin
                 mstatus_q[3]  <= mstatus_q[7];        // MIE <- MPIE
                 mstatus_q[7]  <= 1'b1;
-                mstatus_q[12:11] <= 2'b11;            // M-mode only invariant: MPP remains M-mode
+                mstatus_q[12:11] <= 2'b00;            // Spec: MPP restored to U-mode (least privileged supported mode)
             end else if (csr_we) begin
                 case (csr_waddr)
                     12'h300: mstatus_q  <= (mstatus_q  & ~MSTATUS_WR_MASK)
