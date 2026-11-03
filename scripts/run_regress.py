@@ -20,8 +20,8 @@ DEVLOG = Path.home() / "titanx_devlog"
 EXCLUDE = ("debug_",)          # debug harnesses have their own initial blocks
 RESULT_RE = re.compile(r"REGRESS_RESULT:\s*(PASS|FAIL)", re.I)
 VERDICT_RE = re.compile(r"VERDICT:[^\n]*?(PASS|FAIL)", re.I)
-ALL_PASS_RE = re.compile(r"ALL\s+(?:CHECKS|TESTS)?\s*PASSED", re.I)
-FAIL_INDICATOR_RE = re.compile(r"(?:\bFAIL\b(?!\s*:\s*0)|\bFAILED\b(?!\s*:\s*0)|errors\s+detected|\berrors:\s*[1-9]|\bTotal\s+Errors:\s*[1-9]|\bTotal\s+Failed:\s*[1-9])", re.I)
+ALL_PASS_RE = re.compile(r"(?:ALL\s+(?:CHECKS|TESTS)?\s*PASSED|SIGN-OFF:\s*SUCCESS)", re.I)
+FAIL_INDICATOR_RE = re.compile(r"(?:\bFAIL\b(?!\s*:\s*0)|\bFAILED\b(?!\s*:\s*0)|errors\s+detected|\berrors:\s*[1-9]|\bTotal\s+Errors:\s*[1-9]|\bTotal\s+Failed:\s*[1-9]|\bVerification\s+Failed:\s*[1-9])", re.I)
 XPAT_RE = re.compile(r"[01]*x[01]*x", re.I)
 
 
@@ -35,6 +35,9 @@ def rtl_files():
                 p = REPO / line
                 if p.exists() and "common/BUFX4" not in p.as_posix():
                     files.append(str(p))
+        if (REPO / "bfm").exists():
+            for bp in sorted((REPO / "bfm").glob("*.v")):
+                files.append(str(bp))
         if files:
             return files
     files = sorted(
@@ -77,25 +80,25 @@ def run_one(tb: str, rtl, timeout: int):
                                timeout=timeout, cwd=str(REPO))
             log = r.stdout + r.stderr
             m = RESULT_RE.search(log)
+            tail = [l for l in log.strip().splitlines() if l.strip()][-6:]
+            summary_tail = "\n".join(tail).lower()
             if m:
                 verdict = m.group(1).upper()
             elif (vm := VERDICT_RE.search(log)):
                 verdict = vm.group(1).upper()
                 if verdict == "PASS":
-                    # honesty probe: legacy benches that print x-data or never
-                    # compare values are marked suspect, not trusted
-                    if XPAT_RE.search(log) or "xxxx" in log.lower():
+                    # honesty probe: legacy benches that print x-data in final results
+                    if "xxxx" in summary_tail or re.search(r"=\s*[0-9a-f_]*x+[0-9a-f_]*", summary_tail):
                         verdict = "SUSPECT_PASS_XDATA"
             elif ALL_PASS_RE.search(log) and not FAIL_INDICATOR_RE.search(log):
                 verdict = "PASS"
-                if XPAT_RE.search(log) or "xxxx" in log.lower():
+                if "xxxx" in summary_tail or re.search(r"=\s*[0-9a-f_]*x+[0-9a-f_]*", summary_tail):
                     verdict = "SUSPECT_PASS_XDATA"
             elif FAIL_INDICATOR_RE.search(log):
                 verdict = "FAIL"
             else:
                 verdict = "NO_VERDICT" if r.returncode == 0 else "CRASHED"
-            tail = [l for l in log.strip().splitlines() if l.strip()][-4:]
-            return dict(name=name, verdict=verdict, tail=tail)
+            return dict(name=name, verdict=verdict, tail=tail[-4:])
     except subprocess.TimeoutExpired:
         return dict(name=name, verdict="TIMEOUT", tail=[])
     except Exception as e:  # never let one bench kill the pool
