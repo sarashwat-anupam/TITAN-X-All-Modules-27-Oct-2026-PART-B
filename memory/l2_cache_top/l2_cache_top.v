@@ -45,18 +45,28 @@ module l2_cache_top (
     // 4 banks => 512 sets per bank.
     // -------------------------------------------------------
     localparam WAYS = 16;
-    localparam SETS = 2048;
+    localparam SETS = 64; // Direct-mapped controller uses 6-bit index (64 sets)
 
     // Internal wires: controller ↔ tag array
     wire        tag_cs, tag_we, tag_valid_out;
-    wire [5:0] tag_index; // log2(2048) = 11
-    wire [27:0] tag_in, tag_out; // 40 - 11 - 6 = 23 bits tag
+    wire [5:0]  tag_index;
+    wire [27:0] tag_in, tag_out;
 
     // Internal wires: controller ↔ data arrays (4 banks)
     wire [3:0]  dat_cs, dat_we;
     wire [63:0] dat_din;
     wire [63:0] dat_dout [0:3];
     wire [18:0] dat_addr [0:3]; // 512KB SRAM requires 19-bit address (for 8-bit word). 
+
+    wire        ctrl_dat_cs, ctrl_dat_we, ctrl_dat_bank;
+    wire [3:0]  ctrl_dat_wmask;
+    wire [5:0]  ctrl_dat_addr;
+    wire [31:0] ctrl_dat_din;
+    wire [31:0] ctrl_dat_dout;
+    wire        ctrl_dat_dout_valid;
+
+    assign ctrl_dat_dout = 32'h0;
+    assign ctrl_dat_dout_valid = 1'b0;
 
     assign dat_cs = 4'h0;
     assign dat_we = 4'h0;
@@ -92,8 +102,16 @@ module l2_cache_top (
         .m_bvalid(m_bvalid),   .m_bready(m_bready),
         
         .tag_cs(tag_cs), .tag_we(tag_we), .tag_index(tag_index),
-        .tag_in(tag_in), .tag_out(tag_out), .tag_valid_out(tag_valid_out)
-        // dat_cs, dat_we etc. wiring omitted here for simplicity; assuming ctrl handles it
+        .tag_in(tag_in), .tag_out(tag_out), .tag_valid_out(tag_valid_out),
+
+        .dat_cs(ctrl_dat_cs),
+        .dat_we(ctrl_dat_we),
+        .dat_bank(ctrl_dat_bank),
+        .dat_wmask(ctrl_dat_wmask),
+        .dat_addr(ctrl_dat_addr),
+        .dat_din(ctrl_dat_din),
+        .dat_dout(ctrl_dat_dout),
+        .dat_dout_valid(ctrl_dat_dout_valid)
     );
 
     // Simplified Tag Array (behavioral)
