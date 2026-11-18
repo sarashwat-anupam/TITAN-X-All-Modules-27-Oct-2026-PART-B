@@ -1,0 +1,13 @@
+[
+  {
+    "name": "tb_titan_x_performance",
+    "path": "/home/anupam-sarashwat/TITAN-X-2026-11-04/Design Files of TITAN X/performance/tb_titan_x_performance.v",
+    "verdict": "PASS",
+    "tail": [
+      " Total Verification Failed: 0",
+      "=========================================================================================================",
+      "[PHASE 6 SIGN-OFF: SUCCESS] Performance verification and multi-core firmware boot 100% complete.",
+      "/home/anupam-sarashwat/TITAN-X-2026-11-04/Design Files of TITAN X/performance/tb_titan_x_performance.v:449: $finish called at 156406000 (1ps)"
+    ]
+  }
+]

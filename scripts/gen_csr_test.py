@@ -135,7 +135,7 @@ words = main + H
 # ------------------------------------------------------------------ golden
 IMPL = {0x300, 0x301, 0x304, 0x305, 0x340, 0x341, 0x342, 0x343,
         0xF14, 0xB00, 0xB02, 0xC00, 0xC02}
-MISA_VAL = (2 << 62) | (1 << 12) | (1 << 8) | (1 << 2)
+MISA_VAL = (2 << 62) | (1 << 12) | (1 << 8)
 
 
 class Golden:
@@ -145,6 +145,7 @@ class Golden:
         self.regs = [0] * 32
         self.csr = {a: 0 for a in IMPL}
         self.csr[0x301] = MISA_VAL
+        self.csr[0x300] = 3 << 11                       # MPP=3 invariant at reset (M-mode only)
         self.mtvec = BASE + 4 * HANDLER_WORD
         self.mem = {}
         self.commits = 0
@@ -161,8 +162,8 @@ class Golden:
 
     def wr(self, a, v):
         if a == 0x300:
-            mask = (1 << 3) | (1 << 7) | (3 << 11)
-            self.csr[a] = (self.csr[a] & ~mask) | (v & mask)
+            mask = (1 << 3) | (1 << 7)
+            self.csr[a] = (self.csr[a] & ~mask) | (v & mask) | (3 << 11)
         elif a == 0x304:
             self.csr[a] = v & ((1 << 3) | (1 << 7) | (1 << 11))
         elif a == 0x305:
@@ -189,7 +190,7 @@ class Golden:
         mie = (st >> 7) & 1                               # MPIE -> MIE
         st = (st & ~(1 << 3)) | (mie << 3)
         st |= (1 << 7)                                    # MPIE <- 1
-        st &= ~(3 << 11)                                  # MPP <- U
+        st |= (3 << 11)                                   # M-mode only invariant: MPP remains M-mode
         self.wr(0x300, st)
         return self.rd(0x341)                             # handler bumped it
 

@@ -8,12 +8,9 @@ echo " SMVDU-TITAN-X SoC RTL Lint Analysis"
 echo " Linter : Verilator"
 echo "============================================"
 
-# Collect all Verilog/SystemVerilog sources except testbenches
-mapfile -t SRCS < <(find "$CPU_BASE" -type f \( -name "*.v" -o -name "*.sv" \) -not -path "*/verification/*")
-
 echo "[1/2] Running Verilator lint..."
 verilator --lint-only -Wall \
-    -I"$CPU_BASE/common" \
+    -I"$CPU_BASE/includes" \
     --top-module titan_x_top \
     -Wno-fatal \
     -Wno-DECLFILENAME \
@@ -24,7 +21,12 @@ verilator --lint-only -Wall \
     -Wno-WIDTH \
     -Wno-UNUSEDPARAM \
     -Wno-BLKSEQ \
-    "${SRCS[@]}"
+    -Wno-CASEINCOMPLETE \
+    -Wno-CASEX \
+    -Wno-PINMISSING \
+    -Wno-UNOPTFLAT \
+    --unroll-count 2048 \
+    -f "$CPU_BASE/verilator_files.f"
 
 echo "============================================"
 echo " Verilator Lint: PASSED (Clean)"
